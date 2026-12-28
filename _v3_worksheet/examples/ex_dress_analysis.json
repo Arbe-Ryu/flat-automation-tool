@@ -1,0 +1,701 @@
+{
+ "schema": "ft.analysis/2",
+ "example": "예시 값 (EXAMPLE) — 실제 제품·실측 아님",
+ "input": {
+  "files": [
+   "dress_front_flatlay.jpg"
+  ],
+  "input_type": "flatlay",
+  "views_seen": [
+   "front"
+  ]
+ },
+ "garment_group": "dress",
+ "in_scope": true,
+ "category_candidates": [
+  {
+   "template_id": null,
+   "score": 0.0
+  }
+ ],
+ "nearest_template_id": null,
+ "garment": {
+  "category": "dress",
+  "block": "dress_waist_seam",
+  "template_id": null,
+  "material_class": "woven",
+  "stretch_class": "none",
+  "gender": "women",
+  "fit": "fitted"
+ },
+ "reference": {
+  "key": "body_length",
+  "pom": "A",
+  "value_cm": 120.0,
+  "source": "user"
+ },
+ "shape": [
+  {
+   "key": "tier_count",
+   "value": 3,
+   "confidence": "high",
+   "basis": "visible"
+  },
+  {
+   "key": "neckline",
+   "value": "neck.square",
+   "confidence": "high",
+   "basis": "visible"
+  }
+ ],
+ "ratios": [
+  {
+   "key": "chest_half",
+   "pom": "B",
+   "ratio_to": "body_length",
+   "ratio": 0.375,
+   "confidence": "medium"
+  },
+  {
+   "key": "shoulder_width",
+   "pom": "D",
+   "ratio_to": "body_length",
+   "ratio": 0.3,
+   "confidence": "low"
+  },
+  {
+   "key": "empire_from_hps",
+   "pom": "E",
+   "ratio_to": "body_length",
+   "ratio": 0.25,
+   "confidence": "medium"
+  },
+  {
+   "key": "sleeve_length",
+   "pom": "F",
+   "ratio_to": "body_length",
+   "ratio": 0.2,
+   "confidence": "medium"
+  },
+  {
+   "key": "neck_width",
+   "pom": "I",
+   "ratio_to": "body_length",
+   "ratio": 0.2,
+   "confidence": "medium"
+  },
+  {
+   "key": "front_neck_drop",
+   "pom": "J",
+   "ratio_to": "body_length",
+   "ratio": 0.1,
+   "confidence": "medium"
+  },
+  {
+   "key": "ruffle_height",
+   "pom": "R1",
+   "ratio_to": "body_length",
+   "ratio": 0.1,
+   "confidence": "medium"
+  },
+  {
+   "key": "hem_half",
+   "pom": "C",
+   "ratio_to": "body_length",
+   "ratio": 0.8,
+   "confidence": "low"
+  }
+ ],
+ "unreadable": [
+  "back_neck_drop",
+  "zip_length",
+  "lining",
+  "bead_count"
+ ],
+ "components": [
+  {
+   "id": "C01",
+   "part": "silhouette",
+   "type": "tiered",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "3단 티어",
+   "params": {
+    "tier_count": 3,
+    "length_class": "maxi"
+   }
+  },
+  {
+   "id": "C02",
+   "part": "neck_collar",
+   "type": "neck.square",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "스퀘어넥",
+   "params": {},
+   "crop_cm": [
+    13.0,
+    16.0
+   ]
+  },
+  {
+   "id": "C03",
+   "part": "neck_collar",
+   "type": "trim.facing",
+   "view": "inside",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "basis": "겉 단처리 안 보임",
+   "params": {},
+   "rule_id": "IR-DR-11"
+  },
+  {
+   "id": "C04",
+   "part": "seamline",
+   "type": "yoke.lace",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "가슴 레이스 요크",
+   "params": {
+    "material_hint": "코튼 레이스"
+   },
+   "children": [
+    {
+     "id": "C04a",
+     "part": "decoration",
+     "type": "bead",
+     "view": "front",
+     "side": "center",
+     "visibility": "confirmed",
+     "confidence": "medium",
+     "basis": "요크 가운데 비즈 군집",
+     "params": {
+      "technique": "hand"
+     },
+     "rule_id": "IR-DR-13"
+    }
+   ],
+   "crop_cm": [
+    13.0,
+    18.0
+   ]
+  },
+  {
+   "id": "C05",
+   "part": "sleeve_cuff",
+   "type": "sleeve.puff",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "소매산 개더 보임",
+   "params": {},
+   "crop_cm": [
+    18.0,
+    20.0
+   ]
+  },
+  {
+   "id": "C06",
+   "part": "sleeve_cuff",
+   "type": "cuff.elastic",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "low",
+   "basis": "소매부리 개더, 밴드 없음",
+   "params": {},
+   "rule_id": "IR-DR-10"
+  },
+  {
+   "id": "C07",
+   "part": "seamline",
+   "type": "empire_seam",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "가슴 밑 절개",
+   "params": {},
+   "children": [
+    {
+     "id": "C07a",
+     "part": "shaping",
+     "type": "gather",
+     "view": "front",
+     "side": "mirror",
+     "visibility": "confirmed",
+     "confidence": "high",
+     "basis": "절개 아래 개더",
+     "params": {}
+    }
+   ],
+   "crop_cm": [
+    11.0,
+    10.0
+   ]
+  },
+  {
+   "id": "C08",
+   "part": "seamline",
+   "type": "tier_seam",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "티어 이음 2줄",
+   "params": {},
+   "count": 2,
+   "children": [
+    {
+     "id": "C08a",
+     "part": "shaping",
+     "type": "gather",
+     "view": "front",
+     "side": "mirror",
+     "visibility": "confirmed",
+     "confidence": "high",
+     "basis": "티어 개더",
+     "params": {}
+    }
+   ],
+   "crop_cm": [
+    11.0,
+    10.0
+   ]
+  },
+  {
+   "id": "C09",
+   "part": "decoration",
+   "type": "ruffle",
+   "view": "front",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "밑단 러플",
+   "params": {
+    "position": "HEM_C→HEM_S"
+   },
+   "crop_cm": [
+    11.0,
+    15.0
+   ]
+  },
+  {
+   "id": "C10",
+   "part": "closure",
+   "type": "zip.invisible",
+   "view": "back",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "basis": "앞 여밈 없음 + 상체 밀착",
+   "params": {},
+   "rule_id": "IR-DR-01",
+   "crop_cm": [
+    8.0,
+    12.0
+   ]
+  },
+  {
+   "id": "C11",
+   "part": "lining_interlining",
+   "type": "lining.full",
+   "view": "inside",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "low",
+   "basis": "비치는 보일, 안감 판단 불가",
+   "params": {},
+   "rule_id": "IR-DR-06"
+  }
+ ],
+ "seams": [
+  {
+   "id": "S01",
+   "kind": "seam",
+   "part": "silhouette",
+   "view": "front+back",
+   "from": "HPS",
+   "to": "SP",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "basis": "어깨 봉제선",
+   "rule_id": "IR-CM-02",
+   "construction": {
+    "preset": "french",
+    "iso4915": "301",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S02",
+   "kind": "seam",
+   "part": "sleeve_cuff.sleeve.puff",
+   "view": "front",
+   "from": "SP",
+   "to": "UA",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "진동 + 개더",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S03",
+   "kind": "seam",
+   "part": "sleeve_cuff.sleeve.puff",
+   "view": "back",
+   "from": "SP",
+   "to": "UA",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "basis": "진동은 뒤에도",
+   "rule_id": "IR-CM-03",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S04",
+   "kind": "seam",
+   "part": "silhouette",
+   "view": "front+back",
+   "from": "UA",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "basis": "옆선",
+   "rule_id": "IR-CM-01",
+   "construction": {
+    "preset": "french",
+    "iso4915": "301",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S05",
+   "kind": "seam",
+   "part": "seamline.yoke.lace",
+   "view": "front",
+   "from": "CF@0.10",
+   "to": "seam:armhole",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "레이스 요크 아랫선",
+   "construction": {
+    "preset": "set_on",
+    "iso4915": "301",
+    "ts_rows": 1,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "seam",
+   "part": "seamline.empire_seam",
+   "view": "front",
+   "from": "CF@0.25",
+   "to": "seam:side",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "가슴 밑 절개",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "seam",
+   "part": "seamline.empire_seam",
+   "view": "back",
+   "from": "CB@0.25",
+   "to": "seam:side",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "basis": "가슴 밑 절개 뒤 연장",
+   "rule_id": "IR-DR-14",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S08",
+   "kind": "seam",
+   "part": "seamline.tier_seam",
+   "view": "front",
+   "from": "CF@0.50",
+   "to": "seam:side",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "1·2단 이음",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S09",
+   "kind": "seam",
+   "part": "seamline.tier_seam",
+   "view": "front",
+   "from": "CF@0.75",
+   "to": "seam:side",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "2·3단 이음",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "seam",
+   "part": "seamline.tier_seam",
+   "view": "back",
+   "from": "CB@0.50",
+   "to": "seam:side",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "basis": "티어는 한 바퀴",
+   "rule_id": "IR-DR-03",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S11",
+   "kind": "seam",
+   "part": "seamline.tier_seam",
+   "view": "back",
+   "from": "CB@0.75",
+   "to": "seam:side",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "basis": "티어는 한 바퀴",
+   "rule_id": "IR-DR-03",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S12",
+   "kind": "seam",
+   "part": "decoration.ruffle",
+   "view": "front",
+   "from": "HEM_C",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "basis": "러플 달린 선 보임",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S12b",
+   "kind": "seam",
+   "part": "decoration.ruffle",
+   "view": "back",
+   "from": "HEM_C",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "basis": "옆선에서 끝나는 가로선은 뒤로 이어짐",
+   "rule_id": "IR-CM-04",
+   "construction": {
+    "preset": "gather_attach",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S13",
+   "kind": "edge",
+   "part": "decoration.ruffle",
+   "view": "front+back",
+   "from": "HEM_C",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "low",
+   "basis": "러플 끝 처리",
+   "rule_id": "IR-DR-08",
+   "construction": {
+    "preset": "edge_turned",
+    "iso4915": "504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S14",
+   "kind": "seam",
+   "part": "closure.zip.invisible",
+   "view": "back",
+   "from": "CBN",
+   "to": "CB@0.40",
+   "side": "center",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "basis": "뒤 콘실 지퍼",
+   "rule_id": "IR-DR-01",
+   "construction": {
+    "preset": "plain",
+    "iso4915": "301+504",
+    "ts_rows": 0,
+    "sa_cm": null
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "hidden",
+   "part": "neck_collar.trim.facing",
+   "view": "inside",
+   "from": "CFN",
+   "to": "HPS",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "basis": "목 안단",
+   "rule_id": "IR-DR-11"
+  }
+ ],
+ "materials": [
+  {
+   "role": "shell",
+   "hint": "면 보일 (비침)",
+   "confidence": "medium",
+   "visibility": "confirmed"
+  },
+  {
+   "role": "trim",
+   "hint": "코튼 레이스",
+   "confidence": "medium",
+   "visibility": "confirmed"
+  },
+  {
+   "role": "trim",
+   "hint": "비즈",
+   "confidence": "medium",
+   "visibility": "confirmed"
+  },
+  {
+   "role": "trim",
+   "hint": "콘실 지퍼",
+   "confidence": "medium",
+   "visibility": "inferred",
+   "rule_id": "IR-DR-01"
+  },
+  {
+   "role": "trim",
+   "hint": "소매부리 고무줄",
+   "confidence": "low",
+   "visibility": "inferred",
+   "rule_id": "IR-DR-10"
+  },
+  {
+   "role": "lining",
+   "hint": "안감 (유무·범위)",
+   "confidence": "low",
+   "visibility": "inferred",
+   "rule_id": "IR-DR-06"
+  }
+ ],
+ "needs_confirmation": [
+  {
+   "q": "여밈: 뒤 콘실 / 옆 콘실 / 뒤 단추?",
+   "rule_id": "IR-DR-01",
+   "target": "C10"
+  },
+  {
+   "q": "안감: 전체 / 몸판만 / 스커트만 / 없음?",
+   "rule_id": "IR-DR-06",
+   "target": "C11"
+  },
+  {
+   "q": "러플 끝: 롤 오바 / 접어박기?",
+   "rule_id": "IR-DR-08",
+   "target": "S13"
+  },
+  {
+   "q": "소매부리: 고무줄 / 바이어스 / 커프?",
+   "rule_id": "IR-DR-10",
+   "target": "C06"
+  },
+  {
+   "q": "레이스 부착: 덧대기 / 이음?",
+   "rule_id": "IR-DR-12",
+   "target": "C04"
+  },
+  {
+   "q": "비즈: 손작업 / 기계 / 외주? 개수?",
+   "rule_id": "IR-DR-13",
+   "target": "C04a"
+  },
+  {
+   "q": "뒤: 같은 절개 / 셔링?",
+   "rule_id": "IR-DR-14",
+   "target": "S07"
+  },
+  {
+   "q": "뒤 장식 유무 (뒤 사진 없음)",
+   "rule_id": "IR-CM-10",
+   "target": "back"
+  }
+ ],
+ "warnings": [
+  "뒤 사진 없음: 뒤 뷰는 구조선만 추정",
+  "MVP 템플릿 없음: 블록 dress_waist_seam 조합 (D15·T40)"
+ ]
+}

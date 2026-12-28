@@ -1,0 +1,2 @@
+shirt_basic: runs 100, ok 100, exceptions 0 {}, NaN 0, reported constraint/geom hits {'C1/warning': 32, 'C10/info': 41, 'C2/error': 5, 'C3/warning': 14, 'C4/warning': 43, 'C5/warning': 12, 'C6/error': 12, 'C7/error': 3, 'C8/warning': 8, 'C9/error': 22, 'GEOM_NO_INTERSECTION/error': 33}
+tshirt_basic: runs 100, ok 100, exceptions 0 {}, NaN 0, reported constraint/geom hits {'C1/error': 19, 'C2/warning': 1, 'C3/warning': 21, 'C4/error': 5, 'C5/warning': 39, 'C6/info': 62}

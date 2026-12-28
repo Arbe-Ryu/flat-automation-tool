@@ -1,0 +1,977 @@
+{
+ "id": "tshirt_basic",
+ "version": "1.1.0",
+ "category": "tshirt",
+ "units": "cm",
+ "label": {
+  "ko": "기본 반팔 티셔츠 (예시)",
+  "en": "Basic short-sleeve T-shirt (example)"
+ },
+ "params": [
+  {
+   "key": "body_length",
+   "kind": "length",
+   "label": {
+    "ko": "총장",
+    "en": "Body length"
+   },
+   "unit": "cm",
+   "default": 72,
+   "min": 40,
+   "max": 110,
+   "step": 0.1,
+   "group": "body",
+   "order": 1,
+   "required": true,
+   "pomCode": "A"
+  },
+  {
+   "key": "chest_half",
+   "kind": "length",
+   "label": {
+    "ko": "가슴 단면",
+    "en": "Chest width (1/2)"
+   },
+   "unit": "cm",
+   "default": 56,
+   "min": 30,
+   "max": 90,
+   "step": 0.1,
+   "group": "body",
+   "order": 2,
+   "required": true,
+   "pomCode": "B"
+  },
+  {
+   "key": "hem_half",
+   "kind": "length",
+   "label": {
+    "ko": "밑단 단면",
+    "en": "Hem width (1/2)"
+   },
+   "unit": "cm",
+   "default": 56,
+   "min": 30,
+   "max": 95,
+   "step": 0.1,
+   "group": "body",
+   "order": 3,
+   "required": true,
+   "pomCode": "C"
+  },
+  {
+   "key": "hem_height",
+   "kind": "length",
+   "label": {
+    "ko": "밑단 접어박기 폭",
+    "en": "Hem height"
+   },
+   "unit": "cm",
+   "default": 2.5,
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "group": "body",
+   "order": 4,
+   "required": true,
+   "pomCode": "D"
+  },
+  {
+   "key": "shoulder_width",
+   "kind": "length",
+   "label": {
+    "ko": "어깨너비",
+    "en": "Shoulder width"
+   },
+   "unit": "cm",
+   "default": 50,
+   "min": 30,
+   "max": 70,
+   "step": 0.1,
+   "group": "shoulder",
+   "order": 1,
+   "required": true,
+   "pomCode": "E"
+  },
+  {
+   "key": "shoulder_drop",
+   "kind": "length",
+   "label": {
+    "ko": "어깨 처짐",
+    "en": "Shoulder drop"
+   },
+   "unit": "cm",
+   "default": 4,
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "group": "shoulder",
+   "order": 2,
+   "required": true
+  },
+  {
+   "key": "armhole_straight",
+   "kind": "length",
+   "label": {
+    "ko": "진동 직선 (어깨점-겨드랑점)",
+    "en": "Armhole straight (SP to underarm)"
+   },
+   "unit": "cm",
+   "default": 24,
+   "min": 15,
+   "max": 35,
+   "step": 0.1,
+   "group": "shoulder",
+   "order": 3,
+   "pomCode": "F",
+   "required": true
+  },
+  {
+   "key": "sleeve_length",
+   "kind": "length",
+   "label": {
+    "ko": "소매 길이",
+    "en": "Sleeve length"
+   },
+   "unit": "cm",
+   "default": 22,
+   "min": 5,
+   "max": 40,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 1,
+   "required": true,
+   "pomCode": "G"
+  },
+  {
+   "key": "sleeve_angle",
+   "kind": "angle",
+   "label": {
+    "ko": "소매 각도 (도식 표현용, 최소값 자동)",
+    "en": "Sleeve angle (drawing only, auto minimum)"
+   },
+   "unit": "deg",
+   "default": 60,
+   "min": 30,
+   "max": 85,
+   "step": 1,
+   "group": "sleeve",
+   "order": 2,
+   "required": true
+  },
+  {
+   "key": "sleeve_opening_half",
+   "kind": "length",
+   "label": {
+    "ko": "소매부리 단면",
+    "en": "Sleeve opening (1/2)"
+   },
+   "unit": "cm",
+   "default": 19,
+   "min": 10,
+   "max": 30,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 3,
+   "required": true,
+   "pomCode": "H"
+  },
+  {
+   "key": "bicep_width",
+   "kind": "length",
+   "label": {
+    "ko": "소매통 (겨드랑 2.5 cm 아래 단면)",
+    "en": "Bicep width (2.5 cm below underarm)"
+   },
+   "unit": "cm",
+   "default": 22,
+   "min": 12,
+   "max": 35,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 4,
+   "pomCode": "M",
+   "required": true
+  },
+  {
+   "key": "sleeve_hem_height",
+   "kind": "length",
+   "label": {
+    "ko": "소매단 접어박기 폭",
+    "en": "Sleeve hem height"
+   },
+   "unit": "cm",
+   "default": 2.5,
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 5,
+   "required": true
+  },
+  {
+   "key": "neck_width",
+   "kind": "length",
+   "label": {
+    "ko": "목너비 (HPS-HPS)",
+    "en": "Neck width (HPS to HPS)"
+   },
+   "unit": "cm",
+   "default": 19,
+   "min": 12,
+   "max": 30,
+   "step": 0.1,
+   "group": "neck",
+   "order": 1,
+   "required": true,
+   "pomCode": "I"
+  },
+  {
+   "key": "front_neck_drop",
+   "kind": "length",
+   "label": {
+    "ko": "앞목 깊이",
+    "en": "Front neck drop"
+   },
+   "unit": "cm",
+   "default": 8,
+   "min": 4,
+   "max": 20,
+   "step": 0.1,
+   "group": "neck",
+   "order": 2,
+   "required": true,
+   "pomCode": "J"
+  },
+  {
+   "key": "back_neck_drop",
+   "kind": "length",
+   "label": {
+    "ko": "뒷목 깊이",
+    "en": "Back neck drop"
+   },
+   "unit": "cm",
+   "default": 2.5,
+   "min": 0.5,
+   "max": 8,
+   "step": 0.1,
+   "group": "neck",
+   "order": 3,
+   "required": true,
+   "pomCode": "K"
+  },
+  {
+   "key": "neck_rib",
+   "kind": "length",
+   "label": {
+    "ko": "넥 립 폭",
+    "en": "Neck rib width"
+   },
+   "unit": "cm",
+   "default": 2,
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "group": "neck",
+   "order": 4,
+   "required": true,
+   "pomCode": "L"
+  },
+  {
+   "key": "coverstitch_gauge",
+   "kind": "length",
+   "label": {
+    "ko": "커버스티치 간격",
+    "en": "Coverstitch gauge"
+   },
+   "unit": "cm",
+   "default": 0.64,
+   "min": 0.3,
+   "max": 1.0,
+   "step": 0.01,
+   "group": "stitch",
+   "order": 1,
+   "required": true
+  }
+ ],
+ "derived": {
+  "arm_dx": "chest_half/2 - shoulder_width/2",
+  "arm_dy": "sqrt(max(armhole_straight*armhole_straight - arm_dx*arm_dx, 1))",
+  "arm_len": "sqrt(arm_dx*arm_dx + arm_dy*arm_dy)",
+  "arm_theta": "atan2(arm_dx, arm_dy)",
+  "open_ratio": "min(sleeve_opening_half/arm_len, 0.99)",
+  "a_min": "arm_theta + atan2(open_ratio, sqrt(1 - open_ratio*open_ratio))",
+  "a": "max(sleeve_angle, a_min)",
+  "ux": "sin(a)",
+  "uy": "cos(a)",
+  "nx": "-cos(a)",
+  "ny": "sin(a)",
+  "arm_scoop": "clamp((chest_half/2 - shoulder_width/2)*0.4, 0.5, 3)"
+ },
+ "points": {
+  "HPS": {
+   "x": "neck_width/2",
+   "y": "0"
+  },
+  "CFN": {
+   "x": "0",
+   "y": "front_neck_drop"
+  },
+  "CBN": {
+   "x": "0",
+   "y": "back_neck_drop"
+  },
+  "SP": {
+   "x": "shoulder_width/2",
+   "y": "shoulder_drop"
+  },
+  "UA": {
+   "x": "chest_half/2",
+   "y": "shoulder_drop + arm_dy"
+  },
+  "HEM_S": {
+   "x": "hem_half/2",
+   "y": "body_length"
+  },
+  "HEM_C": {
+   "x": "0",
+   "y": "body_length"
+  },
+  "SL_O": {
+   "x": "SP.x + ux*sleeve_length",
+   "y": "SP.y + uy*sleeve_length"
+  },
+  "SL_I": {
+   "x": "SL_O.x + nx*sleeve_opening_half",
+   "y": "SL_O.y + ny*sleeve_opening_half"
+  }
+ },
+ "views": [
+  {
+   "view": "front",
+   "mirror": "x",
+   "paths": [
+    {
+     "id": "silhouette",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "segs": [
+      [
+       "M",
+       "CFN"
+      ],
+      [
+       "C",
+       "P(CFN)+V(neck_width/2*0.55,0)",
+       "P(HPS)+V(0,front_neck_drop*0.55)",
+       "HPS"
+      ],
+      [
+       "L",
+       "SP"
+      ],
+      [
+       "L",
+       "SL_O"
+      ],
+      [
+       "L",
+       "SL_I"
+      ],
+      [
+       "L",
+       "UA"
+      ],
+      [
+       "L",
+       "HEM_S"
+      ],
+      [
+       "L",
+       "HEM_C"
+      ]
+     ]
+    },
+    {
+     "id": "back_neck_inside",
+     "layer": "outline",
+     "segs": [
+      [
+       "M",
+       "CBN"
+      ],
+      [
+       "C",
+       "P(CBN)+V(neck_width/2*0.6,0)",
+       "P(HPS)+V(0,back_neck_drop*0.5)",
+       "HPS"
+      ]
+     ]
+    },
+    {
+     "id": "back_rib_inside",
+     "layer": "seam",
+     "offsetOf": {
+      "pathId": "back_neck_inside",
+      "distanceCm": "neck_rib",
+      "side": "right",
+      "trimTo": [
+       "silhouette"
+      ]
+     }
+    },
+    {
+     "id": "front_neck_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "CFN"
+      ],
+      [
+       "C",
+       "P(CFN)+V(neck_width/2*0.55,0)",
+       "P(HPS)+V(0,front_neck_drop*0.55)",
+       "HPS"
+      ]
+     ]
+    },
+    {
+     "id": "front_rib_seam",
+     "layer": "seam",
+     "offsetOf": {
+      "pathId": "front_neck_ref",
+      "distanceCm": "neck_rib",
+      "side": "right"
+     }
+    },
+    {
+     "id": "armhole_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "SP"
+      ],
+      [
+       "C",
+       "P(SP)+V(-arm_scoop*0.5,(UA.y-SP.y)*0.5)",
+       "P(UA)+V(-(UA.x-SP.x+arm_scoop)*0.6,0)",
+       "UA"
+      ]
+     ]
+    },
+    {
+     "id": "hem_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "HEM_S"
+      ],
+      [
+       "L",
+       "HEM_C"
+      ]
+     ]
+    },
+    {
+     "id": "hem_stitch_1",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "hem_ref",
+      "distanceCm": "hem_height",
+      "side": "right"
+     }
+    },
+    {
+     "id": "hem_stitch_2",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "hem_ref",
+      "distanceCm": "hem_height - coverstitch_gauge",
+      "side": "right"
+     }
+    },
+    {
+     "id": "sleeve_hem_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "SL_O"
+      ],
+      [
+       "L",
+       "SL_I"
+      ]
+     ]
+    },
+    {
+     "id": "sleeve_stitch_1",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "sleeve_hem_ref",
+      "distanceCm": "sleeve_hem_height",
+      "side": "right"
+     }
+    },
+    {
+     "id": "sleeve_stitch_2",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "sleeve_hem_ref",
+      "distanceCm": "sleeve_hem_height - coverstitch_gauge",
+      "side": "right"
+     }
+    }
+   ]
+  },
+  {
+   "view": "back",
+   "mirror": "x",
+   "paths": [
+    {
+     "id": "silhouette",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "segs": [
+      [
+       "M",
+       "CBN"
+      ],
+      [
+       "C",
+       "P(CBN)+V(neck_width/2*0.6,0)",
+       "P(HPS)+V(0,back_neck_drop*0.5)",
+       "HPS"
+      ],
+      [
+       "L",
+       "SP"
+      ],
+      [
+       "L",
+       "SL_O"
+      ],
+      [
+       "L",
+       "SL_I"
+      ],
+      [
+       "L",
+       "UA"
+      ],
+      [
+       "L",
+       "HEM_S"
+      ],
+      [
+       "L",
+       "HEM_C"
+      ]
+     ]
+    },
+    {
+     "id": "back_neck_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "CBN"
+      ],
+      [
+       "C",
+       "P(CBN)+V(neck_width/2*0.6,0)",
+       "P(HPS)+V(0,back_neck_drop*0.5)",
+       "HPS"
+      ]
+     ]
+    },
+    {
+     "id": "back_rib_seam",
+     "layer": "seam",
+     "offsetOf": {
+      "pathId": "back_neck_ref",
+      "distanceCm": "neck_rib",
+      "side": "right"
+     }
+    },
+    {
+     "id": "armhole_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "SP"
+      ],
+      [
+       "C",
+       "P(SP)+V(-arm_scoop*0.5,(UA.y-SP.y)*0.5)",
+       "P(UA)+V(-(UA.x-SP.x+arm_scoop)*0.6,0)",
+       "UA"
+      ]
+     ]
+    },
+    {
+     "id": "hem_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "HEM_S"
+      ],
+      [
+       "L",
+       "HEM_C"
+      ]
+     ]
+    },
+    {
+     "id": "hem_stitch_1",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "hem_ref",
+      "distanceCm": "hem_height",
+      "side": "right"
+     }
+    },
+    {
+     "id": "hem_stitch_2",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "hem_ref",
+      "distanceCm": "hem_height - coverstitch_gauge",
+      "side": "right"
+     }
+    },
+    {
+     "id": "sleeve_hem_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "SL_O"
+      ],
+      [
+       "L",
+       "SL_I"
+      ]
+     ]
+    },
+    {
+     "id": "sleeve_stitch_1",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "sleeve_hem_ref",
+      "distanceCm": "sleeve_hem_height",
+      "side": "right"
+     }
+    },
+    {
+     "id": "sleeve_stitch_2",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "sleeve_hem_ref",
+      "distanceCm": "sleeve_hem_height - coverstitch_gauge",
+      "side": "right"
+     }
+    }
+   ]
+  }
+ ],
+ "poms": [
+  {
+   "code": "A",
+   "label": {
+    "ko": "총장 (HPS에서)",
+    "en": "Body length from HPS"
+   },
+   "howToMeasure": {
+    "ko": "HPS에서 밑단까지 수직",
+    "en": "From HPS straight down to hem"
+   },
+   "measure": {
+    "type": "param",
+    "param": "body_length"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "B",
+   "label": {
+    "ko": "가슴 단면",
+    "en": "Chest width"
+   },
+   "howToMeasure": {
+    "ko": "겨드랑점 높이에서 좌우 끝까지",
+    "en": "Across at underarm"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "UA",
+    "to": "UA'",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "C",
+   "label": {
+    "ko": "밑단 단면",
+    "en": "Bottom opening"
+   },
+   "howToMeasure": {
+    "ko": "밑단 끝에서 끝까지",
+    "en": "Across the hem"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HEM_S",
+    "to": "HEM_S'",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "D",
+   "label": {
+    "ko": "밑단 접어박기 폭",
+    "en": "Hem height"
+   },
+   "howToMeasure": {
+    "ko": "완성 밑단 폭",
+    "en": "Finished hem depth"
+   },
+   "measure": {
+    "type": "param",
+    "param": "hem_height"
+   },
+   "view": "front"
+  },
+  {
+   "code": "E",
+   "label": {
+    "ko": "어깨너비",
+    "en": "Shoulder width"
+   },
+   "howToMeasure": {
+    "ko": "어깨점에서 어깨점까지",
+    "en": "Shoulder point to shoulder point"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SP",
+    "to": "SP'",
+    "axis": "x"
+   },
+   "view": "back",
+   "toleranceCm": 1
+  },
+  {
+   "code": "F",
+   "label": {
+    "ko": "진동 직선",
+    "en": "Armhole straight"
+   },
+   "howToMeasure": {
+    "ko": "어깨점에서 겨드랑점까지 직선",
+    "en": "Shoulder point to underarm, straight"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SP",
+    "to": "UA"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "G",
+   "label": {
+    "ko": "소매 길이",
+    "en": "Sleeve length"
+   },
+   "howToMeasure": {
+    "ko": "어깨점에서 소매단까지",
+    "en": "Shoulder point to sleeve hem"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SP",
+    "to": "SL_O"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "H",
+   "label": {
+    "ko": "소매부리 단면",
+    "en": "Sleeve opening"
+   },
+   "howToMeasure": {
+    "ko": "소매단 끝에서 끝까지",
+    "en": "Across the sleeve hem"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SL_O",
+    "to": "SL_I"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "I",
+   "label": {
+    "ko": "목너비",
+    "en": "Neck width"
+   },
+   "howToMeasure": {
+    "ko": "HPS에서 HPS까지",
+    "en": "HPS to HPS"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "HPS'",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "J",
+   "label": {
+    "ko": "앞목 깊이",
+    "en": "Front neck drop"
+   },
+   "howToMeasure": {
+    "ko": "HPS 선에서 앞목 봉제선까지",
+    "en": "HPS line to front neck seam"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "CFN",
+    "axis": "y"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "K",
+   "label": {
+    "ko": "뒷목 깊이",
+    "en": "Back neck drop"
+   },
+   "howToMeasure": {
+    "ko": "HPS 선에서 뒷목 봉제선까지",
+    "en": "HPS line to back neck seam"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "CBN",
+    "axis": "y"
+   },
+   "view": "back",
+   "toleranceCm": 0.3
+  },
+  {
+   "code": "L",
+   "label": {
+    "ko": "넥 립 폭",
+    "en": "Neck rib width"
+   },
+   "howToMeasure": {
+    "ko": "완성 립 폭",
+    "en": "Finished rib width"
+   },
+   "measure": {
+    "type": "param",
+    "param": "neck_rib"
+   },
+   "view": "front"
+  },
+  {
+   "code": "M",
+   "label": {
+    "ko": "소매통",
+    "en": "Bicep width"
+   },
+   "howToMeasure": {
+    "ko": "겨드랑 2.5 cm 아래 단면 (도식 각도는 표현용)",
+    "en": "2.5 cm below underarm (drawing angle is schematic)"
+   },
+   "measure": {
+    "type": "param",
+    "param": "bicep_width"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  }
+ ],
+ "constraints": [
+  {
+   "id": "C1",
+   "expr": "SL_I.x > UA.x",
+   "severity": "error",
+   "message": {
+    "ko": "소매가 몸판과 겹칩니다. 소매 각도를 키우세요",
+    "en": "Sleeve overlaps body; increase sleeve angle"
+   }
+  },
+  {
+   "id": "C2",
+   "expr": "neck_rib < front_neck_drop - 1",
+   "severity": "warning",
+   "message": {
+    "ko": "넥 립이 앞목 깊이에 비해 너무 넓습니다",
+    "en": "Neck rib too wide for front neck drop"
+   }
+  },
+  {
+   "id": "C3",
+   "expr": "sleeve_opening_half <= dist(SP, UA) + 3",
+   "severity": "warning",
+   "message": {
+    "ko": "소매부리가 진동보다 넓습니다",
+    "en": "Sleeve opening wider than armhole"
+   }
+  },
+  {
+   "id": "C4",
+   "expr": "armhole_straight > arm_dx + 1",
+   "severity": "error",
+   "message": {
+    "ko": "진동 직선이 가슴-어깨 차이보다 짧습니다",
+    "en": "Armhole straight is shorter than chest-shoulder offset"
+   }
+  },
+  {
+   "id": "C5",
+   "expr": "bicep_width >= sleeve_opening_half",
+   "severity": "warning",
+   "message": {
+    "ko": "소매통이 소매부리보다 좁습니다",
+    "en": "Bicep narrower than sleeve opening"
+   }
+  },
+  {
+   "id": "C6",
+   "expr": "sleeve_angle >= a_min",
+   "severity": "info",
+   "message": {
+    "ko": "소매가 거꾸로 넓어지지 않도록 도식 각도를 자동으로 키웠습니다",
+    "en": "Sleeve angle raised automatically to avoid reverse taper"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1164 @@
+{
+ "schema": "ft.worksheet_filled/1",
+ "example": "예시 값 (EXAMPLE) — 실제 제품·실측 아님",
+ "template": "1.0.0",
+ "values": {
+  "ws.h.brand": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r1c1",
+    "*.TB"
+   ]
+  },
+  "ws.h.season": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r1c2",
+    "*.TB"
+   ]
+  },
+  "ws.h.style_no": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r1c3",
+    "*.TB"
+   ]
+  },
+  "ws.h.style_name": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r1c4",
+    "*.TB"
+   ]
+  },
+  "ws.h.category": {
+   "v": "상의 / 셔츠",
+   "st": "estimate",
+   "src": "ai",
+   "pdf": [
+    "P0.HDR.r1c5"
+   ]
+  },
+  "ws.h.stage": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r2c2"
+   ]
+  },
+  "ws.h.gender": {
+   "v": "여성 성인",
+   "st": "estimate",
+   "src": "ai"
+  },
+  "ws.h.size_system": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r2c4"
+   ]
+  },
+  "ws.h.base_size": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r2c4"
+   ]
+  },
+  "ws.h.size_range": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r2c5",
+    "P0.SPEC.head"
+   ]
+  },
+  "ws.h.fit": {
+   "v": "정핏",
+   "st": "estimate",
+   "src": "template_default",
+   "note": "기본 정핏 (AD-07)"
+  },
+  "ws.h.shell": {
+   "v": "면 옥스퍼드",
+   "st": "estimate",
+   "src": "ai"
+  },
+  "ws.h.shell_comp": {
+   "v": null,
+   "st": "needs_check",
+   "src": "—",
+   "text": "[확인 필요]"
+  },
+  "ws.h.colourway": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r3c3"
+   ]
+  },
+  "ws.h.factory": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r3c4"
+   ]
+  },
+  "ws.h.market": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r3c5"
+   ]
+  },
+  "ws.h.due": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r3c6"
+   ]
+  },
+  "ws.h.pattern_maker": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r4c1"
+   ]
+  },
+  "ws.h.measuring": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r4c2"
+   ]
+  },
+  "ws.h.stretch": {
+   "v": "없음 (우븐)",
+   "st": "estimate",
+   "src": "ai"
+  },
+  "ws.h.origin": {
+   "v": null,
+   "st": "empty",
+   "src": "user",
+   "pdf": [
+    "P0.HDR.r4c4"
+   ]
+  },
+  "ws.h.source": {
+   "v": "shirt_front_flatlay.jpg",
+   "st": "confirmed",
+   "src": "user",
+   "note": "파일명만, 이미지 저장 안 함 (D1)"
+  },
+  "ws.h.input_type": {
+   "v": "플랫레이 사진",
+   "st": "confirmed",
+   "src": "user"
+  },
+  "ws.h.preview": {
+   "v": "flat.front.svg",
+   "st": "estimate",
+   "src": "engine"
+  },
+  "ws.h.version": {
+   "v": "v1.0",
+   "st": "confirmed",
+   "src": "auto"
+  },
+  "ws.h.state": {
+   "v": "초안",
+   "st": "confirmed",
+   "src": "auto"
+  },
+  "ws.h.scale": {
+   "v": "MAIN 1:20 · P1 1:10 · D 1:2",
+   "st": "confirmed",
+   "src": "auto"
+  },
+  "ws.m.ref": {
+   "v": {
+    "key": "body_length",
+    "pom": "A",
+    "value_cm": 76.0,
+    "source": "user"
+   },
+   "st": "confirmed",
+   "src": "user"
+  },
+  "ws.n.estimates": {
+   "v": [
+    "추정 재봉선 9개 → P1 △추정 · P3",
+    "확인 필요 질문 5건 → P3.Q",
+    "뒤 사진 없음: 뒤 뷰는 구조선만 추정"
+   ],
+   "st": "estimate",
+   "src": "auto"
+  }
+ },
+ "callouts": [
+  {
+   "id": "F01",
+   "target": "C02",
+   "text": "버튼다운 칼라"
+  },
+  {
+   "id": "F02",
+   "target": "C03",
+   "text": "겉 앞단"
+  },
+  {
+   "id": "F03",
+   "target": "C03a",
+   "text": "단추"
+  },
+  {
+   "id": "F04",
+   "target": "C03b",
+   "text": "단추구멍"
+  },
+  {
+   "id": "B01",
+   "target": "C10",
+   "text": "버튼다운 칼라 (추정)"
+  },
+  {
+   "id": "F05",
+   "target": "C05",
+   "text": "배럴 커프스"
+  },
+  {
+   "id": "B02",
+   "target": "C06",
+   "text": "소매 트임(검렛·바인딩) (추정)"
+  },
+  {
+   "id": "B03",
+   "target": "C07",
+   "text": "커프스 턱 (추정)"
+  },
+  {
+   "id": "F06",
+   "target": "C04",
+   "text": "패치 포켓"
+  },
+  {
+   "id": "F07",
+   "target": "C08",
+   "text": "앞 요크(어깨 넘어온 선)"
+  },
+  {
+   "id": "B04",
+   "target": "C09",
+   "text": "뒤 요크 (추정)"
+  },
+  {
+   "id": "F08",
+   "target": "C11",
+   "text": "라운드(셔츠테일) 밑단"
+  }
+ ],
+ "detail_specs": [
+  {
+   "id": "DS01",
+   "calloutId": "F01",
+   "part": "neck_collar / collar.button_down",
+   "label": "버튼다운 칼라",
+   "count_dir": {
+    "count": 2
+   },
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C02",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P3.SEAM"
+   ]
+  },
+  {
+   "id": "DS02",
+   "calloutId": "F02",
+   "part": "closure / placket.front",
+   "label": "겉 앞단",
+   "count_dir": {},
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C03",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P2.BOM"
+   ]
+  },
+  {
+   "id": "DS03",
+   "calloutId": "F03",
+   "part": "closure / button",
+   "label": "단추",
+   "count_dir": {
+    "count": 7
+   },
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C03a",
+   "parent": "C03",
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P2.BOM"
+   ]
+  },
+  {
+   "id": "DS04",
+   "calloutId": "F04",
+   "part": "closure / buttonhole",
+   "label": "단추구멍",
+   "count_dir": {
+    "direction": "vertical"
+   },
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C03b",
+   "parent": "C03",
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P2.BOM"
+   ]
+  },
+  {
+   "id": "DS05",
+   "calloutId": "B01",
+   "part": "neck_collar / collar.button_down",
+   "label": "버튼다운 칼라",
+   "count_dir": {},
+   "visibility": "inferred (IR-SH-03)",
+   "st": "estimate",
+   "comp": "C10",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P3.SEAM"
+   ]
+  },
+  {
+   "id": "DS06",
+   "calloutId": "F05",
+   "part": "sleeve_cuff / cuff.barrel",
+   "label": "배럴 커프스",
+   "count_dir": {
+    "count": 1,
+    "corner": "square"
+   },
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C05",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P4.POM"
+   ]
+  },
+  {
+   "id": "DS07",
+   "calloutId": "B02",
+   "part": "sleeve_cuff / placket.sleeve",
+   "label": "소매 트임(검렛·바인딩)",
+   "count_dir": {},
+   "visibility": "inferred (IR-SH-06)",
+   "st": "estimate",
+   "comp": "C06",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P4.POM"
+   ]
+  },
+  {
+   "id": "DS08",
+   "calloutId": "B03",
+   "part": "sleeve_cuff / pleat.cuff",
+   "label": "커프스 턱",
+   "count_dir": {},
+   "visibility": "inferred (IR-SH-07)",
+   "st": "estimate",
+   "comp": "C07",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P4.POM"
+   ]
+  },
+  {
+   "id": "DS09",
+   "calloutId": "F06",
+   "part": "pocket / patch",
+   "label": "패치 포켓",
+   "count_dir": {
+    "side": "wearer_left",
+    "corner": "pointed"
+   },
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C04",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D"
+   ]
+  },
+  {
+   "id": "DS10",
+   "calloutId": "F07",
+   "part": "seamline / yoke.front",
+   "label": "앞 요크(어깨 넘어온 선)",
+   "count_dir": {},
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C08",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.VIEW",
+    "P3.SEAM"
+   ]
+  },
+  {
+   "id": "DS11",
+   "calloutId": "B04",
+   "part": "seamline / yoke.back",
+   "label": "뒤 요크",
+   "count_dir": {},
+   "visibility": "inferred (IR-SH-01)",
+   "st": "estimate",
+   "comp": "C09",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.VIEW",
+    "P3.SEAM"
+   ]
+  },
+  {
+   "id": "DS12",
+   "calloutId": "F08",
+   "part": "hem_vent / hem.curved",
+   "label": "라운드(셔츠테일) 밑단",
+   "count_dir": {},
+   "visibility": "confirmed",
+   "st": "estimate",
+   "comp": "C11",
+   "parent": null,
+   "pdf": [
+    "P1.DS",
+    "P1.DS",
+    "P1-D",
+    "P3.SEAM"
+   ]
+  }
+ ],
+ "detail_views": [
+  {
+   "comp": "C02",
+   "calloutId": "F01",
+   "title": "버튼다운 칼라 (앞)",
+   "trigger": "DV-01",
+   "priority": 1,
+   "scale": "1:2",
+   "crop_mm": [
+    60.0,
+    81.0
+   ],
+   "estimate_band": false,
+   "cell": "P1-D(1).ROW1.L1",
+   "id": "D01"
+  },
+  {
+   "comp": "C03",
+   "calloutId": "F02",
+   "title": "겉 앞단 (앞)",
+   "trigger": "DV-03",
+   "priority": 1,
+   "scale": "1:2",
+   "crop_mm": [
+    62.5,
+    63.0
+   ],
+   "estimate_band": false,
+   "cell": "P1-D(1).ROW1.L2",
+   "id": "D02"
+  },
+  {
+   "comp": "C10",
+   "calloutId": "B01",
+   "title": "버튼다운 칼라 (뒤)",
+   "trigger": "DV-01",
+   "priority": 1,
+   "scale": "1:2",
+   "crop_mm": [
+    110.0,
+    39.5
+   ],
+   "estimate_band": true,
+   "cell": "P1-D(1).ROW2.Wh1",
+   "id": "D03"
+  },
+  {
+   "comp": "C05",
+   "calloutId": "F05",
+   "title": "배럴 커프스 (앞)",
+   "trigger": "DV-01",
+   "priority": 2,
+   "scale": "1:2",
+   "crop_mm": [
+    75.5,
+    75.5
+   ],
+   "estimate_band": false,
+   "cell": "P1-D(2).ROW1.L1",
+   "id": "D04"
+  },
+  {
+   "comp": "C06",
+   "calloutId": "B02",
+   "title": "소매 트임(검렛·바인딩) (뒤)",
+   "trigger": "DV-01",
+   "priority": 2,
+   "scale": "1:2",
+   "crop_mm": [
+    80.5,
+    80.5
+   ],
+   "estimate_band": true,
+   "cell": "P1-D(2).ROW1.L2",
+   "id": "D05"
+  },
+  {
+   "comp": "C04",
+   "calloutId": "F06",
+   "title": "패치 포켓 (앞)",
+   "trigger": "DV-01",
+   "priority": 3,
+   "scale": "1:2",
+   "crop_mm": [
+    70.0,
+    77.5
+   ],
+   "estimate_band": false,
+   "cell": "P1-D(2).ROW2.L1",
+   "id": "D06"
+  },
+  {
+   "comp": "C09",
+   "calloutId": "B04",
+   "title": "뒤 요크 (뒤)",
+   "trigger": "DV-04",
+   "priority": 4,
+   "scale": "1:2",
+   "crop_mm": [
+    50.0,
+    55.0
+   ],
+   "estimate_band": true,
+   "cell": "P1-D(2).ROW2.L2",
+   "id": "D07"
+  }
+ ],
+ "pom": [
+  {
+   "code": "A",
+   "name": "총장 (HPS에서)",
+   "base": 76.0,
+   "st": "confirmed",
+   "src": "user",
+   "pdf": "P0.SPEC / P4.POM (굵게)"
+  },
+  {
+   "code": "B",
+   "name": "가슴 단면",
+   "base": 56.0,
+   "st": "estimate",
+   "src": "computed",
+   "conf": "medium",
+   "tol": "[확인 필요]",
+   "pdf": "P0.SPEC / P4.POM (회색 기울임 + '(추정)')"
+  },
+  {
+   "code": "C",
+   "name": "밑단 단면",
+   "base": 54.0,
+   "st": "estimate",
+   "src": "computed",
+   "conf": "medium",
+   "tol": "[확인 필요]",
+   "pdf": "P0.SPEC / P4.POM (회색 기울임 + '(추정)')"
+  },
+  {
+   "code": "D",
+   "name": "어깨너비",
+   "base": 47.0,
+   "st": "estimate",
+   "src": "computed",
+   "conf": "medium",
+   "tol": "[확인 필요]",
+   "pdf": "P0.SPEC / P4.POM (회색 기울임 + '(추정)')"
+  },
+  {
+   "code": "F",
+   "name": "소매 길이",
+   "base": 64.0,
+   "st": "estimate",
+   "src": "computed",
+   "conf": "low",
+   "tol": "[확인 필요]",
+   "pdf": "P0.SPEC / P4.POM (회색 기울임 + '(추정)')"
+  },
+  {
+   "code": "H",
+   "name": "커프스 높이",
+   "base": 6.5,
+   "st": "estimate",
+   "src": "computed",
+   "conf": "medium",
+   "tol": "[확인 필요]",
+   "pdf": "P0.SPEC / P4.POM (회색 기울임 + '(추정)')"
+  },
+  {
+   "code": "P",
+   "name": "포켓 너비",
+   "base": 12.0,
+   "st": "estimate",
+   "src": "computed",
+   "conf": "medium",
+   "tol": "[확인 필요]",
+   "pdf": "P0.SPEC / P4.POM (회색 기울임 + '(추정)')"
+  }
+ ],
+ "bom": [
+  {
+   "id": "B01",
+   "class": "겉감",
+   "desc": "면 옥스퍼드",
+   "st": "estimate",
+   "vis": "confirmed",
+   "supplier": null,
+   "comp": "[확인 필요]",
+   "pdf": "P2.BOM / P0.BOM"
+  },
+  {
+   "id": "B02",
+   "class": "심지",
+   "desc": "접착 심지",
+   "st": "estimate",
+   "vis": "inferred (IR-SH-04)",
+   "supplier": null,
+   "comp": null,
+   "pdf": "P2.BOM / P0.BOM"
+  },
+  {
+   "id": "B03",
+   "class": "부자재",
+   "desc": "4구멍 단추",
+   "st": "estimate",
+   "vis": "confirmed",
+   "supplier": null,
+   "comp": null,
+   "pdf": "P2.BOM / P0.BOM",
+   "qty": "11개 (도식 계산, 여분 0)"
+  }
+ ],
+ "construction": [
+  {
+   "loc": "S01 앞 요크(어깨 넘어온 선) seam:neck→seam:armhole (앞)",
+   "preset": "겹쳐박기",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S01: 겹쳐박기, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S02 뒤 요크 CBN+param:yoke_depth→seam:armhole (뒤)",
+   "preset": "겹쳐박기",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "추정 · IR-SH-01",
+   "st": "estimate",
+   "sop": "S02: 겹쳐박기, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S03 버튼다운 칼라 STAND_CF→HPS (앞)",
+   "preset": "일반 봉제",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S03: 일반 봉제, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S04 버튼다운 칼라 CBN→HPS (뒤)",
+   "preset": "일반 봉제",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "추정 · IR-SH-03",
+   "st": "estimate",
+   "sop": "S04: 일반 봉제, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S05 몸판 실루엣 SP→UA (앞)",
+   "preset": "쌈솔",
+   "stitch": "이중환봉(401)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 2줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S05: 쌈솔, 이중환봉(401), 상침 2줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S06 몸판 실루엣 SP→UA (뒤)",
+   "preset": "쌈솔",
+   "stitch": "이중환봉(401)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 2줄",
+   "vis": "추정 · IR-CM-03",
+   "st": "estimate",
+   "sop": "S06: 쌈솔, 이중환봉(401), 상침 2줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S07 몸판 실루엣 UA→HEM_S (앞·뒤)",
+   "preset": "쌈솔",
+   "stitch": "이중환봉(401)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 2줄",
+   "vis": "추정 · IR-SH-08",
+   "st": "estimate",
+   "sop": "S07: 쌈솔, 이중환봉(401), 상침 2줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S08 셋인 소매 UA→CUFF_I (앞·뒤)",
+   "preset": "쌈솔",
+   "stitch": "이중환봉(401)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 2줄",
+   "vis": "추정 · IR-SH-08",
+   "st": "estimate",
+   "sop": "S08: 쌈솔, 이중환봉(401), 상침 2줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S09 겉 앞단 STAND_CF→HEM_C (앞)",
+   "preset": "겹쳐박기",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 2줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S09: 겹쳐박기, 본봉(301), 상침 2줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S10 배럴 커프스 CUFF_O→CUFF_I (앞)",
+   "preset": "일반 봉제",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S10: 일반 봉제, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S10b 배럴 커프스 CUFF_O→CUFF_I (뒤)",
+   "preset": "일반 봉제",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "추정 · IR-SH-06",
+   "st": "estimate",
+   "sop": "S10b: 일반 봉제, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S11 소매 트임(검렛·바인딩) CUFF_O~CUFF_I@0.5→param:sleeve_placket_length (뒤)",
+   "preset": "일반 봉제",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "추정 · IR-SH-06",
+   "st": "estimate",
+   "sop": "S11: 일반 봉제, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S12 라운드(셔츠테일) 밑단 HEM_C→HEM_S (앞)",
+   "preset": "접어박기(단처리)",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S12: 접어박기(단처리), 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S12b 라운드(셔츠테일) 밑단 HEM_C→HEM_S (뒤)",
+   "preset": "접어박기(단처리)",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "추정 · IR-SH-10",
+   "st": "estimate",
+   "sop": "S12b: 접어박기(단처리), 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S13 패치 포켓 POC_TL→POC_TR (앞)",
+   "preset": "겹쳐박기",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "상침 1줄",
+   "vis": "보임",
+   "st": "estimate",
+   "sop": "S13: 겹쳐박기, 본봉(301), 상침 1줄, 시접 [공장 기준]"
+  },
+  {
+   "loc": "S14 버튼다운 칼라 CFN→HPS (앞·뒤)",
+   "preset": "일반 봉제",
+   "stitch": "본봉(301)",
+   "spc": "[확인 필요]",
+   "sa": "[공장 기준]",
+   "ts": "—",
+   "vis": "추정 · IR-CM-05",
+   "st": "estimate",
+   "sop": "S14: 일반 봉제, 본봉(301), 시접 [공장 기준]"
+  }
+ ],
+ "seams": [
+  {
+   "id": "S01",
+   "kind": "seam",
+   "part": "seamline.yoke.front",
+   "view": "front",
+   "from": "seam:neck",
+   "to": "seam:armhole",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S02",
+   "kind": "seam",
+   "part": "seamline.yoke.back",
+   "view": "back",
+   "from": "CBN+param:yoke_depth",
+   "to": "seam:armhole",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "rule_id": "IR-SH-01",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S03",
+   "kind": "seam",
+   "part": "neck_collar.collar.button_down",
+   "view": "front",
+   "from": "STAND_CF",
+   "to": "HPS",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S04",
+   "kind": "seam",
+   "part": "neck_collar.collar.button_down",
+   "view": "back",
+   "from": "CBN",
+   "to": "HPS",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "rule_id": "IR-SH-03",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S05",
+   "kind": "seam",
+   "part": "silhouette",
+   "view": "front",
+   "from": "SP",
+   "to": "UA",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S06",
+   "kind": "seam",
+   "part": "silhouette",
+   "view": "back",
+   "from": "SP",
+   "to": "UA",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "rule_id": "IR-CM-03",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S07",
+   "kind": "seam",
+   "part": "silhouette",
+   "view": "front+back",
+   "from": "UA",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "rule_id": "IR-SH-08",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S08",
+   "kind": "seam",
+   "part": "sleeve_cuff.sleeve.set_in",
+   "view": "front+back",
+   "from": "UA",
+   "to": "CUFF_I",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "rule_id": "IR-SH-08",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S09",
+   "kind": "seam",
+   "part": "closure.placket.front",
+   "view": "front",
+   "from": "STAND_CF",
+   "to": "HEM_C",
+   "side": "wearer_right",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S10",
+   "kind": "seam",
+   "part": "sleeve_cuff.cuff.barrel",
+   "view": "front",
+   "from": "CUFF_O",
+   "to": "CUFF_I",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S10b",
+   "kind": "seam",
+   "part": "sleeve_cuff.cuff.barrel",
+   "view": "back",
+   "from": "CUFF_O",
+   "to": "CUFF_I",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "rule_id": "IR-SH-06",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S11",
+   "kind": "seam",
+   "part": "sleeve_cuff.placket.sleeve",
+   "view": "back",
+   "from": "CUFF_O~CUFF_I@0.5",
+   "to": "param:sleeve_placket_length",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "rule_id": "IR-SH-06",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S12",
+   "kind": "edge",
+   "part": "hem_vent.hem.curved",
+   "view": "front",
+   "from": "HEM_C",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S12b",
+   "kind": "edge",
+   "part": "hem_vent.hem.curved",
+   "view": "back",
+   "from": "HEM_C",
+   "to": "HEM_S",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "medium",
+   "rule_id": "IR-SH-10",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  },
+  {
+   "id": "S13",
+   "kind": "topstitch",
+   "part": "pocket.patch",
+   "view": "front",
+   "from": "POC_TL",
+   "to": "POC_TR",
+   "side": "wearer_left",
+   "visibility": "confirmed",
+   "confidence": "high",
+   "rule_id": null,
+   "st": "estimate",
+   "pdf": "P1.VIEW"
+  },
+  {
+   "id": "S14",
+   "kind": "hidden",
+   "part": "neck_collar.collar.button_down",
+   "view": "front+back",
+   "from": "CFN",
+   "to": "HPS",
+   "side": "mirror",
+   "visibility": "inferred",
+   "confidence": "high",
+   "rule_id": "IR-CM-05",
+   "st": "estimate",
+   "pdf": "P1.VIEW + △추정"
+  }
+ ],
+ "questions": [
+  {
+   "q": "요크: 2겹 / 1겹?",
+   "rule_id": "IR-SH-02",
+   "target": "C09",
+   "pdf": "P3.Q"
+  },
+  {
+   "q": "쌈솔 / 일반(오버로크)?",
+   "rule_id": "IR-SH-08",
+   "target": "S07",
+   "pdf": "P3.Q"
+  },
+  {
+   "q": "뒤 칼라 CB 단추 있음 / 없음?",
+   "rule_id": "IR-SH-05",
+   "target": "C10",
+   "pdf": "P3.Q"
+  },
+  {
+   "q": "소매 턱 수·방향?",
+   "rule_id": "IR-SH-07",
+   "target": "C07",
+   "pdf": "P3.Q"
+  },
+  {
+   "q": "뒤 박스 주름 유무 (뒤 사진 없음)",
+   "rule_id": "IR-CM-10",
+   "target": "back",
+   "pdf": "P3.Q"
+  }
+ ],
+ "notes": [
+  "★ 깃 끝 단추 2개 보임",
+  "추정 재봉선 9개 → P1 △추정 · P3",
+  "확인 필요 질문 5건 → P3.Q",
+  "뒤 사진 없음: 뒤 뷰는 구조선만 추정"
+ ],
+ "banner": "미완성 15건 (사용자 입력 칸) · 예시 값 (EXAMPLE)",
+ "empty_required": [
+  "ws.h.brand",
+  "ws.h.season",
+  "ws.h.style_no",
+  "ws.h.style_name",
+  "ws.h.stage",
+  "ws.h.size_system",
+  "ws.h.base_size",
+  "ws.h.size_range",
+  "ws.h.colourway",
+  "ws.h.factory",
+  "ws.h.market",
+  "ws.h.due",
+  "ws.h.pattern_maker",
+  "ws.h.measuring",
+  "ws.h.origin"
+ ]
+}

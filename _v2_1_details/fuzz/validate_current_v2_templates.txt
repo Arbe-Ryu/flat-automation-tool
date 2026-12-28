@@ -1,0 +1,7 @@
+== shirt_basic.json  (shirt_basic 1.1.0)
+  warn  S11 front.F01: hard-coded number in callout text (goes stale when the param changes)
+  warn  S11 front.F02: hard-coded number in callout text (goes stale when the param changes)
+  warn  S11 front.F03: hard-coded number in callout text (goes stale when the param changes)
+  -> 0 error(s), 3 warning(s), variants checked: 10
+== tshirt_basic.json  (tshirt_basic 1.1.0)
+  -> 0 error(s), 0 warning(s), variants checked: 4

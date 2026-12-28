@@ -1,0 +1,18 @@
+== shirt_basic: params 36, derived 10, points 35
+ unknown identifiers: none
+ points using xAtY/yAtX/len: ['YOKE_S']
+ orphan params (DR-01): ['buttonhole_orientation']
+ pomCodes in params: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'P', 'Q']  poms defined: ['A', 'B', 'F']
+  POM B straight UA UA' from in points: True to in points: False
+ keys/values outside TS types 13-2: ['buttonhole.orientation:param:buttonhole_orientation', 'buttonhole.side:overlap', 'joinMirror', 'layer:guide', 'offsetOf.trimTo', 'side:left', 'side:right']
+ default: issues [] constraint violations []
+ fuzz 100 (seed 1): failing runs 27 {'ValueError: no intersection': 27} constraint hits {'C2': 25, 'C3': 40, 'C4': 23, 'C5': 10, 'C1': 26}
+== tshirt_basic: params 16, derived 6, points 9
+ unknown identifiers: none
+ points using xAtY/yAtX/len: []
+ orphan params (DR-01): []
+ pomCodes in params: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']  poms defined: ['A', 'B', 'I']
+  POM I straight HPS HPS' from in points: True to in points: False
+ keys/values outside TS types 13-2: ['joinMirror', 'layer:guide', 'offsetOf.trimTo', 'side:right']
+ default: issues [] constraint violations []
+ fuzz 100 (seed 1): failing runs 0 {} constraint hits {'C1': 56, 'C3': 30, 'C2': 2}

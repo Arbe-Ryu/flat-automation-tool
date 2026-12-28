@@ -1,0 +1,18 @@
+== shirt_basic_v1.1.0.json  (shirt_basic 1.1.0)
+  ERROR S01 front.F03: target "cuff" is not a path or closure in view front
+  ERROR D01 [default] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [hem_shape=straight] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [cuff_pleat_count=max] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [button_count=max] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [buttonhole_orientation=horizontal] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [pocket_enabled=on] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [box_pleat=on] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [pocket flap+round] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [artwork back] front.F03 shown but target "cuff" not drawn
+  ERROR D01 [tape+binding] front.F03 shown but target "cuff" not drawn
+  warn  S11 front.F01: hard-coded number in callout text (goes stale when the param changes)
+  warn  S11 front.F02: hard-coded number in callout text (goes stale when the param changes)
+  warn  S11 front.F03: hard-coded number in callout text (goes stale when the param changes)
+  -> 11 error(s), 3 warning(s), variants checked: 10
+== tshirt_basic_v1.1.0.json  (tshirt_basic 1.1.0)
+  -> 0 error(s), 0 warning(s), variants checked: 4

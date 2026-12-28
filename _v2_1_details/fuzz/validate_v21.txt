@@ -1,0 +1,4 @@
+== shirt_basic_v21.json  (shirt_basic 1.2.0)
+  -> 0 error(s), 0 warning(s), variants checked: 31
+== tshirt_basic_v21.json  (tshirt_basic 1.2.0)
+  -> 0 error(s), 0 warning(s), variants checked: 9

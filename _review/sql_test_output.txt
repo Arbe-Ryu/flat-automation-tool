@@ -1,0 +1,36 @@
+applied 0000_supabase_shim_TEST_ONLY.sql
+applied 0001_0005_ddl.sql
+applied 0006_rls_policies.sql
+applied 0007_functions_triggers.sql
+PASS seed field_definitions 103 rows 
+PASS duplicate standard field_key rejected 
+PASS audit: flats.params.sleeve_length rows (insert + merged update) [('flats.params.sleeve_length', None, 60, '초기 입력', 'insert'), ('flats.params.sleeve_length', 60, 57, '초기 입력', 'update')]
+PASS audit: fields.brief.brand logged with change_reason [('fields.brief.brand', 'ARBE', '초기 입력'), ('fields.brief.brand.source', 'user', '초기 입력')]
+PASS audit: user cannot insert audit log directly 
+PASS check: on_hold without owner/due rejected ('23514', 'ERROR:  new row for relation "field_values" violates check constraint "field_values_check"')
+PASS isolation: org B sees 0 styles of org A 
+PASS isolation: org B sees 0 field_values of org A 
+PASS isolation: org B cannot insert into org A ('42501', 'ERROR:  new row violates row-level security policy for table "styles"')
+PASS global: field_definitions readable (103) 
+PASS global: glossary readable 
+PASS global: glossary not writable 
+PASS global: standard field_definitions not writable 
+PASS viewer: can read style 
+PASS viewer: cannot create style ('42501', 'ERROR:  new row violates row-level security policy for table "styles"')
+PASS viewer: can comment 
+PASS viewer: cannot approve 
+PASS status: direct update to ACTIVE_APPROVED blocked ('P0001', 'ERROR:  STATUS_CHANGE_VIA_FUNCTION_ONLY')
+PASS submit: blocked without check run (RED_NOT_ZERO) ('P0001', 'ERROR:  RED_NOT_ZERO')
+PASS submit: IN_REVIEW 
+PASS submit: field edit blocked while IN_REVIEW (RLS 0 rows) 
+PASS approve: v1.0 draft -> v1.1 ACTIVE_APPROVED v1.1
+PASS lock: trigger VERSION_LOCKED even for service role ('P0001', 'ERROR:  VERSION_LOCKED')
+PASS lock: approved version row VERSION_LOCKED ('P0001', 'ERROR:  VERSION_LOCKED')
+PASS approve: blocked by compliance error ('P0001', 'ERROR:  COMPLIANCE_VIOLATION')
+PASS approve: v1.2 active, v1.1 superseded, single active ('v1.2', {'052b5481-f2c0-4ae1-ba48-023529faaba0': 'SUPERSEDED', '63aaf99e-029b-4fe4-9797-ad801cf18584': 'ACTIVE_APPROVED'})
+PASS storage: member upload to own org path 
+PASS storage: other org cannot read 
+PASS storage: other org cannot upload ('42501', 'ERROR:  new row violates row-level security policy for table "objects"')
+PASS RLS enabled on all public tables (31) 0
+
+RESULT 30/30 passed

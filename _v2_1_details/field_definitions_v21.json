@@ -1,0 +1,3076 @@
+[
+ {
+  "org_id": null,
+  "field_key": "brief.brand",
+  "legacy_id": "F01-01",
+  "step": 1,
+  "label": {
+   "ko": "브랜드",
+   "en": "Brand"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 1,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.season",
+  "legacy_id": "F01-02",
+  "step": 1,
+  "label": {
+   "ko": "시즌·드롭",
+   "en": "Season"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 2,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.style_no",
+  "legacy_id": "F01-03",
+  "step": 1,
+  "label": {
+   "ko": "품번",
+   "en": "Style No."
+  },
+  "data_type": "string(regex)",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 3,
+  "note": {
+   "ko": "자동 채번 규칙 선택 가능"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.style_name",
+  "legacy_id": "F01-04",
+  "step": 1,
+  "label": {
+   "ko": "품명",
+   "en": "Style name"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 4,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.category",
+  "legacy_id": "F01-05",
+  "step": 1,
+  "label": {
+   "ko": "카테고리·아이템",
+   "en": "Category"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 5,
+  "note": {
+   "ko": "도식 템플릿 선택에 사용"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.gender_and_age_group",
+  "legacy_id": "F01-06",
+  "step": 1,
+  "label": {
+   "ko": "성별·연령 구분",
+   "en": "Gender & age group"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 6,
+  "note": {
+   "ko": "아동용이면 F09 아동 필드 열림"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.target_market",
+  "legacy_id": "F01-07",
+  "step": 1,
+  "label": {
+   "ko": "판매 국가",
+   "en": "Target market(s)"
+  },
+  "data_type": "string[] (ISO 3166-1 alpha-2)",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 7,
+  "note": {
+   "ko": "라벨·사이즈 프리셋"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.factory_country_and_language",
+  "legacy_id": "F01-08",
+  "step": 1,
+  "label": {
+   "ko": "공장 위치·언어",
+   "en": "Factory country & language"
+  },
+  "data_type": "enum + string",
+  "required": "required",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 8,
+  "note": {
+   "ko": "출력 언어·단위 프리셋"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.target_cost_and_price",
+  "legacy_id": "F01-09",
+  "step": 1,
+  "label": {
+   "ko": "목표 원가·판매가",
+   "en": "Target cost & price"
+  },
+  "data_type": "decimal(12,2)+currency",
+  "required": "optional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 9,
+  "note": {
+   "ko": "공장 출력에서 숨김 기본"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.planned_qty",
+  "legacy_id": "F01-10",
+  "step": 1,
+  "label": {
+   "ko": "계획 수량",
+   "en": "Planned qty"
+  },
+  "data_type": "integer",
+  "required": "optional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 10,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "brief.version",
+  "legacy_id": "F01-11",
+  "step": 1,
+  "label": {
+   "ko": "문서 버전·대체 버전",
+   "en": "Version"
+  },
+  "data_type": "version",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 11,
+  "note": {
+   "ko": "7-6 버전 규칙"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "design.design_source_file",
+  "legacy_id": "F02-01",
+  "step": 2,
+  "label": {
+   "ko": "디자인 원본",
+   "en": "Design source file"
+  },
+  "data_type": "asset[]",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 12,
+  "note": {
+   "ko": "일러스트·사진·도식 파일"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "design.input_type",
+  "legacy_id": "F02-02",
+  "step": 2,
+  "label": {
+   "ko": "입력 종류",
+   "en": "Input type"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 13,
+  "note": {
+   "ko": "일러스트 / 착용 사진 / 플랫레이 / 도식"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "design.reference_and_instruction",
+  "legacy_id": "F02-03",
+  "step": 2,
+  "label": {
+   "ko": "레퍼런스와 지시",
+   "en": "Reference & instruction"
+  },
+  "data_type": "jsonb[] {asset_id, instruction: copy|change|factory_proposal, note}",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 14,
+  "note": {
+   "ko": "Copy / Change / 공장제안"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "design.defining_features",
+  "legacy_id": "F02-04",
+  "step": 2,
+  "label": {
+   "ko": "정의적 특징 ★",
+   "en": "Defining features"
+  },
+  "data_type": "jsonb[] {text_i18n, callout_ids[]}",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 15,
+  "note": {
+   "ko": "콜아웃·BOM·점검표에 연결"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "design.design_intent",
+  "legacy_id": "F02-05",
+  "step": 2,
+  "label": {
+   "ko": "디자인 의도 메모",
+   "en": "Design intent"
+  },
+  "data_type": "text_i18n",
+  "required": "optional",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 16,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.size_system",
+  "legacy_id": "F03-01",
+  "step": 3,
+  "label": {
+   "ko": "사이즈 기준 지역",
+   "en": "Size system"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 17,
+  "note": {
+   "ko": "KR / US / JP / EU / 브랜드 자체"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.base_size",
+  "legacy_id": "F03-02",
+  "step": 3,
+  "label": {
+   "ko": "기준 사이즈",
+   "en": "Base size"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 18,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.size_range",
+  "legacy_id": "F03-03",
+  "step": 3,
+  "label": {
+   "ko": "사이즈 범위",
+   "en": "Size range"
+  },
+  "data_type": "string[]",
+  "required": "required",
+  "default_status": "on_hold",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 19,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.reference_body",
+  "legacy_id": "F03-04",
+  "step": 3,
+  "label": {
+   "ko": "기준 인체 치수",
+   "en": "Reference body"
+  },
+  "data_type": "jsonb {bust,waist,hip,height,...} cm",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "AI",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 20,
+  "note": {
+   "ko": "사이즈표에서 자동, 수정 가능"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.fit_and_ease",
+  "legacy_id": "F03-05",
+  "step": 3,
+  "label": {
+   "ko": "핏 여유",
+   "en": "Fit & ease"
+  },
+  "data_type": "enum + jsonb ease cm",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 21,
+  "note": {
+   "ko": "슬림·레귤러·오버 + 부위별 여유"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.calibration",
+  "legacy_id": "F03-06",
+  "step": 3,
+  "label": {
+   "ko": "입력 보정값",
+   "en": "Calibration"
+  },
+  "data_type": "decimal cm",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 22,
+  "note": {
+   "ko": "인물 키, 기준 물체 크기"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "size.stretch_class",
+  "legacy_id": "F03-07",
+  "step": 3,
+  "label": {
+   "ko": "원단 신축성",
+   "en": "Stretch class"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 23,
+  "note": {
+   "ko": "우븐 / 저신축 / 고신축"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.front_and_back_flat",
+  "legacy_id": "F04-01",
+  "step": 4,
+  "label": {
+   "ko": "앞·뒤 도식",
+   "en": "Front & back flat"
+  },
+  "data_type": "flat (SVG + geometry jsonb)",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "AI→FS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 24,
+  "note": {
+   "ko": "자동 초안, 확인 후 확정"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.side_detail_inside",
+  "legacy_id": "F04-02",
+  "step": 4,
+  "label": {
+   "ko": "옆·디테일·안쪽 도식",
+   "en": "Side, detail, inside"
+  },
+  "data_type": "flat[]",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "FS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 25,
+  "note": {
+   "ko": "8-4 기준"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.callouts",
+  "legacy_id": "F04-03",
+  "step": 4,
+  "label": {
+   "ko": "콜아웃 ID·지시",
+   "en": "Callouts"
+  },
+  "data_type": "callout[] (annotation_pins)",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 26,
+  "note": {
+   "ko": "F/B/S/D/I + 2자리"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.linked_ids",
+  "legacy_id": "F04-04",
+  "step": 4,
+  "label": {
+   "ko": "연결 ID",
+   "en": "Linked IDs"
+  },
+  "data_type": "string[]",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 27,
+  "note": {
+   "ko": "BOM·봉제·POM"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.closure_direction",
+  "legacy_id": "F04-05",
+  "step": 4,
+  "label": {
+   "ko": "여밈 방향",
+   "en": "Closure direction"
+  },
+  "data_type": "enum",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": "도식 파라미터 overlap과 같은 값 (DR-10 수정안). 기본값은 성별 관행, 사용자 변경 가능",
+  "include_in_export": true,
+  "sort_order": 28,
+  "note": null,
+  "mvp": true,
+  "options": [
+   {
+    "value": "right_over_left",
+    "label": {
+     "ko": "착용자 오른쪽이 위 (여성 관행)",
+     "en": "Right over left (women's convention)"
+    }
+   },
+   {
+    "value": "left_over_right",
+    "label": {
+     "ko": "착용자 왼쪽이 위 (남성 관행)",
+     "en": "Left over right (men's convention)"
+    }
+   }
+  ],
+  "item_schema": null,
+  "change": "retyped"
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.intentional_asymmetry",
+  "legacy_id": "F04-06",
+  "step": 4,
+  "label": {
+   "ko": "의도된 비대칭",
+   "en": "Intentional asymmetry"
+  },
+  "data_type": "boolean + text",
+  "required": "conditional",
+  "default_status": "not_applicable",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 29,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.scale_note",
+  "legacy_id": "F04-07",
+  "step": 4,
+  "label": {
+   "ko": "축척 표기",
+   "en": "Scale note"
+  },
+  "data_type": "computed",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 30,
+  "note": {
+   "ko": "\"SCALE 1:10\" + 디테일 \"1:D\" (v2.1). 기존 문구 \"비율 도식, 실척 아님\"은 v2.1 수정안 기준으로 교체 필요 [확인: 다른 작업자 범위]"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": "note"
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.detail_specs",
+  "legacy_id": "F04-08",
+  "step": 4,
+  "label": {
+   "ko": "디테일 사양표",
+   "en": "Detail spec table"
+  },
+  "data_type": "detail_spec[] (jsonb)",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "D/TS",
+  "validation": "DR-28: 표시 중인 DetailSpec마다 표시 중인 콜아웃 1개. seam_required면 C 행 1개 이상, bom_required면 BOM 행 1개 이상",
+  "include_in_export": true,
+  "sort_order": 31,
+  "note": {
+   "ko": "도식 템플릿 detailSpecs에서 자동 생성 → 사용자가 수정. 값은 파라미터 참조라 도식과 어긋나지 않음"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "collar",
+    "label": {
+     "ko": "칼라",
+     "en": "Collar"
+    }
+   },
+   {
+    "value": "band",
+    "label": {
+     "ko": "밴드",
+     "en": "Band"
+    }
+   },
+   {
+    "value": "placket",
+    "label": {
+     "ko": "앞단",
+     "en": "Placket"
+    }
+   },
+   {
+    "value": "buttonhole",
+    "label": {
+     "ko": "단추구멍",
+     "en": "Buttonhole"
+    }
+   },
+   {
+    "value": "button",
+    "label": {
+     "ko": "단추",
+     "en": "Button"
+    }
+   },
+   {
+    "value": "pocket",
+    "label": {
+     "ko": "포켓",
+     "en": "Pocket"
+    }
+   },
+   {
+    "value": "flap",
+    "label": {
+     "ko": "플랩",
+     "en": "Flap"
+    }
+   },
+   {
+    "value": "cuff",
+    "label": {
+     "ko": "커프스",
+     "en": "Cuff"
+    }
+   },
+   {
+    "value": "sleeve_placket",
+    "label": {
+     "ko": "소매 트임",
+     "en": "Sleeve placket"
+    }
+   },
+   {
+    "value": "pleat",
+    "label": {
+     "ko": "주름(턱)",
+     "en": "Pleat"
+    }
+   },
+   {
+    "value": "yoke",
+    "label": {
+     "ko": "요크",
+     "en": "Yoke"
+    }
+   },
+   {
+    "value": "dart",
+    "label": {
+     "ko": "다트",
+     "en": "Dart"
+    }
+   },
+   {
+    "value": "vent",
+    "label": {
+     "ko": "트임",
+     "en": "Vent"
+    }
+   },
+   {
+    "value": "loop",
+    "label": {
+     "ko": "루프",
+     "en": "Loop"
+    }
+   },
+   {
+    "value": "bartack",
+    "label": {
+     "ko": "바택(통크)",
+     "en": "Bartack"
+    }
+   },
+   {
+    "value": "label",
+    "label": {
+     "ko": "라벨",
+     "en": "Label"
+    }
+   },
+   {
+    "value": "artwork",
+    "label": {
+     "ko": "아트워크",
+     "en": "Artwork"
+    }
+   },
+   {
+    "value": "neck_trim",
+    "label": {
+     "ko": "넥 트림",
+     "en": "Neck trim"
+    }
+   },
+   {
+    "value": "hem",
+    "label": {
+     "ko": "밑단",
+     "en": "Hem"
+    }
+   },
+   {
+    "value": "topstitch",
+    "label": {
+     "ko": "상침",
+     "en": "Topstitch"
+    }
+   },
+   {
+    "value": "spare_button",
+    "label": {
+     "ko": "여유 단추",
+     "en": "Spare button"
+    }
+   }
+  ],
+  "item_schema": {
+   "id": "DS + 2자리",
+   "callout_id": "F/B/D + 2자리 (DR-28: 1:1, 표시 조건 같음)",
+   "type": "enum options",
+   "view": "front|back|detail",
+   "variant": "string (선택 파라미터 값, 예: collar_type)",
+   "params": "param key[] (도식 입력과 같은 값 참조, 복사 금지)",
+   "size": "{lengthCm?,widthCm?,heightCm?} 식",
+   "position": "{ref: HPS|CF|CB|SP|seam id, dxCm, dyCm}",
+   "seam_required": "bool → construction.area_and_operation 행 필요",
+   "bom_required": "bool → bom.* 행 필요",
+   "grain": "null|straight|cross|bias (F08-09)",
+   "status": "template_default|user_set|factory_proposal|confirmed",
+   "source": "template_default|user|factory"
+  },
+  "change": "new"
+ },
+ {
+  "org_id": null,
+  "field_key": "flat.detail_views",
+  "legacy_id": "F04-09",
+  "step": 4,
+  "label": {
+   "ko": "디테일 확대 뷰",
+   "en": "Detail close-up views"
+  },
+  "data_type": "detail_view[] (DetailDef, v2.1 B-12)",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": "DR-25 필수 디테일 생성, DR-29 칼라·커프스·포켓 기본 1:2",
+  "include_in_export": true,
+  "sort_order": 32,
+  "note": {
+   "ko": "P1-D 쪽. 본 도식과 같은 geometry를 잘라 씀"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": 1,
+    "label": {
+     "ko": "1:1",
+     "en": "1:1"
+    }
+   },
+   {
+    "value": 2,
+    "label": {
+     "ko": "1:2 (기본)",
+     "en": "1:2 (default)"
+    }
+   },
+   {
+    "value": 5,
+    "label": {
+     "ko": "1:5",
+     "en": "1:5"
+    }
+   },
+   {
+    "value": "auto",
+    "label": {
+     "ko": "자동 (가장 큰 맞는 배율)",
+     "en": "Auto"
+    }
+   }
+  ],
+  "item_schema": {
+   "id": "D + 2자리",
+   "label": "{ko,en}",
+   "source_view": "front|back",
+   "crop": "{kind: paths|rect, pathIds[], closureIds[], marginCm}",
+   "scale": "1|2|5|auto",
+   "marker": "rect (본 도식에 같은 ID)",
+   "real_value_params": "param key[] (실제 cm 글자 표기)",
+   "required": "bool (DR-25)",
+   "visible_if": "식"
+  },
+  "change": "new"
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.pom_list",
+  "legacy_id": "F05-01",
+  "step": 5,
+  "label": {
+   "ko": "POM 목록·문자",
+   "en": "POM list"
+  },
+  "data_type": "pom[]",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "AI",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 33,
+  "note": {
+   "ko": "카테고리 템플릿에서 생성"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.how_to_measure",
+  "legacy_id": "F05-02",
+  "step": 5,
+  "label": {
+   "ko": "측정법 HTM",
+   "en": "How to measure"
+  },
+  "data_type": "text_i18n",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 34,
+  "note": {
+   "ko": "시작점→끝점"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.measuring_condition",
+  "legacy_id": "F05-03",
+  "step": 5,
+  "label": {
+   "ko": "측정 상태",
+   "en": "Measuring condition"
+  },
+  "data_type": "enum[]",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 35,
+  "note": {
+   "ko": "채움·평평·세탁 전후"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.base_size_value",
+  "legacy_id": "F05-04",
+  "step": 5,
+  "label": {
+   "ko": "기준 사이즈 값",
+   "en": "Base size value"
+  },
+  "data_type": "decimal(6,2) cm",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "AI→D",
+  "validation": "템플릿 softRange(출처 범위) 밖이면 RANGE_<key> 경고만, 그림은 입력값대로",
+  "include_in_export": true,
+  "sort_order": 36,
+  "note": {
+   "ko": "추정 표시, 사용자 확정. 기준 사이즈 시작값 = 템플릿 기본값. 티셔츠 1.2.0 정핏 기본: 총장 72→58.5(TS-A), 가슴 단면 56→44.0(TS-B, 니트라 여유 0 허용), 밑단 단면 56→48.5(TS-C, n=15 적음), 어깨너비 50→38.6(TS-E), 소매 길이 22→18.3(TS-G), 소매부리 19→16.0(TS-H, n=14) — pom_defaults_women_v1.csv 중앙값 (Arbe 결정 2026-10-28). ★-3 실측 표본(_v2/research/tee_fit_sources.csv, 여성 M/66, 가슴 단면 41~47): 밑단 단면 48.5→42.0(n=62, P10~P90 38.1~45.7, A라인 해소), 목너비 19→18.9(기본 크루 n=5·전체 n=14, 18.8~25.8, 측정 기준 [확인 필요]), 진동 직선 24→19.8(무신사 암홀=SP→겨드랑 직선 n=25, 18.3~21.0), 소매통 22→16.4(n=33, 15.1~17.4, 측정 위치 [확인 필요]). 수직 진동 깊이 = shoulder_drop + √(진동 직선² − ((가슴 단면 − 어깨너비)/2)²) = 23.62"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": "note"
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.tolerance",
+  "legacy_id": "F05-05",
+  "step": 5,
+  "label": {
+   "ko": "허용오차",
+   "en": "Tolerance"
+  },
+  "data_type": "decimal(4,2) cm ±",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 37,
+  "note": {
+   "ko": "출발값은 내부 기준"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.seam_length",
+  "legacy_id": "F05-06",
+  "step": 5,
+  "label": {
+   "ko": "재봉선 길이",
+   "en": "Seam length"
+  },
+  "data_type": "decimal(6,2) cm ×2",
+  "required": "optional",
+  "default_status": "factory_proposal",
+  "author_role": "AI",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 38,
+  "note": {
+   "ko": "도식 길이 + 추정 봉제 길이"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.seam_pairing_check",
+  "legacy_id": "F05-07",
+  "step": 5,
+  "label": {
+   "ko": "맞붙는 봉제선 일치",
+   "en": "Seam pairing check"
+  },
+  "data_type": "computed",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 39,
+  "note": {
+   "ko": "앞·뒤 옆선 등"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "pom.inch_conversion",
+  "legacy_id": "F05-08",
+  "step": 5,
+  "label": {
+   "ko": "inch 환산",
+   "en": "Inch conversion"
+  },
+  "data_type": "computed",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 40,
+  "note": {
+   "ko": "해외 공장"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.item_id_and_type",
+  "legacy_id": "F06-01",
+  "step": 6,
+  "label": {
+   "ko": "품목 ID·구분",
+   "en": "Item ID & type"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 41,
+  "note": {
+   "ko": "M/T/L/P"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.description_and_ref",
+  "legacy_id": "F06-02",
+  "step": 6,
+  "label": {
+   "ko": "품명·공급처 품번",
+   "en": "Description & ref"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 42,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.supplier",
+  "legacy_id": "F06-03",
+  "step": 6,
+  "label": {
+   "ko": "공급처",
+   "en": "Supplier"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "D/F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 43,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.composition_weight",
+  "legacy_id": "F06-04",
+  "step": 6,
+  "label": {
+   "ko": "혼용률·조직·중량",
+   "en": "Composition, weight"
+  },
+  "data_type": "jsonb fiber[] + decimal GSM",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 44,
+  "note": {
+   "ko": "원단"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.cuttable_width",
+  "legacy_id": "F06-05",
+  "step": 6,
+  "label": {
+   "ko": "유효폭",
+   "en": "Cuttable width"
+  },
+  "data_type": "decimal(6,1) cm",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 45,
+  "note": {
+   "ko": "요척 산출 조건"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.colour",
+  "legacy_id": "F06-06",
+  "step": 6,
+  "label": {
+   "ko": "컬러·컬러 기준",
+   "en": "Colour"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 46,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.size_and_spec",
+  "legacy_id": "F06-07",
+  "step": 6,
+  "label": {
+   "ko": "규격",
+   "en": "Size & spec"
+  },
+  "data_type": "string + decimal",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 47,
+  "note": {
+   "ko": "단추 L, 지퍼 호수·길이"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.placement",
+  "legacy_id": "F06-08",
+  "step": 6,
+  "label": {
+   "ko": "사용 위치",
+   "en": "Placement"
+  },
+  "data_type": "string[] callout_ids",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 48,
+  "note": {
+   "ko": "콜아웃 ID"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.consumption",
+  "legacy_id": "F06-09",
+  "step": 6,
+  "label": {
+   "ko": "장당 소요량·요척",
+   "en": "Consumption"
+  },
+  "data_type": "decimal(8,3) net/gross + unit",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 49,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.wastage",
+  "legacy_id": "F06-10",
+  "step": 6,
+  "label": {
+   "ko": "로스율",
+   "en": "Wastage"
+  },
+  "data_type": "decimal(5,2) %",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 50,
+  "note": {
+   "ko": "양산 필수"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.buyer_or_factory_sourced",
+  "legacy_id": "F06-11",
+  "step": 6,
+  "label": {
+   "ko": "조달",
+   "en": "Buyer- or factory-sourced"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 51,
+  "note": {
+   "ko": "사급 / 공장 수배"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.substitution",
+  "legacy_id": "F06-12",
+  "step": 6,
+  "label": {
+   "ko": "대체 허용",
+   "en": "Substitution"
+  },
+  "data_type": "boolean + text",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 52,
+  "note": {
+   "ko": "바꾸면 안 되는 속성"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.fabric_tests",
+  "legacy_id": "F06-13",
+  "step": 6,
+  "label": {
+   "ko": "원단 시험",
+   "en": "Fabric tests"
+  },
+  "data_type": "jsonb[]",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 53,
+  "note": {
+   "ko": "수축, 견뢰도 등"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.physical_swatch",
+  "legacy_id": "F06-14",
+  "step": 6,
+  "label": {
+   "ko": "실물 스와치",
+   "en": "Physical swatch"
+  },
+  "data_type": "asset",
+  "required": "required",
+  "default_status": "on_hold",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 54,
+  "note": {
+   "ko": "국내 부착, 해외 발송"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.shrinkage",
+  "legacy_id": "F06-15",
+  "step": 6,
+  "label": {
+   "ko": "수축률 (경사·위사)",
+   "en": "Shrinkage (warp / weft)"
+  },
+  "data_type": "jsonb {warp_pct: decimal(5,2), weft_pct: decimal(5,2), method, wash_procedure, tested_at, report_asset}",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A/F",
+  "validation": "부호: 음수 = 수축, 양수 = 늘어남 (ISO 5077 표기). 허용 한계값은 브랜드 기준 [확인 필요]",
+  "include_in_export": true,
+  "sort_order": 55,
+  "note": {
+   "ko": "원단(M) 행마다. 패턴 수축 보정의 입력. F06-13 원단 시험의 수축 항목을 구조화"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "iso5077_iso6330",
+    "label": {
+     "ko": "ISO 5077 + ISO 6330 (KS K ISO 5077)",
+     "en": "ISO 5077 with ISO 6330"
+    }
+   },
+   {
+    "value": "aatcc135",
+    "label": {
+     "ko": "AATCC TM135",
+     "en": "AATCC TM135"
+    }
+   },
+   {
+    "value": "aatcc150",
+    "label": {
+     "ko": "AATCC TM150 (완제품)",
+     "en": "AATCC TM150 (garment)"
+    }
+   },
+   {
+    "value": "other",
+    "label": {
+     "ko": "기타 (직접 입력)",
+     "en": "Other"
+    }
+   }
+  ],
+  "item_schema": null,
+  "change": "new"
+ },
+ {
+  "org_id": null,
+  "field_key": "bom.button_spec",
+  "legacy_id": "F06-16",
+  "step": 6,
+  "label": {
+   "ko": "단추 사양",
+   "en": "Button spec"
+  },
+  "data_type": "button_spec[] (jsonb)",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": "diameter_mm ↔ 도식 button_diameter(cm×10) 차 ≤ 0.5 mm. 단추구멍 길이 = 지름 + bh_extra_cm (DR-12)",
+  "include_in_export": true,
+  "sort_order": 56,
+  "note": {
+   "ko": "F06-07 규격의 단추 부분을 구조화. 단추 수는 도식에서 셈"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "2_hole",
+    "label": {
+     "ko": "2구멍",
+     "en": "2-hole"
+    }
+   },
+   {
+    "value": "4_hole",
+    "label": {
+     "ko": "4구멍",
+     "en": "4-hole"
+    }
+   },
+   {
+    "value": "shank",
+    "label": {
+     "ko": "생크(다리)",
+     "en": "Shank"
+    }
+   },
+   {
+    "value": "snap",
+    "label": {
+     "ko": "스냅",
+     "en": "Snap"
+    }
+   }
+  ],
+  "item_schema": {
+   "use": "front|band|button_down|cuff|flap|spare (템플릿 closures id)",
+   "ligne": "integer L (1 L = 0.635 mm)",
+   "diameter_mm": "computed = ligne × 0.635 (반올림 0.1)",
+   "holes": "enum options",
+   "material": "polyester|shell|corozo|metal|wood|other",
+   "finish_colour": "string",
+   "qty_per_garment": "computed from closures (+ spare_button_count)",
+   "attach": "cross|parallel|shank_wrap, thread ref (F08-06)",
+   "callout_ids": "string[]"
+  },
+  "change": "new"
+ },
+ {
+  "org_id": null,
+  "field_key": "colour.colourway",
+  "legacy_id": "F07-01",
+  "step": 7,
+  "label": {
+   "ko": "컬러웨이 ID·이름",
+   "en": "Colourway"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 57,
+  "note": {
+   "ko": "CW01"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "colour.colour_standard",
+  "legacy_id": "F07-02",
+  "step": 7,
+  "label": {
+   "ko": "컬러 기준",
+   "en": "Colour standard"
+  },
+  "data_type": "string(regex TCX) | asset",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 58,
+  "note": {
+   "ko": "TCX 시스템 표기 또는 승인 실물"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "colour.tolerance_and_light",
+  "legacy_id": "F07-03",
+  "step": 7,
+  "label": {
+   "ko": "색차 허용·조명",
+   "en": "Tolerance & light"
+  },
+  "data_type": "jsonb {formula, delta_e, illuminant}",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 59,
+  "note": {
+   "ko": "공식·조명 명시 [S32]"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "colour.lab_dip_status",
+  "legacy_id": "F07-04",
+  "step": 7,
+  "label": {
+   "ko": "랩딥 상태",
+   "en": "Lab dip status"
+  },
+  "data_type": "enum",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 60,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "colour.artwork",
+  "legacy_id": "F07-05",
+  "step": 7,
+  "label": {
+   "ko": "아트워크 사양",
+   "en": "Artwork"
+  },
+  "data_type": "jsonb {detail_spec_id, technique, asset, width_cm, height_cm, position{ref,dx_cm,dy_cm}, colours[]}",
+  "required": "conditional",
+  "default_status": "not_applicable",
+  "author_role": "D",
+  "validation": "width/height/position은 DetailSpec(type=artwork)이 참조하는 도식 파라미터(artwork_*)와 같은 값",
+  "include_in_export": true,
+  "sort_order": 61,
+  "note": {
+   "ko": "원본, 크기, 위치, 기법"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "embroidery",
+    "label": {
+     "ko": "자수",
+     "en": "Embroidery"
+    }
+   },
+   {
+    "value": "screen_print",
+    "label": {
+     "ko": "실크 스크린",
+     "en": "Screen print"
+    }
+   },
+   {
+    "value": "dtf",
+    "label": {
+     "ko": "DTF 전사",
+     "en": "DTF transfer"
+    }
+   },
+   {
+    "value": "heat_transfer",
+    "label": {
+     "ko": "열전사",
+     "en": "Heat transfer"
+    }
+   },
+   {
+    "value": "applique",
+    "label": {
+     "ko": "아플리케",
+     "en": "Appliqué"
+    }
+   },
+   {
+    "value": "other",
+    "label": {
+     "ko": "기타",
+     "en": "Other"
+    }
+   }
+  ],
+  "item_schema": null,
+  "change": "retyped"
+ },
+ {
+  "org_id": null,
+  "field_key": "colour.pattern_matching",
+  "legacy_id": "F07-06",
+  "step": 7,
+  "label": {
+   "ko": "패턴 매칭 규칙",
+   "en": "Pattern matching"
+  },
+  "data_type": "text_i18n",
+  "required": "conditional",
+  "default_status": "not_applicable",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 62,
+  "note": {
+   "ko": "체크·스트라이프"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.area_and_operation",
+  "legacy_id": "F08-01",
+  "step": 8,
+  "label": {
+   "ko": "부위·공정",
+   "en": "Area & operation"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 63,
+  "note": {
+   "ko": "C + 2자리"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.method",
+  "legacy_id": "F08-02",
+  "step": 8,
+  "label": {
+   "ko": "봉제법 (현장 용어·표준어·ISO)",
+   "en": "Method"
+  },
+  "data_type": "seam_spec (ISO 4916/4915)",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 64,
+  "note": {
+   "ko": "3열 동시 표기"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.stitch_density",
+  "legacy_id": "F08-03",
+  "step": 8,
+  "label": {
+   "ko": "땀수 (땀/cm + SPI)",
+   "en": "Stitch density"
+  },
+  "data_type": "integer SPI + decimal 땀/cm",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 65,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.seam_allowance",
+  "legacy_id": "F08-04",
+  "step": 8,
+  "label": {
+   "ko": "시접",
+   "en": "Seam allowance"
+  },
+  "data_type": "decimal cm",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 66,
+  "note": {
+   "ko": "미기재 시 공장 기본값"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.topstitch",
+  "legacy_id": "F08-05",
+  "step": 8,
+  "label": {
+   "ko": "상침 폭·줄 수",
+   "en": "Topstitch"
+  },
+  "data_type": "topstitch_spec[] {area_callout_id, rows, width_cm, gauge_cm, needle}",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": "width_cm = 도식 edge_stitch 등 파라미터 참조. 쌍침 gauge > 0",
+  "include_in_export": true,
+  "sort_order": 67,
+  "note": null,
+  "mvp": true,
+  "options": [
+   {
+    "value": "single",
+    "label": {
+     "ko": "외침 (1줄)",
+     "en": "Single needle"
+    }
+   },
+   {
+    "value": "double",
+    "label": {
+     "ko": "쌍침 (2줄)",
+     "en": "Twin needle (2 rows)"
+    }
+   },
+   {
+    "value": "edge_plus_quarter",
+    "label": {
+     "ko": "끝상침 + 0.6 cm",
+     "en": "Edge + 1/4 in"
+    }
+   },
+   {
+    "value": "triple",
+    "label": {
+     "ko": "3줄",
+     "en": "Triple"
+    }
+   }
+  ],
+  "item_schema": null,
+  "change": "retyped"
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.thread",
+  "legacy_id": "F08-06",
+  "step": 8,
+  "label": {
+   "ko": "실 종류·번수·색",
+   "en": "Thread"
+  },
+  "data_type": "thread_spec[] {use_area[], type, tex, ticket, colour_mode, colour_code}",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": "tex 또는 ticket 중 하나 필수. 값 범위는 공장 제안 [확인 필요]",
+  "include_in_export": true,
+  "sort_order": 68,
+  "note": null,
+  "mvp": true,
+  "options": [
+   {
+    "value": "core_spun_poly",
+    "label": {
+     "ko": "코어스펀 폴리",
+     "en": "Core-spun polyester"
+    }
+   },
+   {
+    "value": "spun_poly",
+    "label": {
+     "ko": "스펀 폴리",
+     "en": "Spun polyester"
+    }
+   },
+   {
+    "value": "filament_poly",
+    "label": {
+     "ko": "필라멘트 폴리",
+     "en": "Filament polyester"
+    }
+   },
+   {
+    "value": "cotton",
+    "label": {
+     "ko": "면사",
+     "en": "Cotton"
+    }
+   },
+   {
+    "value": "bonded_nylon",
+    "label": {
+     "ko": "본딩 나일론",
+     "en": "Bonded nylon"
+    }
+   },
+   {
+    "value": "other",
+    "label": {
+     "ko": "기타",
+     "en": "Other"
+    }
+   }
+  ],
+  "item_schema": {
+   "use_area": "construction 행 id / callout id[]",
+   "type": "enum options",
+   "tex": "integer Tex",
+   "ticket": "string (예: 120)",
+   "colour_mode": "match_fabric|contrast",
+   "colour_code": "string"
+  },
+  "change": "retyped"
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.interlining",
+  "legacy_id": "F08-07",
+  "step": 8,
+  "label": {
+   "ko": "심지 위치·종류",
+   "en": "Interlining"
+  },
+  "data_type": "string",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 69,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.finishing_and_pressing",
+  "legacy_id": "F08-08",
+  "step": 8,
+  "label": {
+   "ko": "마무리·프레스 주의",
+   "en": "Finishing & pressing"
+  },
+  "data_type": "string",
+  "required": "optional",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 70,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.grain_map",
+  "legacy_id": "F08-09",
+  "step": 8,
+  "label": {
+   "ko": "식서 방향 (부위별)",
+   "en": "Grain line by piece"
+  },
+  "data_type": "jsonb[] {piece, grain, note}",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "TS/F",
+  "validation": "binding(바이어스 테이프)은 bias 권장 경고 [관행]",
+  "include_in_export": true,
+  "sort_order": 71,
+  "note": {
+   "ko": "DetailSpec.grain과 같은 값. 체크·스트라이프 패턴 매칭(F07-06)과 함께 확인"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "straight",
+    "label": {
+     "ko": "식서 (경사)",
+     "en": "Straight grain"
+    }
+   },
+   {
+    "value": "cross",
+    "label": {
+     "ko": "푸서 (위사)",
+     "en": "Cross grain"
+    }
+   },
+   {
+    "value": "bias",
+    "label": {
+     "ko": "바이어스 45°",
+     "en": "Bias"
+    }
+   }
+  ],
+  "item_schema": {
+   "piece": "front|back|sleeve|yoke|collar|band|cuff|pocket|flap|placket|binding|other",
+   "grain": "enum options",
+   "note": "text_i18n (예: 체크 요크 바이어스)"
+  },
+  "change": "new"
+ },
+ {
+  "org_id": null,
+  "field_key": "construction.bartack",
+  "legacy_id": "F08-10",
+  "step": 8,
+  "label": {
+   "ko": "바택(통크) 위치·길이",
+   "en": "Bartacks"
+  },
+  "data_type": "jsonb {positions[], length_cm, stitch_type, stitches}",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "D/F",
+  "validation": "positions = 도식 bartack_points 값. stitch_type 기본 'ISO 4915 304 (지그재그)', length 기본 0.64 cm (1/4 in) [출처: knit construction standard]",
+  "include_in_export": true,
+  "sort_order": 72,
+  "note": {
+   "ko": "도식에 지그재그 기호로 그려짐 (DR-30)"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "pocket_corners",
+    "label": {
+     "ko": "포켓 입구 양끝",
+     "en": "Pocket mouth corners"
+    }
+   },
+   {
+    "value": "sleeve_placket_top",
+    "label": {
+     "ko": "소매 트임 끝",
+     "en": "Sleeve placket top"
+    }
+   },
+   {
+    "value": "side_vent_top",
+    "label": {
+     "ko": "옆트임 끝",
+     "en": "Side vent top"
+    }
+   },
+   {
+    "value": "hidden_placket_tacks",
+    "label": {
+     "ko": "히든 앞단 단추 사이",
+     "en": "Hidden placket tacks"
+    }
+   },
+   {
+    "value": "other",
+    "label": {
+     "ko": "기타",
+     "en": "Other"
+    }
+   }
+  ],
+  "item_schema": null,
+  "change": "new"
+ },
+ {
+  "org_id": null,
+  "field_key": "label.labels",
+  "legacy_id": "F09-01",
+  "step": 9,
+  "label": {
+   "ko": "라벨 종류·위치·부착법",
+   "en": "Labels"
+  },
+  "data_type": "label_spec[]",
+  "required": "required",
+  "default_status": "on_hold",
+  "author_role": "TS",
+  "validation": "케어·혼용률 라벨 필수 여부는 판매국 규칙(19-3)",
+  "include_in_export": true,
+  "sort_order": 73,
+  "note": {
+   "ko": "메인, 사이즈, 케어"
+  },
+  "mvp": true,
+  "options": [
+   {
+    "value": "main",
+    "label": {
+     "ko": "메인 라벨",
+     "en": "Main label"
+    }
+   },
+   {
+    "value": "size",
+    "label": {
+     "ko": "사이즈 라벨",
+     "en": "Size label"
+    }
+   },
+   {
+    "value": "care",
+    "label": {
+     "ko": "케어 라벨",
+     "en": "Care label"
+    }
+   },
+   {
+    "value": "composition",
+    "label": {
+     "ko": "혼용률 라벨",
+     "en": "Composition label"
+    }
+   },
+   {
+    "value": "origin",
+    "label": {
+     "ko": "원산지",
+     "en": "Origin"
+    }
+   },
+   {
+    "value": "hang_tag",
+    "label": {
+     "ko": "행택",
+     "en": "Hang tag"
+    }
+   },
+   {
+    "value": "loop_label",
+    "label": {
+     "ko": "루프 라벨",
+     "en": "Loop label"
+    }
+   }
+  ],
+  "item_schema": {
+   "type": "enum options",
+   "position": "cb_neck|back_yoke|left_side_seam_inside|hem_inside|other",
+   "offset_cm": "{dx,dy} from position",
+   "attach": "sewn_4side|sewn_2side_fold|in_seam|heat_transfer|printed",
+   "size_cm": "{w,h}",
+   "callout_id": "string (DetailSpec type=label)",
+   "asset": "asset"
+  },
+  "change": "retyped"
+ },
+ {
+  "org_id": null,
+  "field_key": "label.fibre_content_text",
+  "legacy_id": "F09-02",
+  "step": 9,
+  "label": {
+   "ko": "섬유 조성 문안",
+   "en": "Fibre content text"
+  },
+  "data_type": "fiber[] (decimal(5,2))",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 74,
+  "note": {
+   "ko": "판매국별"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "label.care_symbols",
+  "legacy_id": "F09-03",
+  "step": 9,
+  "label": {
+   "ko": "취급 표시",
+   "en": "Care symbols"
+  },
+  "data_type": "care_code[]",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 75,
+  "note": {
+   "ko": "KS K 0021 / JIS L 0001 / ISO 3758 / 16 CFR 423"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "label.origin_and_responsible_party",
+  "legacy_id": "F09-04",
+  "step": 9,
+  "label": {
+   "ko": "제조국·표시자·연락처",
+   "en": "Origin & responsible party"
+  },
+  "data_type": "ISO country + responsible_party",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 76,
+  "note": {
+   "ko": "판매국별 규칙"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "label.size_labelling",
+  "legacy_id": "F09-05",
+  "step": 9,
+  "label": {
+   "ko": "사이즈 표기",
+   "en": "Size labelling"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 77,
+  "note": {
+   "ko": "KS / JIS / EN 13402 / 브랜드"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "label.traceability",
+  "legacy_id": "F09-06",
+  "step": 9,
+  "label": {
+   "ko": "추적 정보",
+   "en": "Traceability"
+  },
+  "data_type": "jsonb",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 78,
+  "note": {
+   "ko": "제조연월·로트, 아동용 US 필수"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "label.childrens_requirements",
+  "legacy_id": "F09-07",
+  "step": 9,
+  "label": {
+   "ko": "아동용 안전 요건",
+   "en": "Children's requirements"
+  },
+  "data_type": "boolean + jsonb",
+  "required": "conditional",
+  "default_status": "not_applicable",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 79,
+  "note": {
+   "ko": "CPSIA 등"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "label.chemical_compliance",
+  "legacy_id": "F09-08",
+  "step": 9,
+  "label": {
+   "ko": "화학물질 확인",
+   "en": "Chemical compliance"
+  },
+  "data_type": "jsonb[]",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 80,
+  "note": {
+   "ko": "REACH 등"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "grading.pattern_maker",
+  "legacy_id": "F10-01",
+  "step": 10,
+  "label": {
+   "ko": "패턴 담당",
+   "en": "Pattern maker"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 81,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "grading.grade_rules",
+  "legacy_id": "F10-02",
+  "step": 10,
+  "label": {
+   "ko": "그레이드 편차 Δ",
+   "en": "Grade rules"
+  },
+  "data_type": "jsonb grade_rules",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 82,
+  "note": {
+   "ko": "핏 승인 후"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "grading.fixed_poms",
+  "legacy_id": "F10-03",
+  "step": 10,
+  "label": {
+   "ko": "고정 치수",
+   "en": "Fixed POMs"
+  },
+  "data_type": "boolean per POM",
+  "required": "conditional",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 83,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.sample_request_no",
+  "legacy_id": "F11-01",
+  "step": 11,
+  "label": {
+   "ko": "의뢰번호",
+   "en": "Sample request No."
+  },
+  "data_type": "string(auto)",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 84,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.stage_and_round",
+  "legacy_id": "F11-02",
+  "step": 11,
+  "label": {
+   "ko": "샘플 단계·회차",
+   "en": "Stage & round"
+  },
+  "data_type": "enum + integer",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 85,
+  "note": {
+   "ko": "Proto/Fit/Size set/PP/TOP"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.purpose",
+  "legacy_id": "F11-03",
+  "step": 11,
+  "label": {
+   "ko": "결정할 것",
+   "en": "안 할 것 / Purpose"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D, TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 86,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.dates",
+  "legacy_id": "F11-04",
+  "step": 11,
+  "label": {
+   "ko": "일정 4종",
+   "en": "Dates"
+  },
+  "data_type": "date ×4",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "A, F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 87,
+  "note": {
+   "ko": "의뢰·정보확정·공장발송·검토"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.sample_cost",
+  "legacy_id": "F11-05",
+  "step": 11,
+  "label": {
+   "ko": "샘플비·통화·포함 범위",
+   "en": "Sample cost"
+  },
+  "data_type": "decimal + currency",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 88,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.shipping",
+  "legacy_id": "F11-06",
+  "step": 11,
+  "label": {
+   "ko": "배송·통관",
+   "en": "Shipping"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 89,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.factory_contact",
+  "legacy_id": "F11-07",
+  "step": 11,
+  "label": {
+   "ko": "공장명·담당자",
+   "en": "Factory contact"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 90,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "sample.precedence",
+  "legacy_id": "F11-08",
+  "step": 11,
+  "label": {
+   "ko": "문서 우선순위",
+   "en": "Precedence"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 91,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "review.measured_values",
+  "legacy_id": "F12-01",
+  "step": 12,
+  "label": {
+   "ko": "실측값",
+   "en": "Measured values"
+  },
+  "data_type": "decimal cm per POM",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "F 또는 D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 92,
+  "note": {
+   "ko": "자동 차이·OK/NG"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "review.comments",
+  "legacy_id": "F12-02",
+  "step": 12,
+  "label": {
+   "ko": "코멘트 (ID 지칭)",
+   "en": "Comments"
+  },
+  "data_type": "comment[]",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A, D, TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 93,
+  "note": {
+   "ko": "CM + 2자리"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "review.sample_photos",
+  "legacy_id": "F12-03",
+  "step": 12,
+  "label": {
+   "ko": "샘플 사진",
+   "en": "Sample photos"
+  },
+  "data_type": "asset[]",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "D",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 94,
+  "note": {
+   "ko": "앞·뒤·디테일"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "review.result",
+  "legacy_id": "F12-04",
+  "step": 12,
+  "label": {
+   "ko": "결과",
+   "en": "Result"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 95,
+  "note": {
+   "ko": "승인/조건부/재제출/반려"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "preprod.pp_approval",
+  "legacy_id": "F13-01",
+  "step": 13,
+  "label": {
+   "ko": "PP 승인·봉인 샘플",
+   "en": "PP approval"
+  },
+  "data_type": "enum + date",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 96,
+  "note": {
+   "ko": "양산 필수"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "preprod.breakdown",
+  "legacy_id": "F13-02",
+  "step": 13,
+  "label": {
+   "ko": "컬러×사이즈 수량",
+   "en": "Breakdown"
+  },
+  "data_type": "jsonb matrix integer",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 97,
+  "note": {
+   "ko": "양산 필수"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "preprod.fabric_requirement",
+  "legacy_id": "F13-03",
+  "step": 13,
+  "label": {
+   "ko": "원단 소요량",
+   "en": "Fabric requirement"
+  },
+  "data_type": "computed decimal",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 98,
+  "note": {
+   "ko": "수량×요척×(1+로스)"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "preprod.quote_moq_lead_time",
+  "legacy_id": "F13-04",
+  "step": 13,
+  "label": {
+   "ko": "견적·MOQ·납기",
+   "en": "Quote, MOQ, lead time"
+  },
+  "data_type": "jsonb",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 99,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "qc.inspection_standard",
+  "legacy_id": "F14-01",
+  "step": 14,
+  "label": {
+   "ko": "검품 기준",
+   "en": "Inspection standard"
+  },
+  "data_type": "jsonb {level, aql_major, aql_minor}",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 100,
+  "note": {
+   "ko": "AQL 수준, 결점 분류"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "qc.measurement_check",
+  "legacy_id": "F14-02",
+  "step": 14,
+  "label": {
+   "ko": "측정 검사 사이즈",
+   "en": "Measurement check"
+  },
+  "data_type": "text_i18n",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 101,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "qc.test_requirements",
+  "legacy_id": "F14-03",
+  "step": 14,
+  "label": {
+   "ko": "시험 항목",
+   "en": "Test requirements"
+  },
+  "data_type": "jsonb[]",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 102,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "packing.folding_and_polybag",
+  "legacy_id": "F15-01",
+  "step": 15,
+  "label": {
+   "ko": "접기·폴리백",
+   "en": "Folding & polybag"
+  },
+  "data_type": "string",
+  "required": "required",
+  "default_status": "factory_proposal",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 103,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "packing.warnings_and_barcode",
+  "legacy_id": "F15-02",
+  "step": 15,
+  "label": {
+   "ko": "경고 문구·바코드",
+   "en": "Warnings & barcode"
+  },
+  "data_type": "text_i18n + string",
+  "required": "conditional",
+  "default_status": "on_hold",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 104,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "packing.assortment_and_carton",
+  "legacy_id": "F15-03",
+  "step": 15,
+  "label": {
+   "ko": "아소트·카톤 규격·마킹",
+   "en": "Assortment & carton"
+  },
+  "data_type": "jsonb",
+  "required": "conditional",
+  "default_status": "factory_proposal",
+  "author_role": "F",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 105,
+  "note": {
+   "ko": "박스 입수"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "issue.checklist",
+  "legacy_id": "F16-01",
+  "step": 16,
+  "label": {
+   "ko": "점검표 결과",
+   "en": "Checklist"
+  },
+  "data_type": "computed",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 106,
+  "note": {
+   "ko": "빨강 0"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "issue.sign_off",
+  "legacy_id": "F16-02",
+  "step": 16,
+  "label": {
+   "ko": "결재 (담당/검토/승인)",
+   "en": "Sign-off"
+  },
+  "data_type": "signature[3]",
+  "required": "required",
+  "default_status": "on_hold",
+  "author_role": "D, TS, A",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 107,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "issue.revision_log",
+  "legacy_id": "F16-03",
+  "step": 16,
+  "label": {
+   "ko": "개정 이력",
+   "en": "Revision log"
+  },
+  "data_type": "computed",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "자동",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 108,
+  "note": null,
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ },
+ {
+  "org_id": null,
+  "field_key": "issue.export_set",
+  "legacy_id": "F16-04",
+  "step": 16,
+  "label": {
+   "ko": "출력 세트",
+   "en": "Export set"
+  },
+  "data_type": "enum",
+  "required": "required",
+  "default_status": "confirmed",
+  "author_role": "TS",
+  "validation": null,
+  "include_in_export": true,
+  "sort_order": 109,
+  "note": {
+   "ko": "국내 4장 / 전체 / 사용자 지정"
+  },
+  "mvp": null,
+  "options": null,
+  "item_schema": null,
+  "change": null
+ }
+]

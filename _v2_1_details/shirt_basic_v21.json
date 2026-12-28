@@ -1,0 +1,5502 @@
+{
+ "id": "shirt_basic",
+ "version": "1.2.0",
+ "category": "shirt",
+ "units": "cm",
+ "label": {
+  "ko": "기본 셔츠 (예시)",
+  "en": "Basic shirt (example)"
+ },
+ "params": [
+  {
+   "key": "body_length",
+   "kind": "length",
+   "label": {
+    "ko": "총장",
+    "en": "Body length"
+   },
+   "unit": "cm",
+   "default": 76,
+   "min": 40,
+   "max": 120,
+   "step": 0.1,
+   "group": "body",
+   "order": 1,
+   "pomCode": "A",
+   "required": true,
+   "softRange": {
+    "min": 59.0,
+    "max": 79.5,
+    "severity": "warning",
+    "source": "_v2/pom_defaults_women_v1.md SH-A n=51 (S7 P5~P95, 여성 M/66)"
+   },
+   "rangeStatus": "sourced"
+  },
+  {
+   "key": "chest_half",
+   "kind": "length",
+   "label": {
+    "ko": "가슴 단면",
+    "en": "Chest width (1/2)"
+   },
+   "unit": "cm",
+   "default": 56,
+   "min": 30,
+   "max": 90,
+   "step": 0.1,
+   "group": "body",
+   "order": 2,
+   "pomCode": "B",
+   "required": true,
+   "softRange": {
+    "min": 47.0,
+    "max": 68.5,
+    "severity": "warning",
+    "source": "_v2/pom_defaults_women_v1.md SH-B n=51 (S7 P5~P95, 여성 M/66)"
+   },
+   "rangeStatus": "sourced"
+  },
+  {
+   "key": "hem_half",
+   "kind": "length",
+   "label": {
+    "ko": "밑단 단면",
+    "en": "Hem width (1/2)"
+   },
+   "unit": "cm",
+   "default": 54,
+   "min": 30,
+   "max": 100,
+   "step": 0.1,
+   "group": "body",
+   "order": 3,
+   "pomCode": "C",
+   "required": true,
+   "softRange": {
+    "min": 50.0,
+    "max": 63.5,
+    "severity": "warning",
+    "source": "_v2/pom_defaults_women_v1.md SH-C n=23 (S7 P5~P95, 여성 M/66)"
+   },
+   "rangeStatus": "sourced"
+  },
+  {
+   "key": "hem_shape",
+   "kind": "choice",
+   "label": {
+    "ko": "밑단 형태",
+    "en": "Hem shape"
+   },
+   "default": "curved",
+   "options": [
+    {
+     "value": "straight",
+     "label": {
+      "ko": "일자",
+      "en": "Straight"
+     }
+    },
+    {
+     "value": "curved",
+     "label": {
+      "ko": "라운드(셔츠테일)",
+      "en": "Curved (shirt tail)"
+     }
+    }
+   ],
+   "group": "body",
+   "order": 4,
+   "required": true
+  },
+  {
+   "key": "hem_curve_rise",
+   "kind": "length",
+   "label": {
+    "ko": "옆선 밑단 올림",
+    "en": "Side hem rise"
+   },
+   "unit": "cm",
+   "default": 6,
+   "min": 0,
+   "max": 15,
+   "step": 0.1,
+   "group": "body",
+   "order": 5,
+   "required": false,
+   "visibleIf": "hem_shape == 'curved'"
+  },
+  {
+   "key": "back_length_extra",
+   "kind": "length",
+   "label": {
+    "ko": "뒤 총장 추가 (뒤가 앞보다 긴 길이)",
+    "en": "Back length extra (back longer than front)"
+   },
+   "default": 0,
+   "group": "body",
+   "order": 6,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "0 = 앞뒤 같음 (v1.1.0과 동일)"
+    }
+   }
+  },
+  {
+   "key": "side_vent_length",
+   "kind": "length",
+   "label": {
+    "ko": "옆트임 길이",
+    "en": "Side vent length"
+   },
+   "default": 0,
+   "group": "body",
+   "order": 7,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "pomCode": "Y",
+   "maxExpr": "dist(UA, HEM_S)",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "0 = 없음"
+    }
+   }
+  },
+  {
+   "key": "waist_dart",
+   "kind": "choice",
+   "label": {
+    "ko": "허리 다트",
+    "en": "Waist darts"
+   },
+   "default": "none",
+   "group": "body",
+   "order": 8,
+   "required": true,
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "ko": "없음",
+      "en": "None"
+     }
+    },
+    {
+     "value": "back",
+     "label": {
+      "ko": "뒤판만",
+      "en": "Back only"
+     }
+    },
+    {
+     "value": "front_back",
+     "label": {
+      "ko": "앞·뒤판",
+      "en": "Front and back"
+     }
+    }
+   ],
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 = 다트 없음"
+    }
+   }
+  },
+  {
+   "key": "waist_from_hps",
+   "kind": "length",
+   "label": {
+    "ko": "허리선 위치 (HPS에서, 다트 중심)",
+    "en": "Waist level from HPS (dart centre)"
+   },
+   "default": 40,
+   "group": "body",
+   "order": 9,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "waist_dart != 'none'",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]. 여성 기준 사이즈 실측으로 교체"
+    }
+   }
+  },
+  {
+   "key": "dart_length",
+   "kind": "length",
+   "label": {
+    "ko": "다트 길이 (피시아이 전체)",
+    "en": "Dart length (fisheye, total)"
+   },
+   "default": 24,
+   "group": "body",
+   "order": 10,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "waist_dart != 'none'",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "dart_intake",
+   "kind": "length",
+   "label": {
+    "ko": "다트 분량 (허리선 폭)",
+    "en": "Dart intake at waist"
+   },
+   "default": 2,
+   "group": "body",
+   "order": 11,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "waist_dart != 'none'",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "front_dart_from_cf",
+   "kind": "length",
+   "label": {
+    "ko": "앞 다트 위치 (CF에서)",
+    "en": "Front dart from CF"
+   },
+   "default": 10,
+   "group": "body",
+   "order": 12,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "waist_dart == 'front_back'",
+   "minExpr": "placket_width/2 + 1 + dart_intake/2",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "back_dart_from_cb",
+   "kind": "length",
+   "label": {
+    "ko": "뒤 다트 위치 (CB에서)",
+    "en": "Back dart from CB"
+   },
+   "default": 10,
+   "group": "body",
+   "order": 13,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "waist_dart != 'none'",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "shoulder_width",
+   "kind": "length",
+   "label": {
+    "ko": "어깨너비",
+    "en": "Shoulder width"
+   },
+   "unit": "cm",
+   "default": 47,
+   "min": 30,
+   "max": 70,
+   "step": 0.1,
+   "group": "shoulder",
+   "order": 1,
+   "pomCode": "D",
+   "required": true,
+   "softRange": {
+    "min": 39.0,
+    "max": 54.5,
+    "severity": "warning",
+    "source": "_v2/pom_defaults_women_v1.md SH-D n=50 (S7 P5~P95, 여성 M/66)"
+   },
+   "rangeStatus": "sourced"
+  },
+  {
+   "key": "shoulder_drop",
+   "kind": "length",
+   "label": {
+    "ko": "어깨 처짐",
+    "en": "Shoulder drop"
+   },
+   "unit": "cm",
+   "default": 4.5,
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "group": "shoulder",
+   "order": 2,
+   "required": true
+  },
+  {
+   "key": "armhole_straight",
+   "kind": "length",
+   "label": {
+    "ko": "진동 직선 (어깨점-겨드랑점)",
+    "en": "Armhole straight (SP to underarm)"
+   },
+   "unit": "cm",
+   "default": 24,
+   "min": 15,
+   "max": 40,
+   "step": 0.1,
+   "group": "shoulder",
+   "order": 3,
+   "pomCode": "E",
+   "required": true,
+   "minExpr": "arm_dx + 1"
+  },
+  {
+   "key": "sleeve_length",
+   "kind": "length",
+   "label": {
+    "ko": "소매 길이 (커프스 포함)",
+    "en": "Sleeve length (incl. cuff)"
+   },
+   "unit": "cm",
+   "default": 64,
+   "min": 10,
+   "max": 90,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 1,
+   "pomCode": "F",
+   "required": true,
+   "softRange": {
+    "min": 54.7,
+    "max": 64.0,
+    "severity": "warning",
+    "source": "_v2/pom_defaults_women_v1.md SH-F n=51 (S7 P5~P95, 여성 M/66)"
+   },
+   "rangeStatus": "sourced"
+  },
+  {
+   "key": "sleeve_angle",
+   "kind": "angle",
+   "label": {
+    "ko": "소매 각도 (도식 표현용, 최소값 자동)",
+    "en": "Sleeve angle (drawing only, auto minimum)"
+   },
+   "unit": "deg",
+   "default": 45,
+   "min": 20,
+   "max": 80,
+   "step": 1,
+   "group": "sleeve",
+   "order": 2,
+   "required": true
+  },
+  {
+   "key": "cuff_width",
+   "kind": "length",
+   "label": {
+    "ko": "커프스 폭 (펼친 단면)",
+    "en": "Cuff width (flat)"
+   },
+   "unit": "cm",
+   "default": 12,
+   "min": 6,
+   "max": 20,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 3,
+   "pomCode": "G",
+   "required": true,
+   "softRange": {
+    "min": 11.0,
+    "max": 19.5,
+    "severity": "warning",
+    "source": "_v2/pom_defaults_women_v1.md SH-G n=18 [확인 필요: 소매부리단면=커프스 폭 간주] (S7 P5~P95, 여성 M/66)"
+   },
+   "rangeStatus": "sourced"
+  },
+  {
+   "key": "bicep_width",
+   "kind": "length",
+   "label": {
+    "ko": "소매통 (겨드랑 2.5 cm 아래 단면)",
+    "en": "Bicep width (2.5 cm below underarm)"
+   },
+   "unit": "cm",
+   "default": 21,
+   "min": 12,
+   "max": 35,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 4,
+   "pomCode": "R",
+   "required": true
+  },
+  {
+   "key": "cuff_height",
+   "kind": "length",
+   "label": {
+    "ko": "커프스 높이",
+    "en": "Cuff height"
+   },
+   "unit": "cm",
+   "default": 6.5,
+   "min": 2,
+   "max": 12,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 5,
+   "pomCode": "H",
+   "required": true
+  },
+  {
+   "key": "cuff_shape",
+   "kind": "choice",
+   "label": {
+    "ko": "커프스 모서리 모양",
+    "en": "Cuff corner shape"
+   },
+   "default": "square",
+   "group": "sleeve",
+   "order": 6,
+   "required": true,
+   "options": [
+    {
+     "value": "square",
+     "label": {
+      "ko": "각진",
+      "en": "Square"
+     }
+    },
+    {
+     "value": "round",
+     "label": {
+      "ko": "둥근",
+      "en": "Rounded"
+     }
+    },
+    {
+     "value": "angled",
+     "label": {
+      "ko": "사선 (컷)",
+      "en": "Angled (mitred)"
+     }
+    }
+   ],
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 형상 = 각진"
+    }
+   }
+  },
+  {
+   "key": "cuff_corner_size",
+   "kind": "length",
+   "label": {
+    "ko": "커프스 모서리 크기",
+    "en": "Cuff corner size"
+   },
+   "default": 1.5,
+   "group": "sleeve",
+   "order": 7,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "cuff_shape != 'square'",
+   "maxExpr": "min(cuff_height, cuff_width)/2",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "cuff_button_count",
+   "kind": "count",
+   "label": {
+    "ko": "커프스 단추 수",
+    "en": "Cuff buttons"
+   },
+   "default": 1,
+   "group": "sleeve",
+   "order": 8,
+   "required": true,
+   "unit": "ea",
+   "min": 1,
+   "max": 2,
+   "step": 1,
+   "basis": {
+    "status": "convention",
+    "note": {
+     "ko": "1 = 일반 배럴 커프스, 2 = 세로 2단. 위치는 커프스 끝에서 단추 지름만큼 안쪽(겹침분 = 단추 지름 관행) [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "sleeve_placket_length",
+   "kind": "length",
+   "label": {
+    "ko": "소매 트임 길이",
+    "en": "Sleeve placket length"
+   },
+   "unit": "cm",
+   "default": 12,
+   "min": 5,
+   "max": 20,
+   "step": 0.1,
+   "group": "sleeve",
+   "order": 9,
+   "required": true
+  },
+  {
+   "key": "cuff_pleat_count",
+   "kind": "count",
+   "label": {
+    "ko": "소매 턱 수 (커프스 쪽)",
+    "en": "Sleeve pleats at cuff"
+   },
+   "unit": "ea",
+   "default": 2,
+   "min": 0,
+   "max": 2,
+   "step": 1,
+   "group": "sleeve",
+   "order": 10,
+   "required": true
+  },
+  {
+   "key": "cuff_pleat_direction",
+   "kind": "choice",
+   "label": {
+    "ko": "소매 턱 방향",
+    "en": "Sleeve pleat direction"
+   },
+   "default": "toward_placket",
+   "group": "sleeve",
+   "order": 11,
+   "required": true,
+   "options": [
+    {
+     "value": "toward_placket",
+     "label": {
+      "ko": "트임 쪽으로 접음",
+      "en": "Folded toward placket"
+     }
+    },
+    {
+     "value": "away_from_placket",
+     "label": {
+      "ko": "트임 반대쪽으로 접음",
+      "en": "Folded away from placket"
+     }
+    }
+   ],
+   "visibleIf": "cuff_pleat_count >= 1",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "기본 방향 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "neck_width",
+   "kind": "length",
+   "label": {
+    "ko": "목너비 (HPS-HPS)",
+    "en": "Neck width (HPS to HPS)"
+   },
+   "unit": "cm",
+   "default": 17,
+   "min": 10,
+   "max": 30,
+   "step": 0.1,
+   "group": "collar",
+   "order": 1,
+   "pomCode": "I",
+   "required": true
+  },
+  {
+   "key": "front_neck_drop",
+   "kind": "length",
+   "label": {
+    "ko": "앞목 깊이",
+    "en": "Front neck drop"
+   },
+   "unit": "cm",
+   "default": 8,
+   "min": 2,
+   "max": 20,
+   "step": 0.1,
+   "group": "collar",
+   "order": 2,
+   "pomCode": "J",
+   "required": true
+  },
+  {
+   "key": "back_neck_drop",
+   "kind": "length",
+   "label": {
+    "ko": "뒷목 깊이",
+    "en": "Back neck drop"
+   },
+   "unit": "cm",
+   "default": 1.5,
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "group": "collar",
+   "order": 3,
+   "pomCode": "K",
+   "required": true
+  },
+  {
+   "key": "stand_height",
+   "kind": "length",
+   "label": {
+    "ko": "칼라 밴드 높이",
+    "en": "Collar stand height"
+   },
+   "unit": "cm",
+   "default": 2.9,
+   "min": 1.5,
+   "max": 6,
+   "step": 0.1,
+   "group": "collar",
+   "order": 4,
+   "pomCode": "L",
+   "required": true
+  },
+  {
+   "key": "collar_type",
+   "kind": "choice",
+   "label": {
+    "ko": "칼라 종류",
+    "en": "Collar type"
+   },
+   "default": "point",
+   "group": "collar",
+   "order": 5,
+   "required": true,
+   "options": [
+    {
+     "value": "point",
+     "label": {
+      "ko": "포인트 칼라 (레귤러)",
+      "en": "Point collar (regular)"
+     }
+    },
+    {
+     "value": "button_down",
+     "label": {
+      "ko": "버튼다운 칼라",
+      "en": "Button-down collar"
+     }
+    },
+    {
+     "value": "band",
+     "label": {
+      "ko": "밴드 칼라 (깃 없음)",
+      "en": "Band collar (stand only)"
+     }
+    }
+   ],
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 형상 = 포인트 칼라"
+    }
+   }
+  },
+  {
+   "key": "collar_point",
+   "kind": "length",
+   "label": {
+    "ko": "칼라 포인트 길이",
+    "en": "Collar point length"
+   },
+   "unit": "cm",
+   "default": 7.5,
+   "min": 3,
+   "max": 14,
+   "step": 0.1,
+   "group": "collar",
+   "order": 6,
+   "pomCode": "M",
+   "required": true
+  },
+  {
+   "key": "collar_angle",
+   "kind": "angle",
+   "label": {
+    "ko": "칼라 포인트 각도",
+    "en": "Collar point angle"
+   },
+   "unit": "deg",
+   "default": 35,
+   "min": 5,
+   "max": 75,
+   "step": 1,
+   "group": "collar",
+   "order": 7,
+   "required": true
+  },
+  {
+   "key": "collar_back_width",
+   "kind": "length",
+   "label": {
+    "ko": "뒤 칼라 높이 (CB, 접힘선~칼라 끝)",
+    "en": "Collar height at CB (fold to edge)"
+   },
+   "unit": "cm",
+   "default": 4.4,
+   "min": 2.5,
+   "max": 12,
+   "step": 0.1,
+   "group": "collar",
+   "order": 8,
+   "required": true,
+   "pomCode": "T"
+  },
+  {
+   "key": "collar_length",
+   "kind": "length",
+   "label": {
+    "ko": "칼라 둘레 (밴드 단추 중심~단추구멍 끝)",
+    "en": "Collar length (button centre to far end of buttonhole)"
+   },
+   "default": 44.5,
+   "group": "collar",
+   "order": 9,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "pomCode": "U",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "기본값 = 템플릿 기본값의 목둘레 봉제선 계산값 + 밴드 단추구멍(지름×0.9 + 0.3) − 0.2, 0.5 단위 반올림 (예시값, 실측으로 교체)"
+    }
+   }
+  },
+  {
+   "key": "button_down_inset",
+   "kind": "length",
+   "label": {
+    "ko": "버튼다운 단추구멍 위치 (칼라 끝에서)",
+    "en": "Button-down hole from collar point"
+   },
+   "default": 1.3,
+   "group": "collar",
+   "order": 10,
+   "required": true,
+   "unit": "cm",
+   "min": 0.3,
+   "step": 0.1,
+   "visibleIf": "collar_type == 'button_down'",
+   "maxExpr": "collar_point",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "sourced",
+    "note": {
+     "ko": "Threads: 칼라 끝에서 약 1/2 in 안쪽"
+    },
+    "url": "https://www.threadsmagazine.com/project-guides/fit-and-sew-tops/create-a-foolproof-button-down-collar"
+   }
+  },
+  {
+   "key": "collar_button_diameter",
+   "kind": "length",
+   "label": {
+    "ko": "칼라·소형 단추 지름",
+    "en": "Collar (small) button diameter"
+   },
+   "default": 0.8,
+   "group": "collar",
+   "order": 11,
+   "required": true,
+   "unit": "cm",
+   "min": 0.5,
+   "step": 0.05,
+   "visibleIf": "collar_type == 'button_down'",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "sourced",
+    "note": {
+     "ko": "Threads: 12–13L(약 8 mm). 1L = 0.635 mm"
+    },
+    "url": "https://www.threadsmagazine.com/project-guides/fit-and-sew-tops/create-a-foolproof-button-down-collar"
+   }
+  },
+  {
+   "key": "placket_width",
+   "kind": "length",
+   "label": {
+    "ko": "앞단 폭 (겹침 폭 = 앞단 폭)",
+    "en": "Placket width (= overlap extension)"
+   },
+   "unit": "cm",
+   "default": 3.5,
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "group": "closure",
+   "order": 1,
+   "pomCode": "N",
+   "required": true
+  },
+  {
+   "key": "overlap",
+   "kind": "choice",
+   "label": {
+    "ko": "여밈 겹침 방향",
+    "en": "Closure overlap"
+   },
+   "default": "right_over_left",
+   "group": "closure",
+   "order": 2,
+   "required": true,
+   "options": [
+    {
+     "value": "right_over_left",
+     "label": {
+      "ko": "착용자 오른쪽이 위 (여성 관행)",
+      "en": "Right over left (womenswear convention)"
+     }
+    },
+    {
+     "value": "left_over_right",
+     "label": {
+      "ko": "착용자 왼쪽이 위 (남성 관행)",
+      "en": "Left over right (menswear convention)"
+     }
+    }
+   ],
+   "basis": {
+    "status": "convention",
+    "note": {
+     "ko": "여성복은 오른쪽 앞판이 위(단추는 착용자 왼쪽), 남성복은 반대. 파르코 페르 떼 여성 워크웨어 기준. v1.1.0 도식(밴드 끝 x>0)도 이 방향"
+    },
+    "url": "https://www.sewing.org/files/guidelines/6_105_button_button.pdf"
+   }
+  },
+  {
+   "key": "placket_type",
+   "kind": "choice",
+   "label": {
+    "ko": "앞단 종류",
+    "en": "Front placket type"
+   },
+   "default": "front_placket",
+   "group": "closure",
+   "order": 3,
+   "required": true,
+   "options": [
+    {
+     "value": "front_placket",
+     "label": {
+      "ko": "겉단 (덧단, 상침 2줄)",
+      "en": "Front placket (2 rows topstitch)"
+     }
+    },
+    {
+     "value": "french_front",
+     "label": {
+      "ko": "안단 (프렌치 프런트, 겉 상침 없음)",
+      "en": "French front (no placket)"
+     }
+    },
+    {
+     "value": "hidden",
+     "label": {
+      "ko": "히든 (단추 숨김, 플라이 프런트)",
+      "en": "Hidden placket (fly front)"
+     }
+    }
+   ],
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 형상 = 겉단"
+    }
+   }
+  },
+  {
+   "key": "button_count",
+   "kind": "count",
+   "label": {
+    "ko": "앞단 단추 수 (밴드 제외)",
+    "en": "Front buttons (excl. stand)"
+   },
+   "unit": "ea",
+   "default": 7,
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "group": "closure",
+   "order": 4,
+   "required": true
+  },
+  {
+   "key": "first_button_from_neck",
+   "kind": "length",
+   "label": {
+    "ko": "첫 단추 위치 (앞목점부터)",
+    "en": "First button from CF neck"
+   },
+   "unit": "cm",
+   "default": 6.5,
+   "min": 2,
+   "max": 15,
+   "step": 0.1,
+   "group": "closure",
+   "order": 5,
+   "required": true
+  },
+  {
+   "key": "last_button_from_hem",
+   "kind": "length",
+   "label": {
+    "ko": "마지막 단추 위치 (밑단부터)",
+    "en": "Last button from hem"
+   },
+   "unit": "cm",
+   "default": 12,
+   "min": 3,
+   "max": 30,
+   "step": 0.1,
+   "group": "closure",
+   "order": 6,
+   "required": true
+  },
+  {
+   "key": "button_diameter",
+   "kind": "length",
+   "label": {
+    "ko": "단추 지름",
+    "en": "Button diameter"
+   },
+   "unit": "cm",
+   "default": 1.1,
+   "min": 0.6,
+   "max": 3,
+   "step": 0.05,
+   "group": "closure",
+   "order": 7,
+   "required": true
+  },
+  {
+   "key": "buttonhole_orientation",
+   "kind": "choice",
+   "label": {
+    "ko": "단추구멍 방향",
+    "en": "Buttonhole orientation"
+   },
+   "default": "vertical",
+   "options": [
+    {
+     "value": "vertical",
+     "label": {
+      "ko": "세로",
+      "en": "Vertical"
+     }
+    },
+    {
+     "value": "horizontal",
+     "label": {
+      "ko": "가로",
+      "en": "Horizontal"
+     }
+    }
+   ],
+   "group": "closure",
+   "order": 8,
+   "required": true
+  },
+  {
+   "key": "spare_button_count",
+   "kind": "count",
+   "label": {
+    "ko": "여분 단추 수",
+    "en": "Spare buttons"
+   },
+   "default": 0,
+   "group": "closure",
+   "order": 9,
+   "required": true,
+   "unit": "ea",
+   "min": 0,
+   "step": 1,
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "0 = 없음. 부착 위치는 디테일 사양(글) [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "pocket_enabled",
+   "kind": "toggle",
+   "label": {
+    "ko": "가슴 포켓",
+    "en": "Chest pocket"
+   },
+   "default": true,
+   "group": "pocket",
+   "order": 1,
+   "required": true
+  },
+  {
+   "key": "pocket_type",
+   "kind": "choice",
+   "label": {
+    "ko": "포켓 종류",
+    "en": "Pocket type"
+   },
+   "default": "patch",
+   "group": "pocket",
+   "order": 2,
+   "required": true,
+   "options": [
+    {
+     "value": "patch",
+     "label": {
+      "ko": "패치 포켓",
+      "en": "Patch pocket"
+     }
+    },
+    {
+     "value": "patch_flap",
+     "label": {
+      "ko": "패치 + 플랩",
+      "en": "Patch with flap"
+     }
+    }
+   ],
+   "visibleIf": "pocket_enabled == 1",
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 형상 = 패치"
+    }
+   }
+  },
+  {
+   "key": "pocket_corner",
+   "kind": "choice",
+   "label": {
+    "ko": "포켓 밑 모양",
+    "en": "Pocket bottom shape"
+   },
+   "default": "pointed",
+   "group": "pocket",
+   "order": 3,
+   "required": true,
+   "options": [
+    {
+     "value": "pointed",
+     "label": {
+      "ko": "뾰족 (오각)",
+      "en": "Pointed"
+     }
+    },
+    {
+     "value": "round",
+     "label": {
+      "ko": "둥근 모서리",
+      "en": "Rounded corners"
+     }
+    },
+    {
+     "value": "square",
+     "label": {
+      "ko": "각진 모서리",
+      "en": "Square"
+     }
+    },
+    {
+     "value": "angled",
+     "label": {
+      "ko": "모서리 사선",
+      "en": "Angled corners"
+     }
+    }
+   ],
+   "visibleIf": "pocket_enabled == 1",
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 형상 = 뾰족"
+    }
+   }
+  },
+  {
+   "key": "pocket_side",
+   "kind": "choice",
+   "label": {
+    "ko": "포켓 위치 (좌우)",
+    "en": "Pocket side"
+   },
+   "default": "wearer_left",
+   "group": "pocket",
+   "order": 4,
+   "required": true,
+   "options": [
+    {
+     "value": "wearer_left",
+     "label": {
+      "ko": "착용자 왼쪽 가슴",
+      "en": "Wearer's left chest"
+     }
+    },
+    {
+     "value": "both",
+     "label": {
+      "ko": "양쪽 가슴",
+      "en": "Both chests"
+     }
+    }
+   ],
+   "visibleIf": "pocket_enabled == 1",
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 = 한쪽(x>0 = 착용자 왼쪽)"
+    }
+   }
+  },
+  {
+   "key": "pocket_width",
+   "kind": "length",
+   "label": {
+    "ko": "포켓 너비",
+    "en": "Pocket width"
+   },
+   "unit": "cm",
+   "default": 12,
+   "min": 6,
+   "max": 18,
+   "step": 0.1,
+   "group": "pocket",
+   "order": 5,
+   "pomCode": "P",
+   "required": false,
+   "visibleIf": "pocket_enabled == 1"
+  },
+  {
+   "key": "pocket_height",
+   "kind": "length",
+   "label": {
+    "ko": "포켓 높이",
+    "en": "Pocket height"
+   },
+   "unit": "cm",
+   "default": 13.5,
+   "min": 6,
+   "max": 20,
+   "step": 0.1,
+   "group": "pocket",
+   "order": 6,
+   "required": false,
+   "visibleIf": "pocket_enabled == 1"
+  },
+  {
+   "key": "pocket_from_hps",
+   "kind": "length",
+   "label": {
+    "ko": "포켓 위치 (HPS 아래)",
+    "en": "Pocket from HPS"
+   },
+   "unit": "cm",
+   "default": 20,
+   "min": 10,
+   "max": 35,
+   "step": 0.1,
+   "group": "pocket",
+   "order": 7,
+   "required": false,
+   "visibleIf": "pocket_enabled == 1"
+  },
+  {
+   "key": "pocket_from_cf",
+   "kind": "length",
+   "label": {
+    "ko": "포켓 위치 (CF에서)",
+    "en": "Pocket from CF"
+   },
+   "unit": "cm",
+   "default": 6,
+   "min": 3,
+   "max": 15,
+   "step": 0.1,
+   "group": "pocket",
+   "order": 8,
+   "required": false,
+   "visibleIf": "pocket_enabled == 1",
+   "minExpr": "placket_width/2"
+  },
+  {
+   "key": "pocket_point_depth",
+   "kind": "length",
+   "label": {
+    "ko": "포켓 밑 뾰족·모서리 크기",
+    "en": "Pocket point / corner size"
+   },
+   "default": 1.5,
+   "group": "pocket",
+   "order": 9,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "pocket_enabled == 1 && pocket_corner != 'square'",
+   "maxExpr": "min(pocket_height/2, pocket_width/2)",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0에 1.5 cm로 하드코딩돼 있던 값"
+    }
+   }
+  },
+  {
+   "key": "pocket_hem_height",
+   "kind": "length",
+   "label": {
+    "ko": "포켓 입구 접어박기 폭",
+    "en": "Pocket hem (facing) depth"
+   },
+   "default": 2,
+   "group": "pocket",
+   "order": 10,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "pocket_enabled == 1",
+   "maxExpr": "pocket_height/2",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0에 2 cm로 하드코딩돼 있던 값"
+    }
+   }
+  },
+  {
+   "key": "pocket_flap_height",
+   "kind": "length",
+   "label": {
+    "ko": "플랩 높이",
+    "en": "Flap height"
+   },
+   "default": 5,
+   "group": "pocket",
+   "order": 11,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "pomCode": "X",
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+   "maxExpr": "pocket_height",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "pocket_flap_above",
+   "kind": "length",
+   "label": {
+    "ko": "플랩 봉제선~포켓 입구 거리",
+    "en": "Flap seam above pocket mouth"
+   },
+   "default": 1,
+   "group": "pocket",
+   "order": 12,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+   "maxExpr": "min(pocket_flap_height, pocket_from_hps - front_yoke_depth)",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "pocket_flap_button",
+   "kind": "toggle",
+   "label": {
+    "ko": "플랩 단추",
+    "en": "Flap button"
+   },
+   "default": true,
+   "group": "pocket",
+   "order": 13,
+   "required": true,
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "yoke_depth",
+   "kind": "length",
+   "label": {
+    "ko": "뒤 요크 깊이 (CB 목 봉제선에서)",
+    "en": "Back yoke depth (from CB neck seam)"
+   },
+   "unit": "cm",
+   "default": 8.9,
+   "min": 4,
+   "max": 16,
+   "step": 0.1,
+   "group": "back",
+   "order": 1,
+   "pomCode": "Q",
+   "required": true,
+   "minExpr": "shoulder_drop - back_neck_drop + 1",
+   "maxExpr": "shoulder_drop + arm_dy - back_neck_drop"
+  },
+  {
+   "key": "front_yoke_depth",
+   "kind": "length",
+   "label": {
+    "ko": "앞 요크 깊이 (HPS에서, 0 = 앞 요크 없음)",
+    "en": "Front yoke depth from HPS (0 = none)"
+   },
+   "unit": "cm",
+   "default": 3.2,
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "group": "back",
+   "order": 2,
+   "pomCode": "S",
+   "required": true,
+   "maxExpr": "min(front_neck_drop, arm_dy)"
+  },
+  {
+   "key": "box_pleat",
+   "kind": "toggle",
+   "label": {
+    "ko": "뒤 중심 박스 주름",
+    "en": "CB box pleat"
+   },
+   "default": true,
+   "group": "back",
+   "order": 3,
+   "required": true
+  },
+  {
+   "key": "pleat_depth",
+   "kind": "length",
+   "label": {
+    "ko": "주름 깊이 (한쪽)",
+    "en": "Pleat depth (each side)"
+   },
+   "unit": "cm",
+   "default": 2,
+   "min": 0.5,
+   "max": 5,
+   "step": 0.1,
+   "group": "back",
+   "order": 4,
+   "required": false,
+   "visibleIf": "box_pleat == 1"
+  },
+  {
+   "key": "locker_loop",
+   "kind": "toggle",
+   "label": {
+    "ko": "로커 루프 (뒤 요크 CB)",
+    "en": "Locker loop (back yoke CB)"
+   },
+   "default": false,
+   "group": "back",
+   "order": 5,
+   "required": true,
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "v1.1.0 = 없음"
+    }
+   }
+  },
+  {
+   "key": "locker_loop_length",
+   "kind": "length",
+   "label": {
+    "ko": "로커 루프 길이",
+    "en": "Locker loop length"
+   },
+   "default": 5,
+   "group": "back",
+   "order": 6,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "pomCode": "Z",
+   "visibleIf": "locker_loop == 1",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "측정법 = Kohl's POM A129(끝~끝, 중심선). 값은 [확인 필요]"
+    },
+    "url": "https://www.scribd.com/document/650317437/How-to-Measure-Guide-Updated-2-22021"
+   }
+  },
+  {
+   "key": "locker_loop_width",
+   "kind": "length",
+   "label": {
+    "ko": "로커 루프 폭",
+    "en": "Locker loop width"
+   },
+   "default": 1,
+   "group": "back",
+   "order": 7,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "locker_loop == 1",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "측정법 = Kohl's POM A129A. 값은 [확인 필요]"
+    },
+    "url": "https://www.scribd.com/document/650317437/How-to-Measure-Guide-Updated-2-22021"
+   }
+  },
+  {
+   "key": "edge_stitch",
+   "kind": "length",
+   "label": {
+    "ko": "끝 상침 간격",
+    "en": "Edge stitch distance"
+   },
+   "unit": "cm",
+   "default": 0.15,
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.05,
+   "group": "stitch",
+   "order": 1,
+   "required": true
+  },
+  {
+   "key": "topstitch_width",
+   "kind": "length",
+   "label": {
+    "ko": "상침 간격",
+    "en": "Topstitch distance"
+   },
+   "unit": "cm",
+   "default": 0.6,
+   "min": 0.2,
+   "max": 2.5,
+   "step": 0.05,
+   "group": "stitch",
+   "order": 2,
+   "required": true
+  },
+  {
+   "key": "bartack_points",
+   "kind": "multichoice",
+   "label": {
+    "ko": "바택(통크) 위치",
+    "en": "Bartack locations"
+   },
+   "default": [],
+   "group": "stitch",
+   "order": 3,
+   "required": true,
+   "options": [
+    {
+     "value": "pocket_corners",
+     "label": {
+      "ko": "포켓 입구 양끝",
+      "en": "Pocket mouth corners"
+     }
+    },
+    {
+     "value": "sleeve_placket_top",
+     "label": {
+      "ko": "소매 트임 끝",
+      "en": "Sleeve placket top"
+     }
+    },
+    {
+     "value": "side_vent_top",
+     "label": {
+      "ko": "옆트임 끝",
+      "en": "Side vent top"
+     }
+    },
+    {
+     "value": "hidden_placket_tacks",
+     "label": {
+      "ko": "히든 앞단 단추 사이",
+      "en": "Between buttons on hidden placket"
+     }
+    }
+   ],
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "기본 = 없음 (기본 셔츠). 워크웨어는 보통 켬 [확인 필요]"
+    }
+   }
+  },
+  {
+   "key": "bartack_length",
+   "kind": "length",
+   "label": {
+    "ko": "바택 길이",
+    "en": "Bartack length"
+   },
+   "default": 0.64,
+   "group": "stitch",
+   "order": 4,
+   "required": true,
+   "unit": "cm",
+   "min": 0.2,
+   "step": 0.01,
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "sourced",
+    "note": {
+     "ko": "바택 1/4 in(0.64 cm), ISO 4915 #304 지그재그 본봉"
+    },
+    "url": "https://assets.ctfassets.net/6ufjjlh0gzjl/381eT50BzJdGvx3Acta54L/d1c8aba6d3118325ed1ea5eb2b77b654/KNIT_CONSTRUCTION_STANDARDS_NEW.pdf"
+   }
+  },
+  {
+   "key": "artwork_enabled",
+   "kind": "toggle",
+   "label": {
+    "ko": "아트워크 (자수·프린트)",
+    "en": "Artwork (embroidery / print)"
+   },
+   "default": false,
+   "group": "artwork",
+   "order": 1,
+   "required": true,
+   "basis": {
+    "status": "template_existing",
+    "note": {
+     "ko": "기본 = 없음"
+    }
+   }
+  },
+  {
+   "key": "artwork_view",
+   "kind": "choice",
+   "label": {
+    "ko": "아트워크 면",
+    "en": "Artwork side"
+   },
+   "default": "front",
+   "group": "artwork",
+   "order": 2,
+   "required": true,
+   "options": [
+    {
+     "value": "front",
+     "label": {
+      "ko": "앞판",
+      "en": "Front"
+     }
+    },
+    {
+     "value": "back",
+     "label": {
+      "ko": "뒤판",
+      "en": "Back"
+     }
+    }
+   ],
+   "visibleIf": "artwork_enabled == 1",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요] (왼가슴 로고 자수 예시 위치)"
+    }
+   }
+  },
+  {
+   "key": "artwork_width",
+   "kind": "length",
+   "label": {
+    "ko": "아트워크 가로",
+    "en": "Artwork width"
+   },
+   "default": 7,
+   "group": "artwork",
+   "order": 3,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "artwork_enabled == 1",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요] (왼가슴 로고 자수 예시 위치)"
+    }
+   }
+  },
+  {
+   "key": "artwork_height",
+   "kind": "length",
+   "label": {
+    "ko": "아트워크 세로",
+    "en": "Artwork height"
+   },
+   "default": 4,
+   "group": "artwork",
+   "order": 4,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "artwork_enabled == 1",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요] (왼가슴 로고 자수 예시 위치)"
+    }
+   }
+  },
+  {
+   "key": "artwork_from_hps",
+   "kind": "length",
+   "label": {
+    "ko": "아트워크 위치: HPS 선에서 상자 윗변까지",
+    "en": "Artwork top below HPS line"
+   },
+   "default": 22,
+   "group": "artwork",
+   "order": 5,
+   "required": true,
+   "unit": "cm",
+   "min": 0,
+   "step": 0.1,
+   "visibleIf": "artwork_enabled == 1",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요] (왼가슴 로고 자수 예시 위치)"
+    }
+   }
+  },
+  {
+   "key": "artwork_from_center",
+   "kind": "length",
+   "label": {
+    "ko": "아트워크 위치: CF/CB에서 상자 중심까지 (+ = 착용자 왼쪽)",
+    "en": "Artwork centre from CF/CB (+ = wearer's left)"
+   },
+   "default": 10,
+   "group": "artwork",
+   "order": 6,
+   "required": true,
+   "unit": "cm",
+   "step": 0.1,
+   "visibleIf": "artwork_enabled == 1",
+   "rangeStatus": "unverified",
+   "basis": {
+    "status": "seed_unverified",
+    "note": {
+     "ko": "도식 시작값 [확인 필요] (왼가슴 로고 자수 예시 위치)"
+    }
+   }
+  }
+ ],
+ "derived": {
+  "arm_dx": "chest_half/2 - shoulder_width/2",
+  "arm_dy": "sqrt(max(armhole_straight*armhole_straight - arm_dx*arm_dx, 1))",
+  "arm_len": "sqrt(arm_dx*arm_dx + arm_dy*arm_dy)",
+  "arm_theta": "atan2(arm_dx, arm_dy)",
+  "cuff_ratio": "min(cuff_width/arm_len, 0.99)",
+  "a_min": "arm_theta + atan2(cuff_ratio, sqrt(1 - cuff_ratio*cuff_ratio))",
+  "a": "max(sleeve_angle, a_min)",
+  "ux": "sin(a)",
+  "uy": "cos(a)",
+  "nx": "-cos(a)",
+  "ny": "sin(a)",
+  "sleeve_body": "sleeve_length - cuff_height",
+  "side_hem_y": "if(hem_shape == 'curved', body_length - hem_curve_rise, body_length)",
+  "arm_scoop": "clamp((chest_half/2 - shoulder_width/2) * 0.4, 0.5, 3)",
+  "stand_top_y": "front_neck_drop - stand_height",
+  "back_top_y": "back_neck_drop - stand_height",
+  "yoke_y": "back_neck_drop + yoke_depth",
+  "button_pitch": "(body_length - last_button_from_hem - front_neck_drop - first_button_from_neck) / max(button_count - 1, 1)",
+  "ov_s": "if(overlap == 'right_over_left', 1, -1)",
+  "col_fall": "max(collar_back_width - stand_height, 0.3)",
+  "bh_len": "button_diameter + bh_extra_cm",
+  "cc": "if(cuff_shape == 'square', 0, cuff_corner_size)",
+  "poc_pd": "if(pocket_corner == 'square', 0, pocket_point_depth)",
+  "poc_bot": "pocket_from_hps + pocket_height",
+  "poc_xl": "pocket_from_cf",
+  "poc_xr": "pocket_from_cf + pocket_width",
+  "poc_xc": "pocket_from_cf + pocket_width/2",
+  "flap_top": "pocket_from_hps - pocket_flap_above",
+  "flap_bot": "pocket_from_hps - pocket_flap_above + pocket_flap_height",
+  "back_hem_y": "body_length + back_length_extra",
+  "art_cx_f": "artwork_from_center",
+  "art_cx_b": "-artwork_from_center",
+  "pl_dir": "if(cuff_pleat_direction == 'toward_placket', -1, 1)"
+ },
+ "points": {
+  "HPS": {
+   "x": "neck_width/2",
+   "y": "0"
+  },
+  "CFN": {
+   "x": "0",
+   "y": "front_neck_drop"
+  },
+  "CBN": {
+   "x": "0",
+   "y": "back_neck_drop"
+  },
+  "SP": {
+   "x": "shoulder_width/2",
+   "y": "shoulder_drop"
+  },
+  "UA": {
+   "x": "chest_half/2",
+   "y": "shoulder_drop + arm_dy"
+  },
+  "HEM_S": {
+   "x": "hem_half/2",
+   "y": "side_hem_y"
+  },
+  "HEM_C": {
+   "x": "0",
+   "y": "body_length"
+  },
+  "CUFF_O": {
+   "x": "SP.x + ux*sleeve_body",
+   "y": "SP.y + uy*sleeve_body"
+  },
+  "CUFF_I": {
+   "x": "CUFF_O.x + nx*cuff_width",
+   "y": "CUFF_O.y + ny*cuff_width"
+  },
+  "CUFF_O2": {
+   "x": "CUFF_O.x + ux*cuff_height",
+   "y": "CUFF_O.y + uy*cuff_height"
+  },
+  "CUFF_I2": {
+   "x": "CUFF_I.x + ux*cuff_height",
+   "y": "CUFF_I.y + uy*cuff_height"
+  },
+  "STAND_CF": {
+   "x": "0",
+   "y": "stand_top_y"
+  },
+  "COL_BACK": {
+   "x": "HPS.x + col_fall*0.4",
+   "y": "-stand_height"
+  },
+  "COL_PT": {
+   "x": "sin(collar_angle)*collar_point",
+   "y": "stand_top_y + cos(collar_angle)*collar_point"
+  },
+  "POC_TL": {
+   "x": "pocket_from_cf",
+   "y": "pocket_from_hps"
+  },
+  "POC_TR": {
+   "x": "pocket_from_cf + pocket_width",
+   "y": "pocket_from_hps"
+  },
+  "YOKE_C": {
+   "x": "0",
+   "y": "yoke_y"
+  },
+  "BCOL_BOT_C": {
+   "x": "0",
+   "y": "back_top_y + collar_back_width"
+  },
+  "BCOL_BOT_S": {
+   "x": "HPS.x + col_fall",
+   "y": "SP.y*col_fall/(SP.x - HPS.x)"
+  },
+  "STAND_END": {
+   "x": "ov_s*placket_width/2",
+   "y": "stand_top_y"
+  },
+  "STAND_END_B": {
+   "x": "ov_s*placket_width/2",
+   "y": "front_neck_drop"
+  },
+  "TOP_C": {
+   "x": "0",
+   "y": "back_top_y"
+  },
+  "ROLL_S": {
+   "x": "HPS.x - col_fall*0.27",
+   "y": "-0.5"
+  },
+  "YOKE_S": {
+   "x": "xAtY('armhole_seam', yoke_y)",
+   "y": "yoke_y"
+  },
+  "PLT_T": {
+   "x": "pleat_depth",
+   "y": "yoke_y"
+  },
+  "PLT_B": {
+   "x": "pleat_depth",
+   "y": "yoke_y + 6"
+  },
+  "SPLK_B": {
+   "x": "CUFF_O.x + (CUFF_I.x-CUFF_O.x)*0.35",
+   "y": "CUFF_O.y + (CUFF_I.y-CUFF_O.y)*0.35"
+  },
+  "SPLK_T": {
+   "x": "SPLK_B.x - ux*sleeve_placket_length",
+   "y": "SPLK_B.y - uy*sleeve_placket_length"
+  },
+  "BCOL_TOP": {
+   "x": "HPS.x + col_fall*0.5",
+   "y": "-stand_height"
+  },
+  "COL_SIDE": {
+   "x": "HPS.x + col_fall",
+   "y": "SP.y*col_fall/(SP.x - HPS.x) + col_fall*0.35"
+  },
+  "FY_N": {
+   "x": "xAtY('neck_seam', front_yoke_depth)",
+   "y": "front_yoke_depth"
+  },
+  "FY_A": {
+   "x": "xAtY('armhole_seam', SP.y + front_yoke_depth)",
+   "y": "SP.y + front_yoke_depth"
+  },
+  "CPL_CP1_B": {
+   "x": "CUFF_O.x + (CUFF_I.x-CUFF_O.x)*0.55",
+   "y": "CUFF_O.y + (CUFF_I.y-CUFF_O.y)*0.55"
+  },
+  "CPL_CP1_T": {
+   "x": "CPL_CP1_B.x - ux*3",
+   "y": "CPL_CP1_B.y - uy*3"
+  },
+  "CPL_CP2_B": {
+   "x": "CUFF_O.x + (CUFF_I.x-CUFF_O.x)*0.65",
+   "y": "CUFF_O.y + (CUFF_I.y-CUFF_O.y)*0.65"
+  },
+  "CPL_CP2_T": {
+   "x": "CPL_CP2_B.x - ux*3",
+   "y": "CPL_CP2_B.y - uy*3"
+  },
+  "POC_BR1": {
+   "x": "poc_xr",
+   "y": "poc_bot - if(pocket_corner == 'square', 0, poc_pd)"
+  },
+  "POC_BR2": {
+   "x": "poc_xr - if(pocket_corner == 'round' || pocket_corner == 'angled', poc_pd, 0)",
+   "y": "if(pocket_corner == 'pointed', poc_bot - poc_pd, poc_bot)"
+  },
+  "POC_BRC": {
+   "x": "poc_xr",
+   "y": "poc_bot"
+  },
+  "POC_BM": {
+   "x": "poc_xc",
+   "y": "poc_bot"
+  },
+  "POC_BL2": {
+   "x": "poc_xl + if(pocket_corner == 'round' || pocket_corner == 'angled', poc_pd, 0)",
+   "y": "if(pocket_corner == 'pointed', poc_bot - poc_pd, poc_bot)"
+  },
+  "POC_BL1": {
+   "x": "poc_xl",
+   "y": "poc_bot - if(pocket_corner == 'square', 0, poc_pd)"
+  },
+  "POC_BLC": {
+   "x": "poc_xl",
+   "y": "poc_bot"
+  },
+  "FL_BR1": {
+   "x": "poc_xr",
+   "y": "flap_bot - if(pocket_corner == 'square', 0, poc_pd)"
+  },
+  "FL_BR2": {
+   "x": "poc_xr - if(pocket_corner == 'round' || pocket_corner == 'angled', poc_pd, 0)",
+   "y": "if(pocket_corner == 'pointed', flap_bot - poc_pd, flap_bot)"
+  },
+  "FL_BRC": {
+   "x": "poc_xr",
+   "y": "flap_bot"
+  },
+  "FL_BM": {
+   "x": "poc_xc",
+   "y": "flap_bot"
+  },
+  "FL_BL2": {
+   "x": "poc_xl + if(pocket_corner == 'round' || pocket_corner == 'angled', poc_pd, 0)",
+   "y": "if(pocket_corner == 'pointed', flap_bot - poc_pd, flap_bot)"
+  },
+  "FL_BL1": {
+   "x": "poc_xl",
+   "y": "flap_bot - if(pocket_corner == 'square', 0, poc_pd)"
+  },
+  "FL_BLC": {
+   "x": "poc_xl",
+   "y": "flap_bot"
+  },
+  "BD_REF": {
+   "x": "(STAND_CF.x + COL_SIDE.x)/2",
+   "y": "(STAND_CF.y + COL_SIDE.y)/2"
+  },
+  "BD_P": {
+   "x": "COL_PT.x + norm(COL_PT, BD_REF).x*button_down_inset",
+   "y": "COL_PT.y + norm(COL_PT, BD_REF).y*button_down_inset"
+  },
+  "BAND_TOP_S": {
+   "x": "HPS.x",
+   "y": "-stand_height"
+  },
+  "PE_A": {
+   "x": "ov_s*placket_width/2",
+   "y": "if(ov_s > 0, front_neck_drop, body_length)"
+  },
+  "PE_B": {
+   "x": "ov_s*placket_width/2",
+   "y": "if(ov_s > 0, body_length, front_neck_drop)"
+  },
+  "PS_A": {
+   "x": "-ov_s*placket_width/2",
+   "y": "if(ov_s > 0, body_length, front_neck_drop)"
+  },
+  "PS_B": {
+   "x": "-ov_s*placket_width/2",
+   "y": "if(ov_s > 0, front_neck_drop, body_length)"
+  },
+  "FL_TL": {
+   "x": "poc_xl",
+   "y": "flap_top"
+  },
+  "FL_TR": {
+   "x": "poc_xr",
+   "y": "flap_top"
+  },
+  "FL_BTN": {
+   "x": "poc_xc",
+   "y": "flap_bot - poc_pd - button_diameter"
+  },
+  "CO2A": {
+   "x": "CUFF_O2.x - ux*cc",
+   "y": "CUFF_O2.y - uy*cc"
+  },
+  "CO2B": {
+   "x": "CUFF_O2.x + nx*cc",
+   "y": "CUFF_O2.y + ny*cc"
+  },
+  "CI2A": {
+   "x": "CUFF_I2.x - nx*cc",
+   "y": "CUFF_I2.y - ny*cc"
+  },
+  "CI2B": {
+   "x": "CUFF_I2.x - ux*cc",
+   "y": "CUFF_I2.y - uy*cc"
+  },
+  "CUFF_E_T": {
+   "x": "SPLK_B.x",
+   "y": "SPLK_B.y"
+  },
+  "CUFF_E_B": {
+   "x": "SPLK_B.x + ux*cuff_height",
+   "y": "SPLK_B.y + uy*cuff_height"
+  },
+  "HEM_CB": {
+   "x": "0",
+   "y": "back_hem_y"
+  },
+  "VT": {
+   "x": "HEM_S.x + (UA.x - HEM_S.x)*side_vent_length/dist(HEM_S, UA)",
+   "y": "HEM_S.y + (UA.y - HEM_S.y)*side_vent_length/dist(HEM_S, UA)"
+  },
+  "VT_IN": {
+   "x": "VT.x - topstitch_width",
+   "y": "VT.y"
+  },
+  "VB_IN": {
+   "x": "HEM_S.x - topstitch_width",
+   "y": "HEM_S.y"
+  },
+  "LL_T0": {
+   "x": "0",
+   "y": "yoke_y"
+  },
+  "LL_TR": {
+   "x": "locker_loop_width/2",
+   "y": "yoke_y"
+  },
+  "LL_BR": {
+   "x": "locker_loop_width/2",
+   "y": "yoke_y + locker_loop_length"
+  },
+  "LL_B0": {
+   "x": "0",
+   "y": "yoke_y + locker_loop_length"
+  },
+  "PA1_0": {
+   "x": "CPL_CP1_B.x - ux*1.0",
+   "y": "CPL_CP1_B.y - uy*1.0"
+  },
+  "PA1_1": {
+   "x": "PA1_0.x + nx*pl_dir*1.0",
+   "y": "PA1_0.y + ny*pl_dir*1.0"
+  },
+  "PA1_H1": {
+   "x": "PA1_1.x - nx*pl_dir*0.35 + ux*0.2",
+   "y": "PA1_1.y - ny*pl_dir*0.35 + uy*0.2"
+  },
+  "PA1_H2": {
+   "x": "PA1_1.x - nx*pl_dir*0.35 - ux*0.2",
+   "y": "PA1_1.y - ny*pl_dir*0.35 - uy*0.2"
+  },
+  "PA2_0": {
+   "x": "CPL_CP2_B.x - ux*1.0",
+   "y": "CPL_CP2_B.y - uy*1.0"
+  },
+  "PA2_1": {
+   "x": "PA2_0.x + nx*pl_dir*1.0",
+   "y": "PA2_0.y + ny*pl_dir*1.0"
+  },
+  "PA2_H1": {
+   "x": "PA2_1.x - nx*pl_dir*0.35 + ux*0.2",
+   "y": "PA2_1.y - ny*pl_dir*0.35 + uy*0.2"
+  },
+  "PA2_H2": {
+   "x": "PA2_1.x - nx*pl_dir*0.35 - ux*0.2",
+   "y": "PA2_1.y - ny*pl_dir*0.35 - uy*0.2"
+  },
+  "FD_T": {
+   "x": "front_dart_from_cf",
+   "y": "waist_from_hps - dart_length/2"
+  },
+  "FD_B": {
+   "x": "front_dart_from_cf",
+   "y": "waist_from_hps + dart_length/2"
+  },
+  "FD_L": {
+   "x": "front_dart_from_cf - dart_intake/2",
+   "y": "waist_from_hps"
+  },
+  "FD_R": {
+   "x": "front_dart_from_cf + dart_intake/2",
+   "y": "waist_from_hps"
+  },
+  "BD_T": {
+   "x": "back_dart_from_cb",
+   "y": "waist_from_hps - dart_length/2"
+  },
+  "BD_B": {
+   "x": "back_dart_from_cb",
+   "y": "waist_from_hps + dart_length/2"
+  },
+  "BD_L": {
+   "x": "back_dart_from_cb - dart_intake/2",
+   "y": "waist_from_hps"
+  },
+  "BD_R": {
+   "x": "back_dart_from_cb + dart_intake/2",
+   "y": "waist_from_hps"
+  },
+  "ARTF_TL": {
+   "x": "art_cx_f - artwork_width/2",
+   "y": "artwork_from_hps"
+  },
+  "ARTF_TR": {
+   "x": "art_cx_f + artwork_width/2",
+   "y": "artwork_from_hps"
+  },
+  "ARTF_BR": {
+   "x": "art_cx_f + artwork_width/2",
+   "y": "artwork_from_hps + artwork_height"
+  },
+  "ARTF_BL": {
+   "x": "art_cx_f - artwork_width/2",
+   "y": "artwork_from_hps + artwork_height"
+  },
+  "ARTF_C0": {
+   "x": "art_cx_f",
+   "y": "0"
+  },
+  "ARTF_CT": {
+   "x": "art_cx_f",
+   "y": "artwork_from_hps"
+  },
+  "ARTF_M0": {
+   "x": "0",
+   "y": "artwork_from_hps + artwork_height/2"
+  },
+  "ARTF_MC": {
+   "x": "art_cx_f",
+   "y": "artwork_from_hps + artwork_height/2"
+  },
+  "ARTB_TL": {
+   "x": "art_cx_b - artwork_width/2",
+   "y": "artwork_from_hps"
+  },
+  "ARTB_TR": {
+   "x": "art_cx_b + artwork_width/2",
+   "y": "artwork_from_hps"
+  },
+  "ARTB_BR": {
+   "x": "art_cx_b + artwork_width/2",
+   "y": "artwork_from_hps + artwork_height"
+  },
+  "ARTB_BL": {
+   "x": "art_cx_b - artwork_width/2",
+   "y": "artwork_from_hps + artwork_height"
+  },
+  "ARTB_C0": {
+   "x": "art_cx_b",
+   "y": "0"
+  },
+  "ARTB_CT": {
+   "x": "art_cx_b",
+   "y": "artwork_from_hps"
+  },
+  "ARTB_M0": {
+   "x": "0",
+   "y": "artwork_from_hps + artwork_height/2"
+  },
+  "ARTB_MC": {
+   "x": "art_cx_b",
+   "y": "artwork_from_hps + artwork_height/2"
+  }
+ },
+ "views": [
+  {
+   "view": "front",
+   "mirror": "x",
+   "paths": [
+    {
+     "id": "silhouette",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "segs": [
+      [
+       "M",
+       "CFN"
+      ],
+      [
+       "C",
+       "P(CFN)+V(neck_width/2*0.55,0)",
+       "P(HPS)+V(0,front_neck_drop*0.55)",
+       "HPS"
+      ],
+      [
+       "L",
+       "SP"
+      ],
+      [
+       "L",
+       "CUFF_O"
+      ],
+      [
+       "L",
+       "CO2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2A))",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2B))",
+       "CO2B"
+      ],
+      [
+       "L",
+       "CI2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2A))",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2B))",
+       "CI2B"
+      ],
+      [
+       "L",
+       "CUFF_I"
+      ],
+      [
+       "L",
+       "UA"
+      ],
+      [
+       "L",
+       "HEM_S"
+      ],
+      [
+       "C",
+       "P(HEM_S)+V(-HEM_S.x*0.35,(body_length-side_hem_y)*0.9)",
+       "P(HEM_C)+V(HEM_S.x*0.45,0)",
+       "HEM_C"
+      ]
+     ]
+    },
+    {
+     "id": "armhole_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "SP"
+      ],
+      [
+       "C",
+       "P(SP)+V(-arm_scoop*0.5,(UA.y-SP.y)*0.5)",
+       "P(UA)+V(-(UA.x-SP.x+arm_scoop)*0.6,0)",
+       "UA"
+      ]
+     ],
+     "pairWith": "back.armhole_seam"
+    },
+    {
+     "id": "armhole_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "armhole_seam",
+      "distanceCm": "topstitch_width",
+      "side": "right"
+     }
+    },
+    {
+     "id": "cuff_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "CUFF_O"
+      ],
+      [
+       "L",
+       "CUFF_I"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "CUFF_O"
+      ],
+      [
+       "L",
+       "CO2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2A))",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2B))",
+       "CO2B"
+      ],
+      [
+       "L",
+       "CI2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2A))",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2B))",
+       "CI2B"
+      ],
+      [
+       "L",
+       "CUFF_I"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "cuff_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "left",
+      "trimTo": [
+       "silhouette",
+       "cuff_seam"
+      ]
+     }
+    },
+    {
+     "id": "hem_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "HEM_S"
+      ],
+      [
+       "C",
+       "P(HEM_S)+V(-HEM_S.x*0.35,(body_length-side_hem_y)*0.9)",
+       "P(HEM_C)+V(HEM_S.x*0.45,0)",
+       "HEM_C"
+      ]
+     ]
+    },
+    {
+     "id": "hem_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "hem_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "right"
+     }
+    },
+    {
+     "id": "placket_edge",
+     "layer": "outline",
+     "mirror": false,
+     "segs": [
+      [
+       "M",
+       "PE_A"
+      ],
+      [
+       "L",
+       "PE_B"
+      ]
+     ]
+    },
+    {
+     "id": "placket_edge_topstitch",
+     "layer": "topstitch",
+     "mirror": false,
+     "visibleIf": "placket_type != 'french_front'",
+     "offsetOf": {
+      "pathId": "placket_edge",
+      "distanceCm": "edge_stitch*2",
+      "side": "right",
+      "trimTo": [
+       "silhouette",
+       "neck_seam"
+      ]
+     }
+    },
+    {
+     "id": "placket_seam",
+     "layer": "seam",
+     "mirror": false,
+     "visibleIf": "placket_type == 'front_placket'",
+     "segs": [
+      [
+       "M",
+       "PS_A"
+      ],
+      [
+       "L",
+       "PS_B"
+      ]
+     ]
+    },
+    {
+     "id": "placket_seam_topstitch",
+     "layer": "topstitch",
+     "mirror": false,
+     "visibleIf": "placket_type == 'front_placket'",
+     "offsetOf": {
+      "pathId": "placket_seam",
+      "distanceCm": "edge_stitch*2",
+      "side": "right",
+      "trimTo": [
+       "silhouette",
+       "neck_seam"
+      ]
+     }
+    },
+    {
+     "id": "placket_fly_stitch",
+     "layer": "topstitch",
+     "mirror": false,
+     "visibleIf": "placket_type == 'hidden'",
+     "segs": [
+      [
+       "M",
+       "PS_A"
+      ],
+      [
+       "L",
+       "PS_B"
+      ]
+     ]
+    },
+    {
+     "id": "neck_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "CFN"
+      ],
+      [
+       "C",
+       "P(CFN)+V(neck_width/2*0.55,0)",
+       "P(HPS)+V(0,front_neck_drop*0.55)",
+       "HPS"
+      ]
+     ]
+    },
+    {
+     "id": "front_yoke_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "FY_N"
+      ],
+      [
+       "L",
+       "FY_A"
+      ]
+     ],
+     "visibleIf": "front_yoke_depth > 0"
+    },
+    {
+     "id": "front_yoke_topstitch",
+     "layer": "topstitch",
+     "visibleIf": "front_yoke_depth > 0",
+     "offsetOf": {
+      "pathId": "front_yoke_seam",
+      "distanceCm": "edge_stitch*2",
+      "side": "right",
+      "trimTo": [
+       "silhouette",
+       "armhole_seam",
+       "neck_seam"
+      ]
+     }
+    },
+    {
+     "id": "band_back_inside",
+     "layer": "outline",
+     "visibleIf": "collar_type == 'band'",
+     "segs": [
+      [
+       "M",
+       "BAND_TOP_S"
+      ],
+      [
+       "C",
+       "P(BAND_TOP_S)+V(0,back_neck_drop*0.5)",
+       "P(TOP_C)+V(neck_width/2*0.6,0)",
+       "TOP_C"
+      ]
+     ]
+    },
+    {
+     "id": "band_collar_front",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "visibleIf": "collar_type == 'band'",
+     "segs": [
+      [
+       "M",
+       "STAND_CF"
+      ],
+      [
+       "C",
+       "P(STAND_CF)+V(neck_width/2*0.55,0)",
+       "P(BAND_TOP_S)+V(0,front_neck_drop*0.55)",
+       "BAND_TOP_S"
+      ],
+      [
+       "L",
+       "HPS"
+      ],
+      [
+       "C",
+       "P(HPS)+V(0,front_neck_drop*0.55)",
+       "P(CFN)+V(neck_width/2*0.55,0)",
+       "CFN"
+      ]
+     ]
+    },
+    {
+     "id": "band_top_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "STAND_CF"
+      ],
+      [
+       "C",
+       "P(STAND_CF)+V(neck_width/2*0.55,0)",
+       "P(BAND_TOP_S)+V(0,front_neck_drop*0.55)",
+       "BAND_TOP_S"
+      ]
+     ]
+    },
+    {
+     "id": "band_topstitch",
+     "layer": "topstitch",
+     "visibleIf": "collar_type == 'band'",
+     "offsetOf": {
+      "pathId": "band_top_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "right",
+      "trimTo": [
+       "band_collar_front"
+      ]
+     }
+    },
+    {
+     "id": "stand_end",
+     "layer": "outline",
+     "mirror": false,
+     "segs": [
+      [
+       "M",
+       "STAND_END_B"
+      ],
+      [
+       "L",
+       "STAND_END"
+      ]
+     ]
+    },
+    {
+     "id": "collar_leaf",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "segs": [
+      [
+       "M",
+       "STAND_CF"
+      ],
+      [
+       "L",
+       "COL_PT"
+      ],
+      [
+       "C",
+       "lerp(COL_PT, COL_SIDE, 0.2)",
+       "P(COL_SIDE)+V(0,(COL_PT.y-COL_SIDE.y)*0.2)",
+       "COL_SIDE"
+      ],
+      [
+       "L",
+       "COL_BACK"
+      ],
+      [
+       "C",
+       "P(COL_BACK)+V(-col_fall*0.8,-col_fall*0.33)",
+       "P(TOP_C)+V(HPS.x*0.6,0)",
+       "TOP_C"
+      ]
+     ],
+     "visibleIf": "collar_type != 'band'"
+    },
+    {
+     "id": "collar_roll",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "STAND_CF"
+      ],
+      [
+       "C",
+       "P(STAND_CF)+V(0.4,-0.7)",
+       "P(ROLL_S)+V(-col_fall,col_fall*0.4)",
+       "ROLL_S"
+      ]
+     ],
+     "visibleIf": "collar_type != 'band'"
+    },
+    {
+     "id": "collar_outer_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "STAND_CF"
+      ],
+      [
+       "L",
+       "COL_PT"
+      ],
+      [
+       "C",
+       "lerp(COL_PT, COL_SIDE, 0.2)",
+       "P(COL_SIDE)+V(0,(COL_PT.y-COL_SIDE.y)*0.2)",
+       "COL_SIDE"
+      ]
+     ]
+    },
+    {
+     "id": "collar_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "collar_outer_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "left",
+      "trimTo": [
+       "collar_leaf"
+      ]
+     },
+     "visibleIf": "collar_type != 'band'"
+    },
+    {
+     "id": "pocket",
+     "layer": "outline",
+     "fill": "white",
+     "visibleIf": "pocket_enabled == 1",
+     "segs": [
+      [
+       "M",
+       "POC_TL"
+      ],
+      [
+       "L",
+       "POC_TR"
+      ],
+      [
+       "L",
+       "POC_BR1"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(POC_BRC), P(POC_BR1))",
+       "if(pocket_corner == 'round', P(POC_BRC), P(POC_BR2))",
+       "POC_BR2"
+      ],
+      [
+       "L",
+       "POC_BM"
+      ],
+      [
+       "L",
+       "POC_BL2"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(POC_BLC), P(POC_BL2))",
+       "if(pocket_corner == 'round', P(POC_BLC), P(POC_BL1))",
+       "POC_BL1"
+      ],
+      [
+       "Z"
+      ]
+     ],
+     "mirrorIf": "pocket_side == 'both'"
+    },
+    {
+     "id": "pocket_hem",
+     "layer": "topstitch",
+     "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch'",
+     "segs": [
+      [
+       "M",
+       "P(POC_TL)+V(0,pocket_hem_height)"
+      ],
+      [
+       "L",
+       "P(POC_TR)+V(0,pocket_hem_height)"
+      ]
+     ],
+     "mirrorIf": "pocket_side == 'both'"
+    },
+    {
+     "id": "pocket_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "POC_TR"
+      ],
+      [
+       "L",
+       "POC_BR1"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(POC_BRC), P(POC_BR1))",
+       "if(pocket_corner == 'round', P(POC_BRC), P(POC_BR2))",
+       "POC_BR2"
+      ],
+      [
+       "L",
+       "POC_BM"
+      ],
+      [
+       "L",
+       "POC_BL2"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(POC_BLC), P(POC_BL2))",
+       "if(pocket_corner == 'round', P(POC_BLC), P(POC_BL1))",
+       "POC_BL1"
+      ],
+      [
+       "L",
+       "POC_TL"
+      ]
+     ]
+    },
+    {
+     "id": "pocket_topstitch",
+     "layer": "topstitch",
+     "visibleIf": "pocket_enabled == 1",
+     "mirrorIf": "pocket_side == 'both'",
+     "offsetOf": {
+      "pathId": "pocket_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "right",
+      "trimTo": [
+       "pocket"
+      ]
+     }
+    },
+    {
+     "id": "pocket_flap",
+     "layer": "outline",
+     "fill": "white",
+     "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+     "mirrorIf": "pocket_side == 'both'",
+     "segs": [
+      [
+       "M",
+       "FL_TL"
+      ],
+      [
+       "L",
+       "FL_TR"
+      ],
+      [
+       "L",
+       "FL_BR1"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(FL_BRC), P(FL_BR1))",
+       "if(pocket_corner == 'round', P(FL_BRC), P(FL_BR2))",
+       "FL_BR2"
+      ],
+      [
+       "L",
+       "FL_BM"
+      ],
+      [
+       "L",
+       "FL_BL2"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(FL_BLC), P(FL_BL2))",
+       "if(pocket_corner == 'round', P(FL_BLC), P(FL_BL1))",
+       "FL_BL1"
+      ],
+      [
+       "Z"
+      ]
+     ]
+    },
+    {
+     "id": "pocket_flap_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "FL_TR"
+      ],
+      [
+       "L",
+       "FL_BR1"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(FL_BRC), P(FL_BR1))",
+       "if(pocket_corner == 'round', P(FL_BRC), P(FL_BR2))",
+       "FL_BR2"
+      ],
+      [
+       "L",
+       "FL_BM"
+      ],
+      [
+       "L",
+       "FL_BL2"
+      ],
+      [
+       "C",
+       "if(pocket_corner == 'round', P(FL_BLC), P(FL_BL2))",
+       "if(pocket_corner == 'round', P(FL_BLC), P(FL_BL1))",
+       "FL_BL1"
+      ],
+      [
+       "L",
+       "FL_TL"
+      ]
+     ]
+    },
+    {
+     "id": "pocket_flap_topstitch",
+     "layer": "topstitch",
+     "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+     "mirrorIf": "pocket_side == 'both'",
+     "offsetOf": {
+      "pathId": "pocket_flap_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "right",
+      "trimTo": [
+       "pocket_flap"
+      ]
+     }
+    },
+    {
+     "id": "side_vent_stitch",
+     "layer": "topstitch",
+     "visibleIf": "side_vent_length > 0",
+     "segs": [
+      [
+       "M",
+       "VT"
+      ],
+      [
+       "L",
+       "VT_IN"
+      ],
+      [
+       "L",
+       "VB_IN"
+      ]
+     ]
+    },
+    {
+     "id": "front_dart",
+     "layer": "dart",
+     "visibleIf": "waist_dart == 'front_back'",
+     "segs": [
+      [
+       "M",
+       "FD_T"
+      ],
+      [
+       "C",
+       "P(FD_T)+V(-dart_intake*0.25,dart_length*0.25)",
+       "P(FD_L)+V(0,-dart_length/6)",
+       "FD_L"
+      ],
+      [
+       "C",
+       "P(FD_L)+V(0,dart_length/6)",
+       "P(FD_B)+V(-dart_intake*0.25,-dart_length*0.25)",
+       "FD_B"
+      ],
+      [
+       "C",
+       "P(FD_B)+V(dart_intake*0.25,-dart_length*0.25)",
+       "P(FD_R)+V(0,dart_length/6)",
+       "FD_R"
+      ],
+      [
+       "C",
+       "P(FD_R)+V(0,-dart_length/6)",
+       "P(FD_T)+V(dart_intake*0.25,dart_length*0.25)",
+       "FD_T"
+      ]
+     ]
+    },
+    {
+     "id": "artwork_box_f",
+     "layer": "hidden",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'front'",
+     "segs": [
+      [
+       "M",
+       "ARTF_TL"
+      ],
+      [
+       "L",
+       "ARTF_TR"
+      ],
+      [
+       "L",
+       "ARTF_BR"
+      ],
+      [
+       "L",
+       "ARTF_BL"
+      ],
+      [
+       "Z"
+      ]
+     ]
+    },
+    {
+     "id": "artwork_dim_v_f",
+     "layer": "annotation",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'front'",
+     "segs": [
+      [
+       "M",
+       "ARTF_C0"
+      ],
+      [
+       "L",
+       "ARTF_CT"
+      ]
+     ],
+     "dimLabel": "artwork_from_hps",
+     "arrows": "both"
+    },
+    {
+     "id": "artwork_dim_h_f",
+     "layer": "annotation",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'front' && abs(artwork_from_center) > 0.05",
+     "segs": [
+      [
+       "M",
+       "ARTF_M0"
+      ],
+      [
+       "L",
+       "ARTF_MC"
+      ]
+     ],
+     "dimLabel": "abs(artwork_from_center)",
+     "arrows": "both"
+    },
+    {
+     "id": "artwork_dim_hps_f",
+     "layer": "annotation",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'front'",
+     "segs": [
+      [
+       "M",
+       "HPS"
+      ],
+      [
+       "L",
+       "ARTF_C0"
+      ]
+     ]
+    }
+   ],
+   "closures": [
+    {
+     "type": "button",
+     "on": "CF",
+     "count": "button_count",
+     "first": "front_neck_drop + first_button_from_neck",
+     "last": "body_length - last_button_from_hem",
+     "diameterCm": "button_diameter",
+     "buttonhole": {
+      "orientation": "buttonhole_orientation",
+      "towardEdge": "ov_s",
+      "lengthCm": "bh_len",
+      "startOffsetCm": "-bh_inner_cm"
+     },
+     "id": "cf_buttons",
+     "hidden": "placket_type == 'hidden'"
+    },
+    {
+     "type": "button",
+     "on": "CF",
+     "count": "1",
+     "first": "front_neck_drop - stand_height/2",
+     "last": "front_neck_drop - stand_height/2",
+     "diameterCm": "button_diameter*0.9",
+     "buttonhole": {
+      "orientation": "horizontal",
+      "towardEdge": "ov_s",
+      "lengthCm": "button_diameter*0.9 + bh_extra_cm",
+      "startOffsetCm": "-bh_inner_cm"
+     },
+     "id": "band_button"
+    },
+    {
+     "id": "bd_buttons",
+     "type": "button",
+     "visibleIf": "collar_type == 'button_down'",
+     "mirror": true,
+     "items": [
+      "P(BD_P)"
+     ],
+     "diameterCm": "collar_button_diameter",
+     "buttonhole": {
+      "orientation": "along",
+      "dir": "norm(COL_PT, BD_REF)",
+      "lengthCm": "collar_button_diameter + bh_extra_cm",
+      "startOffsetCm": "-(collar_button_diameter + bh_extra_cm)/2"
+     }
+    },
+    {
+     "id": "flap_button",
+     "type": "button",
+     "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap' && pocket_flap_button == 1",
+     "mirror": "pocket_side == 'both'",
+     "items": [
+      "P(FL_BTN)"
+     ],
+     "diameterCm": "button_diameter",
+     "buttonhole": {
+      "orientation": "vertical",
+      "lengthCm": "bh_len",
+      "startOffsetCm": "-bh_inner_cm"
+     }
+    },
+    {
+     "id": "bartacks_pocket",
+     "type": "bartack",
+     "mirror": "pocket_side == 'both'",
+     "lengthCm": "bartack_length",
+     "visibleIf": "has(bartack_points, 'pocket_corners') && pocket_enabled == 1",
+     "at": [
+      {
+       "p": "P(POC_TL)",
+       "dir": "V(0,1)"
+      },
+      {
+       "p": "P(POC_TR)",
+       "dir": "V(0,1)"
+      }
+     ]
+    },
+    {
+     "id": "bartacks_hidden_placket",
+     "type": "bartack",
+     "lengthCm": "bartack_length",
+     "visibleIf": "has(bartack_points, 'hidden_placket_tacks') && placket_type == 'hidden'",
+     "atSeries": {
+      "count": "button_count - 1",
+      "first": "front_neck_drop + first_button_from_neck + button_pitch/2",
+      "step": "button_pitch",
+      "x": "0",
+      "dir": "V(1,0)"
+     }
+    },
+    {
+     "id": "bartacks_vent_f",
+     "type": "bartack",
+     "mirror": true,
+     "lengthCm": "bartack_length",
+     "visibleIf": "has(bartack_points, 'side_vent_top') && side_vent_length > 0",
+     "at": [
+      {
+       "p": "P(VT)",
+       "dir": "V(-1,0)"
+      }
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "id": "F01",
+     "target": "collar_leaf",
+     "visibleIf": "collar_type != 'band'",
+     "text": {
+      "ko": "{opt:collar_type}, 칼라 끝 상침 {edge_stitch} cm",
+      "en": "{opt:collar_type}, edge stitch {edge_stitch} cm"
+     },
+     "star": true
+    },
+    {
+     "id": "F06",
+     "target": "band_collar_front",
+     "visibleIf": "collar_type == 'band'",
+     "text": {
+      "ko": "밴드 칼라 높이 {stand_height} cm",
+      "en": "Band collar {stand_height} cm"
+     },
+     "star": true
+    },
+    {
+     "id": "F07",
+     "target": "bd_buttons",
+     "visibleIf": "collar_type == 'button_down'",
+     "text": {
+      "ko": "버튼다운 단추 Ø{collar_button_diameter} cm, 칼라 끝에서 {button_down_inset} cm",
+      "en": "Button-down Ø{collar_button_diameter} cm, {button_down_inset} cm from point"
+     }
+    },
+    {
+     "id": "F02",
+     "target": "placket_edge",
+     "text": {
+      "ko": "{opt:placket_type} {placket_width} cm · {opt:overlap}",
+      "en": "{opt:placket_type} {placket_width} cm · {opt:overlap}"
+     }
+    },
+    {
+     "id": "F03",
+     "target": "cuff_seam",
+     "text": {
+      "ko": "커프스 높이 {cuff_height} cm, {opt:cuff_shape}",
+      "en": "Cuff height {cuff_height} cm, {opt:cuff_shape}"
+     }
+    },
+    {
+     "id": "F04",
+     "target": "pocket",
+     "visibleIf": "pocket_enabled == 1",
+     "text": {
+      "ko": "{opt:pocket_type} {pocket_width}×{pocket_height} cm, {opt:pocket_corner}",
+      "en": "{opt:pocket_type} {pocket_width}×{pocket_height} cm, {opt:pocket_corner}"
+     }
+    },
+    {
+     "id": "F08",
+     "target": "pocket_flap",
+     "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+     "text": {
+      "ko": "플랩 높이 {pocket_flap_height} cm",
+      "en": "Flap {pocket_flap_height} cm"
+     }
+    },
+    {
+     "id": "F05",
+     "target": "front_yoke_seam",
+     "visibleIf": "front_yoke_depth > 0",
+     "text": {
+      "ko": "앞 요크 {front_yoke_depth} cm, 상침 {edge_stitch} cm",
+      "en": "Front yoke {front_yoke_depth} cm, edge stitch {edge_stitch} cm"
+     }
+    },
+    {
+     "id": "F09",
+     "target": "front_dart",
+     "visibleIf": "waist_dart == 'front_back'",
+     "text": {
+      "ko": "앞 다트 {dart_length}×{dart_intake} cm",
+      "en": "Front dart {dart_length}×{dart_intake} cm"
+     }
+    },
+    {
+     "id": "F10",
+     "target": "artwork_box_f",
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'front'",
+     "text": {
+      "ko": "아트워크 {artwork_width}×{artwork_height} cm",
+      "en": "Artwork {artwork_width}×{artwork_height} cm"
+     }
+    },
+    {
+     "id": "F11",
+     "target": "hem_topstitch",
+     "text": {
+      "ko": "밑단 {opt:hem_shape}, 상침 {edge_stitch} cm",
+      "en": "Hem {opt:hem_shape}, stitch {edge_stitch} cm"
+     }
+    },
+    {
+     "id": "F12",
+     "target": "side_vent_stitch",
+     "visibleIf": "side_vent_length > 0",
+     "text": {
+      "ko": "옆트임 {side_vent_length} cm",
+      "en": "Side vent {side_vent_length} cm"
+     }
+    },
+    {
+     "id": "F13",
+     "target": "bartacks_pocket",
+     "visibleIf": "has(bartack_points, 'pocket_corners') && pocket_enabled == 1",
+     "text": {
+      "ko": "바택 {bartack_length} cm (ISO 304)",
+      "en": "Bartack {bartack_length} cm (ISO 304)"
+     }
+    }
+   ]
+  },
+  {
+   "view": "back",
+   "mirror": "x",
+   "paths": [
+    {
+     "id": "silhouette",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "segs": [
+      [
+       "M",
+       "CBN"
+      ],
+      [
+       "C",
+       "P(CBN)+V(neck_width/2*0.6,0)",
+       "P(HPS)+V(0,back_neck_drop*0.5)",
+       "HPS"
+      ],
+      [
+       "L",
+       "SP"
+      ],
+      [
+       "L",
+       "CUFF_O"
+      ],
+      [
+       "L",
+       "CO2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2A))",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2B))",
+       "CO2B"
+      ],
+      [
+       "L",
+       "CI2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2A))",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2B))",
+       "CI2B"
+      ],
+      [
+       "L",
+       "CUFF_I"
+      ],
+      [
+       "L",
+       "UA"
+      ],
+      [
+       "L",
+       "HEM_S"
+      ],
+      [
+       "C",
+       "P(HEM_S)+V(-HEM_S.x*0.35,(back_hem_y-side_hem_y)*0.9)",
+       "P(HEM_CB)+V(HEM_S.x*0.45,0)",
+       "HEM_CB"
+      ]
+     ]
+    },
+    {
+     "id": "armhole_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "SP"
+      ],
+      [
+       "C",
+       "P(SP)+V(-arm_scoop*0.5,(UA.y-SP.y)*0.5)",
+       "P(UA)+V(-(UA.x-SP.x+arm_scoop)*0.6,0)",
+       "UA"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "CUFF_O"
+      ],
+      [
+       "L",
+       "CUFF_I"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "CUFF_O"
+      ],
+      [
+       "L",
+       "CO2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2A))",
+       "if(cuff_shape == 'round', P(CUFF_O2), P(CO2B))",
+       "CO2B"
+      ],
+      [
+       "L",
+       "CI2A"
+      ],
+      [
+       "C",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2A))",
+       "if(cuff_shape == 'round', P(CUFF_I2), P(CI2B))",
+       "CI2B"
+      ],
+      [
+       "L",
+       "CUFF_I"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "cuff_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "left",
+      "trimTo": [
+       "silhouette",
+       "cuff_seam"
+      ]
+     }
+    },
+    {
+     "id": "sleeve_placket",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "SPLK_B"
+      ],
+      [
+       "L",
+       "SPLK_T"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_opening",
+     "layer": "outline",
+     "segs": [
+      [
+       "M",
+       "CUFF_E_T"
+      ],
+      [
+       "L",
+       "CUFF_E_B"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_pleat_1",
+     "layer": "pleat",
+     "visibleIf": "cuff_pleat_count >= 1",
+     "segs": [
+      [
+       "M",
+       "CPL_CP1_B"
+      ],
+      [
+       "L",
+       "CPL_CP1_T"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_pleat_2",
+     "layer": "pleat",
+     "visibleIf": "cuff_pleat_count >= 2",
+     "segs": [
+      [
+       "M",
+       "CPL_CP2_B"
+      ],
+      [
+       "L",
+       "CPL_CP2_T"
+      ]
+     ]
+    },
+    {
+     "id": "hem_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "HEM_S"
+      ],
+      [
+       "C",
+       "P(HEM_S)+V(-HEM_S.x*0.35,(back_hem_y-side_hem_y)*0.9)",
+       "P(HEM_CB)+V(HEM_S.x*0.45,0)",
+       "HEM_CB"
+      ]
+     ]
+    },
+    {
+     "id": "hem_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "hem_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "right"
+     }
+    },
+    {
+     "id": "yoke_seam",
+     "layer": "seam",
+     "segs": [
+      [
+       "M",
+       "YOKE_C"
+      ],
+      [
+       "L",
+       "YOKE_S"
+      ]
+     ]
+    },
+    {
+     "id": "yoke_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "yoke_seam",
+      "distanceCm": "edge_stitch*2",
+      "side": "left",
+      "trimTo": [
+       "silhouette",
+       "armhole_seam"
+      ]
+     }
+    },
+    {
+     "id": "box_pleat",
+     "layer": "pleat",
+     "visibleIf": "box_pleat == 1",
+     "segs": [
+      [
+       "M",
+       "PLT_T"
+      ],
+      [
+       "L",
+       "PLT_B"
+      ]
+     ]
+    },
+    {
+     "id": "back_collar",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "segs": [
+      [
+       "M",
+       "BCOL_BOT_C"
+      ],
+      [
+       "C",
+       "P(BCOL_BOT_C)+V(HPS.x*0.6,0)",
+       "P(BCOL_BOT_S)+V(-col_fall,col_fall*0.4)",
+       "BCOL_BOT_S"
+      ],
+      [
+       "L",
+       "BCOL_TOP"
+      ],
+      [
+       "C",
+       "P(BCOL_TOP)+V(-col_fall*0.8,0)",
+       "P(TOP_C)+V(HPS.x*0.6,0)",
+       "TOP_C"
+      ]
+     ],
+     "visibleIf": "collar_type != 'band'"
+    },
+    {
+     "id": "back_collar_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "BCOL_BOT_C"
+      ],
+      [
+       "C",
+       "P(BCOL_BOT_C)+V(HPS.x*0.6,0)",
+       "P(BCOL_BOT_S)+V(-col_fall,col_fall*0.4)",
+       "BCOL_BOT_S"
+      ]
+     ]
+    },
+    {
+     "id": "back_collar_topstitch",
+     "layer": "topstitch",
+     "offsetOf": {
+      "pathId": "back_collar_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "left",
+      "trimTo": [
+       "back_collar"
+      ]
+     },
+     "visibleIf": "collar_type != 'band'"
+    },
+    {
+     "id": "back_band",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "visibleIf": "collar_type == 'band'",
+     "segs": [
+      [
+       "M",
+       "TOP_C"
+      ],
+      [
+       "C",
+       "P(TOP_C)+V(neck_width/2*0.6,0)",
+       "P(BAND_TOP_S)+V(0,back_neck_drop*0.5)",
+       "BAND_TOP_S"
+      ],
+      [
+       "L",
+       "HPS"
+      ],
+      [
+       "C",
+       "P(HPS)+V(0,back_neck_drop*0.5)",
+       "P(CBN)+V(neck_width/2*0.6,0)",
+       "CBN"
+      ]
+     ]
+    },
+    {
+     "id": "back_band_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "TOP_C"
+      ],
+      [
+       "C",
+       "P(TOP_C)+V(neck_width/2*0.6,0)",
+       "P(BAND_TOP_S)+V(0,back_neck_drop*0.5)",
+       "BAND_TOP_S"
+      ]
+     ]
+    },
+    {
+     "id": "back_band_topstitch",
+     "layer": "topstitch",
+     "visibleIf": "collar_type == 'band'",
+     "offsetOf": {
+      "pathId": "back_band_ref",
+      "distanceCm": "edge_stitch*2",
+      "side": "left",
+      "trimTo": [
+       "back_band"
+      ]
+     }
+    },
+    {
+     "id": "back_neck_ref",
+     "layer": "guide",
+     "segs": [
+      [
+       "M",
+       "CBN"
+      ],
+      [
+       "C",
+       "P(CBN)+V(neck_width/2*0.6,0)",
+       "P(HPS)+V(0,back_neck_drop*0.5)",
+       "HPS"
+      ]
+     ]
+    },
+    {
+     "id": "side_vent_stitch",
+     "layer": "topstitch",
+     "visibleIf": "side_vent_length > 0",
+     "segs": [
+      [
+       "M",
+       "VT"
+      ],
+      [
+       "L",
+       "VT_IN"
+      ],
+      [
+       "L",
+       "VB_IN"
+      ]
+     ]
+    },
+    {
+     "id": "back_dart",
+     "layer": "dart",
+     "visibleIf": "waist_dart != 'none'",
+     "segs": [
+      [
+       "M",
+       "BD_T"
+      ],
+      [
+       "C",
+       "P(BD_T)+V(-dart_intake*0.25,dart_length*0.25)",
+       "P(BD_L)+V(0,-dart_length/6)",
+       "BD_L"
+      ],
+      [
+       "C",
+       "P(BD_L)+V(0,dart_length/6)",
+       "P(BD_B)+V(-dart_intake*0.25,-dart_length*0.25)",
+       "BD_B"
+      ],
+      [
+       "C",
+       "P(BD_B)+V(dart_intake*0.25,-dart_length*0.25)",
+       "P(BD_R)+V(0,dart_length/6)",
+       "BD_R"
+      ],
+      [
+       "C",
+       "P(BD_R)+V(0,-dart_length/6)",
+       "P(BD_T)+V(dart_intake*0.25,dart_length*0.25)",
+       "BD_T"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_pleat_1_arrow",
+     "layer": "annotation",
+     "visibleIf": "cuff_pleat_count >= 1",
+     "segs": [
+      [
+       "M",
+       "PA1_0"
+      ],
+      [
+       "L",
+       "PA1_1"
+      ],
+      [
+       "L",
+       "PA1_H1"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_pleat_1_arrow_h",
+     "layer": "annotation",
+     "visibleIf": "cuff_pleat_count >= 1",
+     "segs": [
+      [
+       "M",
+       "PA1_1"
+      ],
+      [
+       "L",
+       "PA1_H2"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_pleat_2_arrow",
+     "layer": "annotation",
+     "visibleIf": "cuff_pleat_count >= 2",
+     "segs": [
+      [
+       "M",
+       "PA2_0"
+      ],
+      [
+       "L",
+       "PA2_1"
+      ],
+      [
+       "L",
+       "PA2_H1"
+      ]
+     ]
+    },
+    {
+     "id": "cuff_pleat_2_arrow_h",
+     "layer": "annotation",
+     "visibleIf": "cuff_pleat_count >= 2",
+     "segs": [
+      [
+       "M",
+       "PA2_1"
+      ],
+      [
+       "L",
+       "PA2_H2"
+      ]
+     ]
+    },
+    {
+     "id": "locker_loop",
+     "layer": "outline",
+     "fill": "white",
+     "joinMirror": true,
+     "visibleIf": "locker_loop == 1",
+     "segs": [
+      [
+       "M",
+       "LL_T0"
+      ],
+      [
+       "L",
+       "LL_TR"
+      ],
+      [
+       "L",
+       "LL_BR"
+      ],
+      [
+       "L",
+       "LL_B0"
+      ]
+     ]
+    },
+    {
+     "id": "artwork_box_b",
+     "layer": "hidden",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'back'",
+     "segs": [
+      [
+       "M",
+       "ARTB_TL"
+      ],
+      [
+       "L",
+       "ARTB_TR"
+      ],
+      [
+       "L",
+       "ARTB_BR"
+      ],
+      [
+       "L",
+       "ARTB_BL"
+      ],
+      [
+       "Z"
+      ]
+     ]
+    },
+    {
+     "id": "artwork_dim_v_b",
+     "layer": "annotation",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'back'",
+     "segs": [
+      [
+       "M",
+       "ARTB_C0"
+      ],
+      [
+       "L",
+       "ARTB_CT"
+      ]
+     ],
+     "dimLabel": "artwork_from_hps",
+     "arrows": "both"
+    },
+    {
+     "id": "artwork_dim_h_b",
+     "layer": "annotation",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'back' && abs(artwork_from_center) > 0.05",
+     "segs": [
+      [
+       "M",
+       "ARTB_M0"
+      ],
+      [
+       "L",
+       "ARTB_MC"
+      ]
+     ],
+     "dimLabel": "abs(artwork_from_center)",
+     "arrows": "both"
+    },
+    {
+     "id": "artwork_dim_hps_b",
+     "layer": "annotation",
+     "mirror": false,
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'back'",
+     "segs": [
+      [
+       "M",
+       "HPS"
+      ],
+      [
+       "L",
+       "ARTB_C0"
+      ]
+     ]
+    }
+   ],
+   "closures": [
+    {
+     "id": "cuff_buttons",
+     "type": "button",
+     "mirror": true,
+     "diameterCm": "button_diameter",
+     "items": [
+      {
+       "p": "P(SPLK_B) + V(ux,uy)*(cuff_height*if(cuff_button_count >= 2, 1/3, 0.5)) - V(nx,ny)*button_diameter"
+      },
+      {
+       "p": "P(SPLK_B) + V(ux,uy)*(cuff_height*2/3) - V(nx,ny)*button_diameter",
+       "visibleIf": "cuff_button_count >= 2"
+      }
+     ],
+     "buttonhole": {
+      "orientation": "along",
+      "dir": "V(-nx,-ny)",
+      "lengthCm": "bh_len",
+      "startOffsetCm": "-bh_inner_cm"
+     }
+    },
+    {
+     "id": "bartacks_sleeve_placket",
+     "type": "bartack",
+     "mirror": true,
+     "lengthCm": "bartack_length",
+     "visibleIf": "has(bartack_points, 'sleeve_placket_top')",
+     "at": [
+      {
+       "p": "P(SPLK_T)",
+       "dir": "V(nx,ny)"
+      }
+     ]
+    },
+    {
+     "id": "bartacks_vent_b",
+     "type": "bartack",
+     "mirror": true,
+     "lengthCm": "bartack_length",
+     "visibleIf": "has(bartack_points, 'side_vent_top') && side_vent_length > 0",
+     "at": [
+      {
+       "p": "P(VT)",
+       "dir": "V(-1,0)"
+      }
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "id": "B01",
+     "target": "yoke_seam",
+     "text": {
+      "ko": "뒤 요크 CB {yoke_depth} cm",
+      "en": "Back yoke {yoke_depth} cm at CB"
+     }
+    },
+    {
+     "id": "B02",
+     "target": "box_pleat",
+     "visibleIf": "box_pleat == 1",
+     "text": {
+      "ko": "박스 주름 {pleat_depth} cm",
+      "en": "Box pleat {pleat_depth} cm"
+     }
+    },
+    {
+     "id": "B03",
+     "target": "sleeve_placket",
+     "text": {
+      "ko": "소매 트임 {sleeve_placket_length} cm",
+      "en": "Sleeve placket {sleeve_placket_length} cm"
+     }
+    },
+    {
+     "id": "B04",
+     "target": "cuff_buttons",
+     "text": {
+      "ko": "커프스 단추 {cuff_button_count}개 Ø{button_diameter} cm",
+      "en": "Cuff buttons ×{cuff_button_count} Ø{button_diameter} cm"
+     }
+    },
+    {
+     "id": "B05",
+     "target": "cuff_pleat_1",
+     "visibleIf": "cuff_pleat_count >= 1",
+     "text": {
+      "ko": "소매 턱 {cuff_pleat_count}개, {opt:cuff_pleat_direction}",
+      "en": "Sleeve pleats ×{cuff_pleat_count}, {opt:cuff_pleat_direction}"
+     }
+    },
+    {
+     "id": "B06",
+     "target": "locker_loop",
+     "visibleIf": "locker_loop == 1",
+     "text": {
+      "ko": "로커 루프 {locker_loop_length}×{locker_loop_width} cm",
+      "en": "Locker loop {locker_loop_length}×{locker_loop_width} cm"
+     }
+    },
+    {
+     "id": "B07",
+     "target": "back_dart",
+     "visibleIf": "waist_dart != 'none'",
+     "text": {
+      "ko": "뒤 다트 {dart_length}×{dart_intake} cm",
+      "en": "Back dart {dart_length}×{dart_intake} cm"
+     }
+    },
+    {
+     "id": "B08",
+     "target": "artwork_box_b",
+     "visibleIf": "artwork_enabled == 1 && artwork_view == 'back'",
+     "text": {
+      "ko": "아트워크 {artwork_width}×{artwork_height} cm",
+      "en": "Artwork {artwork_width}×{artwork_height} cm"
+     }
+    },
+    {
+     "id": "B09",
+     "target": "back_collar",
+     "visibleIf": "collar_type != 'band'",
+     "text": {
+      "ko": "뒤 칼라 {collar_back_width} cm / 밴드 {stand_height} cm",
+      "en": "Collar {collar_back_width} cm / band {stand_height} cm"
+     }
+    },
+    {
+     "id": "B12",
+     "target": "back_band",
+     "visibleIf": "collar_type == 'band'",
+     "text": {
+      "ko": "밴드 칼라 뒤 {stand_height} cm",
+      "en": "Band collar back {stand_height} cm"
+     }
+    },
+    {
+     "id": "B10",
+     "target": "spec:DS22",
+     "text": {
+      "ko": "메인·사이즈·케어 라벨 → 라벨 사양",
+      "en": "Main/size/care labels → label spec"
+     }
+    },
+    {
+     "id": "B11",
+     "target": "spec:DS21",
+     "visibleIf": "spare_button_count > 0",
+     "text": {
+      "ko": "여분 단추 {spare_button_count}개 → 디테일 사양",
+      "en": "Spare buttons ×{spare_button_count} → detail spec"
+     }
+    }
+   ]
+  }
+ ],
+ "poms": [
+  {
+   "code": "A",
+   "label": {
+    "ko": "총장 (HPS에서)",
+    "en": "Body length from HPS"
+   },
+   "howToMeasure": {
+    "ko": "HPS에서 밑단까지 수직",
+    "en": "From HPS straight down to hem"
+   },
+   "measure": {
+    "type": "param",
+    "param": "body_length"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "B",
+   "label": {
+    "ko": "가슴 단면",
+    "en": "Chest width"
+   },
+   "howToMeasure": {
+    "ko": "겨드랑점 높이에서 좌우 끝까지",
+    "en": "Across at underarm, edge to edge"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "UA",
+    "to": "UA'",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "C",
+   "label": {
+    "ko": "밑단 단면",
+    "en": "Hem width"
+   },
+   "howToMeasure": {
+    "ko": "옆선 밑단 끝에서 끝까지",
+    "en": "Across the hem at the side seams"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HEM_S",
+    "to": "HEM_S'",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "D",
+   "label": {
+    "ko": "어깨너비",
+    "en": "Shoulder width"
+   },
+   "howToMeasure": {
+    "ko": "어깨점에서 어깨점까지",
+    "en": "Shoulder point to shoulder point"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SP",
+    "to": "SP'",
+    "axis": "x"
+   },
+   "view": "back",
+   "toleranceCm": 1
+  },
+  {
+   "code": "E",
+   "label": {
+    "ko": "진동 직선",
+    "en": "Armhole straight"
+   },
+   "howToMeasure": {
+    "ko": "어깨점에서 겨드랑점까지 직선",
+    "en": "Shoulder point to underarm, straight"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SP",
+    "to": "UA"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "F",
+   "label": {
+    "ko": "소매 길이",
+    "en": "Sleeve length"
+   },
+   "howToMeasure": {
+    "ko": "어깨점에서 커프스 끝까지 (커프스 포함)",
+    "en": "Shoulder point to cuff edge, cuff included"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "SP",
+    "to": "CUFF_O2"
+   },
+   "view": "front",
+   "toleranceCm": 1
+  },
+  {
+   "code": "G",
+   "label": {
+    "ko": "커프스 폭",
+    "en": "Cuff width"
+   },
+   "howToMeasure": {
+    "ko": "커프스를 채우고 끝에서 끝까지",
+    "en": "Buttoned, edge to edge"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "CUFF_O2",
+    "to": "CUFF_I2"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "H",
+   "label": {
+    "ko": "커프스 높이",
+    "en": "Cuff height"
+   },
+   "howToMeasure": {
+    "ko": "완성 커프스 높이",
+    "en": "Finished cuff height"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "CUFF_O",
+    "to": "CUFF_O2"
+   },
+   "view": "front",
+   "toleranceCm": 0.3
+  },
+  {
+   "code": "I",
+   "label": {
+    "ko": "목너비",
+    "en": "Neck width"
+   },
+   "howToMeasure": {
+    "ko": "HPS에서 HPS까지",
+    "en": "HPS to HPS"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "HPS'",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "J",
+   "label": {
+    "ko": "앞목 깊이",
+    "en": "Front neck drop"
+   },
+   "howToMeasure": {
+    "ko": "HPS 선에서 CF 밴드 봉제선까지",
+    "en": "HPS line to CF band seam"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "CFN",
+    "axis": "y"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "K",
+   "label": {
+    "ko": "뒷목 깊이",
+    "en": "Back neck drop"
+   },
+   "howToMeasure": {
+    "ko": "HPS 선에서 CB 밴드 봉제선까지",
+    "en": "HPS line to CB band seam"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "CBN",
+    "axis": "y"
+   },
+   "view": "back",
+   "toleranceCm": 0.3
+  },
+  {
+   "code": "L",
+   "label": {
+    "ko": "칼라 밴드 높이 (CB)",
+    "en": "Collar band height at CB"
+   },
+   "howToMeasure": {
+    "ko": "CB 목 봉제선에서 칼라 접힘선까지",
+    "en": "Neck seam to collar fold at CB"
+   },
+   "measure": {
+    "type": "param",
+    "param": "stand_height"
+   },
+   "view": "back"
+  },
+  {
+   "code": "M",
+   "label": {
+    "ko": "칼라 포인트 길이",
+    "en": "Collar point length"
+   },
+   "howToMeasure": {
+    "ko": "밴드 봉제선에서 칼라 끝까지",
+    "en": "Band seam to collar point"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "STAND_CF",
+    "to": "COL_PT"
+   },
+   "view": "front",
+   "toleranceCm": 0.3
+  },
+  {
+   "code": "N",
+   "label": {
+    "ko": "앞단 폭",
+    "en": "Placket width"
+   },
+   "howToMeasure": {
+    "ko": "완성 앞단 폭 (겉단 끝~봉제선)",
+    "en": "Finished placket, edge to seam"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "PE_A",
+    "to": "PS_A",
+    "axis": "x"
+   },
+   "view": "front"
+  },
+  {
+   "code": "P",
+   "label": {
+    "ko": "포켓 너비",
+    "en": "Chest pocket width"
+   },
+   "howToMeasure": {
+    "ko": "포켓 윗단 끝에서 끝까지",
+    "en": "Across the pocket top edge"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "POC_TL",
+    "to": "POC_TR",
+    "axis": "x"
+   },
+   "view": "front",
+   "toleranceCm": 0.3
+  },
+  {
+   "code": "Q",
+   "label": {
+    "ko": "뒤 요크 깊이 (CB)",
+    "en": "Back yoke depth at CB"
+   },
+   "howToMeasure": {
+    "ko": "CB 목 봉제선에서 요크 봉제선까지 수직",
+    "en": "Neck seam to yoke seam at CB"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "CBN",
+    "to": "YOKE_C",
+    "axis": "y"
+   },
+   "view": "back",
+   "toleranceCm": 0.3
+  },
+  {
+   "code": "R",
+   "label": {
+    "ko": "소매통",
+    "en": "Bicep width"
+   },
+   "howToMeasure": {
+    "ko": "겨드랑 2.5 cm 아래 단면 (도식은 표현용 각도라 길이 표시만)",
+    "en": "2.5 cm below underarm, across (value only; drawing angle is schematic)"
+   },
+   "measure": {
+    "type": "param",
+    "param": "bicep_width"
+   },
+   "view": "front",
+   "toleranceCm": 0.5
+  },
+  {
+   "code": "S",
+   "label": {
+    "ko": "앞 요크 깊이",
+    "en": "Front yoke depth"
+   },
+   "howToMeasure": {
+    "ko": "HPS에서 앞 요크 봉제선까지 수직",
+    "en": "From HPS straight down to front yoke seam"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HPS",
+    "to": "FY_N",
+    "axis": "y"
+   },
+   "view": "front"
+  },
+  {
+   "code": "T",
+   "label": {
+    "ko": "뒤 칼라 높이 (CB)",
+    "en": "Collar height at CB"
+   },
+   "howToMeasure": {
+    "ko": "칼라 접힘선에서 칼라 끝까지 (CB)",
+    "en": "Collar fold to collar edge at CB"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "TOP_C",
+    "to": "BCOL_BOT_C",
+    "axis": "y"
+   },
+   "view": "back"
+  },
+  {
+   "code": "U",
+   "label": {
+    "ko": "칼라 둘레",
+    "en": "Collar length"
+   },
+   "howToMeasure": {
+    "ko": "칼라를 펴서 밴드 단추 중심에서 단추구멍 끝까지",
+    "en": "Collar laid flat, button centre to far end of buttonhole"
+   },
+   "measure": {
+    "type": "param",
+    "param": "collar_length"
+   },
+   "view": "front"
+  },
+  {
+   "code": "V",
+   "label": {
+    "ko": "목둘레 봉제선 (참고, 계산값)",
+    "en": "Neck seam length (reference)"
+   },
+   "howToMeasure": {
+    "ko": "밴드 봉제선 따라 CF~CF 전체",
+    "en": "Along band seam, CF to CF"
+   },
+   "measure": {
+    "type": "expr",
+    "expr": "2*(len('neck_seam') + len('back_neck_ref'))"
+   },
+   "view": "front"
+  },
+  {
+   "code": "W",
+   "label": {
+    "ko": "뒤 총장 (CB)",
+    "en": "CB length"
+   },
+   "howToMeasure": {
+    "ko": "CB 목 봉제선에서 밑단까지 수직",
+    "en": "CB neck seam straight down to hem"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "CBN",
+    "to": "HEM_CB",
+    "axis": "y"
+   },
+   "view": "back",
+   "toleranceCm": 1
+  },
+  {
+   "code": "X",
+   "label": {
+    "ko": "플랩 높이",
+    "en": "Flap height"
+   },
+   "howToMeasure": {
+    "ko": "플랩 봉제선에서 플랩 끝(가장 낮은 점)까지",
+    "en": "Flap seam to lowest point"
+   },
+   "measure": {
+    "type": "param",
+    "param": "pocket_flap_height"
+   },
+   "view": "front",
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'"
+  },
+  {
+   "code": "Y",
+   "label": {
+    "ko": "옆트임 길이",
+    "en": "Side vent length"
+   },
+   "howToMeasure": {
+    "ko": "밑단에서 트임 끝(바택)까지 옆선 따라",
+    "en": "Along side seam, hem to top of vent"
+   },
+   "measure": {
+    "type": "straight",
+    "from": "HEM_S",
+    "to": "VT"
+   },
+   "view": "front",
+   "visibleIf": "side_vent_length > 0"
+  },
+  {
+   "code": "Z",
+   "label": {
+    "ko": "로커 루프 길이",
+    "en": "Locker loop length"
+   },
+   "howToMeasure": {
+    "ko": "루프 끝에서 끝까지 중심선 따라 (Kohl's A129)",
+    "en": "End to end along centre (Kohl's A129)"
+   },
+   "measure": {
+    "type": "param",
+    "param": "locker_loop_length"
+   },
+   "view": "back",
+   "visibleIf": "locker_loop == 1"
+  }
+ ],
+ "constraints": [
+  {
+   "id": "C1",
+   "expr": "hem_half >= chest_half - 10",
+   "severity": "warning",
+   "message": {
+    "ko": "밑단이 가슴보다 10 cm 이상 좁습니다",
+    "en": "Hem is more than 10 cm narrower than chest"
+   }
+  },
+  {
+   "id": "C2",
+   "expr": "CUFF_I.x > UA.x",
+   "severity": "error",
+   "message": {
+    "ko": "소매가 몸판과 겹칩니다. 소매 각도를 키우세요",
+    "en": "Sleeve overlaps body; increase sleeve angle"
+   }
+  },
+  {
+   "id": "C4",
+   "expr": "button_pitch >= button_diameter * 3",
+   "severity": "warning",
+   "message": {
+    "ko": "단추 간격이 너무 좁습니다",
+    "en": "Button spacing too tight"
+   }
+  },
+  {
+   "id": "C5",
+   "expr": "shoulder_width/2 < chest_half/2 + 6",
+   "severity": "warning",
+   "message": {
+    "ko": "어깨너비가 가슴에 비해 비정상적으로 넓습니다",
+    "en": "Shoulder unusually wide vs chest"
+   }
+  },
+  {
+   "id": "C3",
+   "expr": "collar_back_width > stand_height",
+   "severity": "warning",
+   "message": {
+    "ko": "뒤 칼라가 밴드를 덮지 못합니다",
+    "en": "Collar fall does not cover the band"
+   }
+  },
+  {
+   "id": "C6",
+   "expr": "yoke_y > SP.y + 1 && yoke_y < UA.y",
+   "severity": "error",
+   "message": {
+    "ko": "요크선이 진동선과 만나지 않습니다 (어깨점 아래~겨드랑점 위)",
+    "en": "Yoke seam must meet the armhole between shoulder point and underarm"
+   }
+  },
+  {
+   "id": "C7",
+   "expr": "armhole_straight > arm_dx + 1",
+   "severity": "error",
+   "message": {
+    "ko": "진동 직선이 가슴-어깨 차이보다 짧습니다",
+    "en": "Armhole straight is shorter than chest-shoulder offset"
+   }
+  },
+  {
+   "id": "C8",
+   "expr": "bicep_width > cuff_width",
+   "severity": "warning",
+   "message": {
+    "ko": "소매통이 커프스보다 좁습니다",
+    "en": "Bicep narrower than cuff"
+   }
+  },
+  {
+   "id": "C9",
+   "expr": "front_yoke_depth < front_neck_drop && SP.y + front_yoke_depth < UA.y",
+   "severity": "error",
+   "message": {
+    "ko": "앞 요크선이 목둘레·진동선과 만나지 않습니다",
+    "en": "Front yoke seam must meet neckline and armhole"
+   }
+  },
+  {
+   "id": "C10",
+   "expr": "sleeve_angle >= a_min",
+   "severity": "info",
+   "message": {
+    "ko": "소매가 거꾸로 넓어지지 않도록 도식 각도를 자동으로 키웠습니다",
+    "en": "Sleeve angle raised automatically to avoid reverse taper"
+   }
+  },
+  {
+   "id": "C11",
+   "expr": "abs(collar_length - (2*(len('neck_seam') + len('back_neck_ref')) + button_diameter*0.9 + bh_extra_cm - bh_inner_cm)) <= collar_neck_tol_cm",
+   "severity": "warning",
+   "message": {
+    "ko": "칼라 둘레가 목둘레 봉제선 길이(+밴드 단추구멍)와 맞지 않습니다",
+    "en": "Collar length does not match neck seam (+ band buttonhole)"
+   }
+  },
+  {
+   "id": "C12",
+   "expr": "pocket_from_cf > placket_width/2",
+   "severity": "error",
+   "message": {
+    "ko": "포켓이 앞단과 겹칩니다",
+    "en": "Pocket overlaps the placket"
+   },
+   "visibleIf": "pocket_enabled == 1"
+  },
+  {
+   "id": "C13",
+   "expr": "pocket_from_cf + pocket_width < SP.x",
+   "severity": "warning",
+   "message": {
+    "ko": "포켓이 어깨점 바깥까지 나갑니다",
+    "en": "Pocket extends past shoulder point"
+   },
+   "visibleIf": "pocket_enabled == 1"
+  },
+  {
+   "id": "C14",
+   "expr": "pocket_flap_height < pocket_height && pocket_flap_above < pocket_flap_height",
+   "severity": "error",
+   "message": {
+    "ko": "플랩이 포켓보다 길거나 포켓 입구를 덮지 못합니다",
+    "en": "Flap longer than pocket or does not cover mouth"
+   },
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'"
+  },
+  {
+   "id": "C15",
+   "expr": "button_down_inset < collar_point",
+   "severity": "error",
+   "message": {
+    "ko": "버튼다운 위치가 칼라 길이보다 깁니다",
+    "en": "Button-down inset exceeds collar point"
+   },
+   "visibleIf": "collar_type == 'button_down'"
+  },
+  {
+   "id": "C16",
+   "expr": "cuff_corner_size*2 < min(cuff_height, cuff_width)",
+   "severity": "error",
+   "message": {
+    "ko": "커프스 모서리가 커프스보다 큽니다",
+    "en": "Cuff corner too large"
+   },
+   "visibleIf": "cuff_shape != 'square'"
+  },
+  {
+   "id": "C17",
+   "expr": "cuff_height > cuff_button_count*button_diameter",
+   "severity": "error",
+   "message": {
+    "ko": "커프스 높이에 단추가 들어가지 않습니다",
+    "en": "Cuff too low for buttons"
+   }
+  },
+  {
+   "id": "C18",
+   "expr": "side_vent_length < dist(UA, HEM_S)",
+   "severity": "error",
+   "message": {
+    "ko": "옆트임이 겨드랑점보다 위로 올라갑니다",
+    "en": "Side vent goes above underarm"
+   },
+   "visibleIf": "side_vent_length > 0"
+  },
+  {
+   "id": "C19",
+   "expr": "FD_T.y > SP.y + 1 && FD_B.y < side_hem_y - 1 && FD_L.x > placket_width/2 + 1 && FD_R.x < UA.x + (HEM_S.x - UA.x)*(waist_from_hps - UA.y)/(HEM_S.y - UA.y) - 1",
+   "severity": "error",
+   "message": {
+    "ko": "앞 다트 끝이 외곽선·앞단에 1 cm 이내로 붙습니다 (DR-19)",
+    "en": "Front dart within 1 cm of outline/placket (DR-19)"
+   },
+   "visibleIf": "waist_dart == 'front_back'"
+  },
+  {
+   "id": "C20",
+   "expr": "BD_T.y > yoke_y + 1 && BD_B.y < side_hem_y - 1 && BD_L.x > 0 && BD_R.x < UA.x + (HEM_S.x - UA.x)*(waist_from_hps - UA.y)/(HEM_S.y - UA.y) - 1",
+   "severity": "error",
+   "message": {
+    "ko": "뒤 다트 끝이 요크·외곽선에 1 cm 이내로 붙습니다 (DR-19)",
+    "en": "Back dart within 1 cm of yoke/outline (DR-19)"
+   },
+   "visibleIf": "waist_dart != 'none'"
+  },
+  {
+   "id": "C21",
+   "expr": "artwork_from_hps > 0 && artwork_from_hps + artwork_height < body_length && abs(artwork_from_center) + artwork_width/2 < chest_half/2",
+   "severity": "warning",
+   "message": {
+    "ko": "아트워크 상자가 몸판 밖으로 나갑니다",
+    "en": "Artwork box outside the body"
+   },
+   "visibleIf": "artwork_enabled == 1"
+  },
+  {
+   "id": "C22",
+   "expr": "pocket_flap_above < pocket_from_hps - front_yoke_depth",
+   "severity": "error",
+   "message": {
+    "ko": "플랩이 앞 요크선 위로 올라갑니다",
+    "en": "Flap rises above front yoke seam"
+   },
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'"
+  },
+  {
+   "id": "C25",
+   "expr": "FD_T.y > poc_bot + 1 || FD_R.x < poc_xl - 1 || FD_L.x > poc_xr + 1",
+   "severity": "error",
+   "message": {
+    "ko": "앞 다트가 가슴 포켓과 겹칩니다 (렌더 검토에서 발견, DR-19 준용 1 cm)",
+    "en": "Front dart overlaps the chest pocket"
+   },
+   "visibleIf": "waist_dart == 'front_back' && pocket_enabled == 1"
+  },
+  {
+   "id": "C23",
+   "expr": "artwork_from_hps >= if(artwork_view == 'front', front_neck_drop, back_neck_drop) + 0",
+   "severity": "error",
+   "message": {
+    "ko": "아트워크 상자가 목둘레선 위로 올라갑니다",
+    "en": "Artwork box above the neckline"
+   },
+   "visibleIf": "artwork_enabled == 1"
+  },
+  {
+   "id": "C24",
+   "expr": "abs(artwork_from_center) - artwork_width/2 >= placket_width/2 + 0.5",
+   "severity": "warning",
+   "message": {
+    "ko": "앞 아트워크가 앞단(플라켓)과 겹칩니다 (단추·단추구멍 위 자수 불가)",
+    "en": "Front artwork overlaps the placket"
+   },
+   "visibleIf": "artwork_enabled == 1 && artwork_view == 'front'"
+  }
+ ],
+ "settings": {
+  "bh_extra_cm": 0.3,
+  "bh_inner_cm": 0.2,
+  "_note": {
+   "ko": "[설정값] DR-12: 단추구멍 길이 = 단추 지름 + bh_extra_cm, 단추 중심은 구멍 끝에서 bh_inner_cm. 관리자 설정 표가 우선"
+  },
+  "collar_neck_tol_cm": 1.0,
+  "_note_collar": {
+   "ko": "[설정값][확인 필요] collar_neck_tol_cm: 칼라 둘레와 (목둘레 봉제선 + 밴드 단추구멍 − 0.2) 차이 경고 기준"
+  }
+ },
+ "detailSpecs": [
+  {
+   "id": "DS01",
+   "calloutId": "F01",
+   "type": "collar",
+   "view": "front",
+   "params": [
+    "collar_type",
+    "collar_point",
+    "collar_angle",
+    "collar_back_width",
+    "edge_stitch"
+   ],
+   "seamRequired": true,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "collar_type != 'band'",
+   "variant": "collar_type",
+   "size": {
+    "lengthCm": "collar_point",
+    "heightCm": "collar_back_width"
+   }
+  },
+  {
+   "id": "DS02",
+   "calloutId": "F06",
+   "type": "collar_stand",
+   "view": "front",
+   "params": [
+    "stand_height"
+   ],
+   "seamRequired": true,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "collar_type == 'band'",
+   "variant": "collar_type",
+   "size": {
+    "heightCm": "stand_height"
+   }
+  },
+  {
+   "id": "DS03",
+   "calloutId": "F07",
+   "type": "button",
+   "view": "front",
+   "params": [
+    "button_down_inset",
+    "collar_button_diameter"
+   ],
+   "seamRequired": false,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "collar_type == 'button_down'",
+   "variant": "'button_down'",
+   "position": {
+    "ref": "collar_point",
+    "dyCm": "button_down_inset"
+   },
+   "size": {
+    "widthCm": "collar_button_diameter"
+   },
+   "count": "2"
+  },
+  {
+   "id": "DS04",
+   "calloutId": "F02",
+   "type": "placket",
+   "view": "front",
+   "params": [
+    "placket_type",
+    "placket_width",
+    "overlap",
+    "button_count",
+    "button_diameter",
+    "buttonhole_orientation",
+    "first_button_from_neck",
+    "last_button_from_hem"
+   ],
+   "seamRequired": true,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "variant": "placket_type",
+   "size": {
+    "widthCm": "placket_width"
+   },
+   "count": "button_count"
+  },
+  {
+   "id": "DS05",
+   "calloutId": "F03",
+   "type": "cuff",
+   "view": "front",
+   "params": [
+    "cuff_shape",
+    "cuff_corner_size",
+    "cuff_height",
+    "cuff_width",
+    "cuff_button_count"
+   ],
+   "seamRequired": true,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "variant": "cuff_shape",
+   "size": {
+    "heightCm": "cuff_height",
+    "widthCm": "cuff_width"
+   },
+   "count": "cuff_button_count"
+  },
+  {
+   "id": "DS06",
+   "calloutId": "F04",
+   "type": "pocket",
+   "view": "front",
+   "params": [
+    "pocket_enabled",
+    "pocket_type",
+    "pocket_corner",
+    "pocket_side",
+    "pocket_width",
+    "pocket_height",
+    "pocket_from_hps",
+    "pocket_from_cf",
+    "pocket_point_depth",
+    "pocket_hem_height"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "pocket_enabled == 1",
+   "variant": "pocket_type",
+   "position": {
+    "ref": "HPS",
+    "dyCm": "pocket_from_hps",
+    "dxCm": "pocket_from_cf"
+   },
+   "size": {
+    "widthCm": "pocket_width",
+    "heightCm": "pocket_height"
+   },
+   "count": "if(pocket_side == 'both', 2, 1)"
+  },
+  {
+   "id": "DS07",
+   "calloutId": "F08",
+   "type": "pocket_flap",
+   "view": "front",
+   "params": [
+    "pocket_flap_height",
+    "pocket_flap_above",
+    "pocket_flap_button"
+   ],
+   "seamRequired": true,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "pocket_enabled == 1 && pocket_type == 'patch_flap'",
+   "size": {
+    "heightCm": "pocket_flap_height"
+   }
+  },
+  {
+   "id": "DS08",
+   "calloutId": "F05",
+   "type": "yoke",
+   "view": "front",
+   "params": [
+    "front_yoke_depth"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "front_yoke_depth > 0",
+   "position": {
+    "ref": "HPS",
+    "dyCm": "front_yoke_depth"
+   }
+  },
+  {
+   "id": "DS09",
+   "calloutId": "B01",
+   "type": "yoke",
+   "view": "back",
+   "params": [
+    "yoke_depth"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "position": {
+    "ref": "CB",
+    "dyCm": "yoke_depth"
+   }
+  },
+  {
+   "id": "DS10",
+   "calloutId": "B02",
+   "type": "pleat",
+   "view": "back",
+   "params": [
+    "box_pleat",
+    "pleat_depth"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "box_pleat == 1",
+   "variant": "'box'",
+   "size": {
+    "depthCm": "pleat_depth"
+   }
+  },
+  {
+   "id": "DS11",
+   "calloutId": "B03",
+   "type": "sleeve_placket",
+   "view": "back",
+   "params": [
+    "sleeve_placket_length"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "size": {
+    "lengthCm": "sleeve_placket_length"
+   }
+  },
+  {
+   "id": "DS12",
+   "calloutId": "B05",
+   "type": "tuck",
+   "view": "back",
+   "params": [
+    "cuff_pleat_count",
+    "cuff_pleat_direction"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "cuff_pleat_count >= 1",
+   "variant": "cuff_pleat_direction",
+   "count": "cuff_pleat_count"
+  },
+  {
+   "id": "DS13",
+   "calloutId": "B06",
+   "type": "loop",
+   "view": "back",
+   "params": [
+    "locker_loop",
+    "locker_loop_length",
+    "locker_loop_width"
+   ],
+   "seamRequired": true,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "locker_loop == 1",
+   "variant": "'locker_loop'",
+   "size": {
+    "lengthCm": "locker_loop_length",
+    "widthCm": "locker_loop_width"
+   }
+  },
+  {
+   "id": "DS14",
+   "calloutId": "F09",
+   "type": "dart",
+   "view": "front",
+   "params": [
+    "waist_dart",
+    "waist_from_hps",
+    "dart_length",
+    "dart_intake",
+    "front_dart_from_cf"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "waist_dart == 'front_back'",
+   "position": {
+    "ref": "CF",
+    "dxCm": "front_dart_from_cf",
+    "dyCm": "waist_from_hps"
+   },
+   "size": {
+    "lengthCm": "dart_length",
+    "widthCm": "dart_intake"
+   },
+   "count": "2"
+  },
+  {
+   "id": "DS15",
+   "calloutId": "B07",
+   "type": "dart",
+   "view": "back",
+   "params": [
+    "back_dart_from_cb"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "waist_dart != 'none'",
+   "position": {
+    "ref": "CB",
+    "dxCm": "back_dart_from_cb",
+    "dyCm": "waist_from_hps"
+   },
+   "size": {
+    "lengthCm": "dart_length",
+    "widthCm": "dart_intake"
+   },
+   "count": "2"
+  },
+  {
+   "id": "DS16",
+   "calloutId": "F10",
+   "type": "artwork",
+   "view": "front",
+   "params": [
+    "artwork_enabled",
+    "artwork_view",
+    "artwork_width",
+    "artwork_height",
+    "artwork_from_hps",
+    "artwork_from_center"
+   ],
+   "seamRequired": false,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "artwork_enabled == 1 && artwork_view == 'front'",
+   "position": {
+    "ref": "HPS",
+    "dyCm": "artwork_from_hps",
+    "dxCm": "artwork_from_center"
+   },
+   "size": {
+    "widthCm": "artwork_width",
+    "heightCm": "artwork_height"
+   },
+   "note": {
+    "ko": "기법·실·색·원본 파일은 F07-05가 이 행을 참조",
+    "en": "Technique/thread/colour/file: F07-05 references this row"
+   }
+  },
+  {
+   "id": "DS17",
+   "calloutId": "B08",
+   "type": "artwork",
+   "view": "back",
+   "params": [],
+   "seamRequired": false,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "artwork_enabled == 1 && artwork_view == 'back'",
+   "position": {
+    "ref": "HPS",
+    "dyCm": "artwork_from_hps",
+    "dxCm": "artwork_from_center"
+   },
+   "size": {
+    "widthCm": "artwork_width",
+    "heightCm": "artwork_height"
+   }
+  },
+  {
+   "id": "DS18",
+   "calloutId": "F11",
+   "type": "hem",
+   "view": "front",
+   "params": [
+    "hem_shape",
+    "hem_curve_rise",
+    "back_length_extra"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "variant": "hem_shape"
+  },
+  {
+   "id": "DS19",
+   "calloutId": "F12",
+   "type": "vent",
+   "view": "front",
+   "params": [
+    "side_vent_length"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "side_vent_length > 0",
+   "size": {
+    "lengthCm": "side_vent_length"
+   }
+  },
+  {
+   "id": "DS20",
+   "calloutId": "F13",
+   "type": "bartack",
+   "view": "front",
+   "params": [
+    "bartack_points",
+    "bartack_length"
+   ],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "count(bartack_points) > 0",
+   "variant": "bartack_points",
+   "size": {
+    "lengthCm": "bartack_length"
+   },
+   "note": {
+    "ko": "ISO 4915 #304 지그재그 본봉",
+    "en": "ISO 4915 #304 zig-zag lockstitch"
+   }
+  },
+  {
+   "id": "DS21",
+   "calloutId": "B11",
+   "type": "spare_button",
+   "view": "back",
+   "params": [
+    "spare_button_count"
+   ],
+   "seamRequired": false,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "spare_button_count > 0",
+   "count": "spare_button_count",
+   "anchor": "P(HEM_S)+V(-4,-6)",
+   "note": {
+    "ko": "부착 위치를 글로 기록 (예: 앞단 안쪽 밑단 위)",
+    "en": "Write attach position (e.g. inside placket above hem)"
+   }
+  },
+  {
+   "id": "DS22",
+   "calloutId": "B10",
+   "type": "label",
+   "view": "back",
+   "params": [],
+   "seamRequired": false,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "variant": "'main'",
+   "position": {
+    "ref": "CB",
+    "dyCm": "0"
+   },
+   "anchor": "P(CBN)+V(0,2)",
+   "note": {
+    "ko": "종류별 위치·부착법은 F09-01 label.labels 배열",
+    "en": "Per-kind position/attachment in F09-01 label.labels"
+   }
+  },
+  {
+   "id": "DS23",
+   "calloutId": "B09",
+   "type": "collar",
+   "view": "back",
+   "params": [],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "collar_type != 'band'"
+  },
+  {
+   "id": "DS24",
+   "calloutId": "B12",
+   "type": "collar_stand",
+   "view": "back",
+   "params": [],
+   "seamRequired": true,
+   "bomRequired": false,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "visibleIf": "collar_type == 'band'"
+  },
+  {
+   "id": "DS25",
+   "calloutId": "B04",
+   "type": "button",
+   "view": "back",
+   "params": [],
+   "seamRequired": false,
+   "bomRequired": true,
+   "grain": null,
+   "status": "factory_proposal",
+   "source": "template_default",
+   "count": "cuff_button_count*2"
+  }
+ ],
+ "details": [
+  {
+   "id": "D01",
+   "label": {
+    "ko": "칼라·밴드·단추",
+    "en": "Collar, band, buttons"
+   },
+   "sourceView": "front",
+   "scale": 2,
+   "marker": "rect",
+   "required": true,
+   "crop": {
+    "kind": "paths",
+    "pathIds": [
+     "collar_leaf",
+     "band_collar_front",
+     "stand_end",
+     "neck_seam"
+    ],
+    "closureIds": [
+     "band_button",
+     "bd_buttons"
+    ],
+    "marginCm": "1",
+    "includeCenter": true
+   },
+   "realValueParams": [
+    "edge_stitch",
+    "stand_height",
+    "collar_point",
+    "button_diameter"
+   ]
+  },
+  {
+   "id": "D02",
+   "label": {
+    "ko": "앞단·단추·단추구멍 (1피치)",
+    "en": "Placket, button, buttonhole (1 pitch)"
+   },
+   "sourceView": "front",
+   "scale": 2,
+   "marker": "rect",
+   "required": true,
+   "crop": {
+    "kind": "rect",
+    "x0": "-placket_width*1.5 - 1",
+    "y0": "front_neck_drop + first_button_from_neck - button_diameter*2",
+    "x1": "placket_width*1.5 + 1",
+    "y1": "front_neck_drop + first_button_from_neck + button_pitch + button_diameter*2"
+   },
+   "realValueParams": [
+    "placket_width",
+    "edge_stitch",
+    "button_diameter"
+   ]
+  },
+  {
+   "id": "D03",
+   "label": {
+    "ko": "가슴 포켓",
+    "en": "Chest pocket"
+   },
+   "sourceView": "front",
+   "scale": 2,
+   "marker": "rect",
+   "required": true,
+   "visibleIf": "pocket_enabled == 1",
+   "crop": {
+    "kind": "paths",
+    "pathIds": [
+     "pocket",
+     "pocket_flap"
+    ],
+    "closureIds": [
+     "flap_button",
+     "bartacks_pocket"
+    ],
+    "marginCm": "1"
+   },
+   "realValueParams": [
+    "pocket_width",
+    "pocket_height",
+    "pocket_hem_height",
+    "edge_stitch"
+   ]
+  },
+  {
+   "id": "D04",
+   "label": {
+    "ko": "커프스·소매 턱·단추",
+    "en": "Cuff, pleats, buttons"
+   },
+   "sourceView": "back",
+   "scale": 2,
+   "marker": "rect",
+   "required": true,
+   "crop": {
+    "kind": "paths",
+    "pathIds": [
+     "cuff_ref",
+     "cuff_seam",
+     "cuff_pleat_1",
+     "cuff_pleat_2"
+    ],
+    "closureIds": [
+     "cuff_buttons"
+    ],
+    "marginCm": "1"
+   },
+   "realValueParams": [
+    "cuff_height",
+    "cuff_width",
+    "button_diameter",
+    "edge_stitch"
+   ]
+  },
+  {
+   "id": "D05",
+   "label": {
+    "ko": "소매 트임",
+    "en": "Sleeve placket"
+   },
+   "sourceView": "back",
+   "scale": 2,
+   "marker": "rect",
+   "required": true,
+   "crop": {
+    "kind": "paths",
+    "pathIds": [
+     "sleeve_placket",
+     "cuff_opening"
+    ],
+    "closureIds": [
+     "bartacks_sleeve_placket"
+    ],
+    "marginCm": "1.5"
+   },
+   "realValueParams": [
+    "sleeve_placket_length",
+    "edge_stitch"
+   ]
+  },
+  {
+   "id": "D06",
+   "label": {
+    "ko": "뒤 요크 CB·박스 주름·루프",
+    "en": "Back yoke CB, box pleat, loop"
+   },
+   "sourceView": "back",
+   "scale": 2,
+   "marker": "rect",
+   "required": false,
+   "visibleIf": "box_pleat == 1 || locker_loop == 1",
+   "crop": {
+    "kind": "rect",
+    "x0": "-max(pleat_depth, locker_loop_width) - 3",
+    "y0": "yoke_y - 3",
+    "x1": "max(pleat_depth, locker_loop_width) + 3",
+    "y1": "yoke_y + max(6, locker_loop_length) + 2"
+   },
+   "realValueParams": [
+    "pleat_depth",
+    "edge_stitch"
+   ]
+  },
+  {
+   "id": "D07",
+   "label": {
+    "ko": "뒤 칼라·밴드",
+    "en": "Back collar & band"
+   },
+   "sourceView": "back",
+   "scale": 2,
+   "marker": "rect",
+   "required": true,
+   "crop": {
+    "kind": "paths",
+    "pathIds": [
+     "back_collar",
+     "back_band"
+    ],
+    "marginCm": "1",
+    "includeCenter": true,
+    "half": "both"
+   },
+   "realValueParams": [
+    "collar_back_width",
+    "stand_height",
+    "edge_stitch"
+   ]
+  }
+ ]
+}

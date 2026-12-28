@@ -1,0 +1,5 @@
+71f614d436bdb074a0409cc9a8f206f7  ../_v2/templates/shirt_basic.json
+cb508fd60f7622f9848e2c1ca10c3a70  ../_v2/templates/tshirt_basic.json
+30e8ad5eb46b51d56779ecc506587e95  ../_v2/refsolver.py
+79b1952f97956cbbb1a8202212274fa5  ../_v2/field_definitions.json
+d747418727e6e2079a8e6a1354e48f1c  ../PRD_도식화자동화툴_v2.md
